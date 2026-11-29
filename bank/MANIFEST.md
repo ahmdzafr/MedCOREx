@@ -3,7 +3,7 @@
 - Canonical: `bank/questions.jsonl` — **7232 records**
 - Source sha256: `f9eaa39bdadd09cb7fc0075b99935d53…` (frozen import, byte-faithful)
 - Completeness standard: live-render five — concept, discriminator, trap, rule, others (hook is bonus content, not counted)
-- Status: **complete 2836** · partial 3478 · bare 918
+- Status: **complete 2919** · partial 3395 · bare 918
 - concept_echo (concept === answer text): **2398** of 7232 — authored-concept rule applies to all future fills
 - Live-vintage discriminators imported: **3809 of 7232 records** (from 2787 unique authored stems in the live bank — repeated stems each inherit their copy)
 
@@ -23,6 +23,5 @@ Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 | `missing-discriminator+trap.jsonl` | 63 | 12 | 46 | 16 | 9 | 12 | **158** |
 | `missing-discriminator+trap+others.jsonl` | 8 | 0 | 5 | 0 | 1 | 1 | **15** |
 | `missing-discriminator+trap+rule+others.jsonl` | 258 | 125 | 417 | 163 | 77 | 163 | **1203** |
-| `missing-others.jsonl` | 0 | 0 | 0 | 0 | 32 | 51 | **83** |
 | `missing-trap+rule+others.jsonl` | 215 | 38 | 386 | 54 | 44 | 153 | **890** |
-| `complete.jsonl` | 762 | 199 | 1125 | 217 | 180 | 353 | **2836** |
+| `complete.jsonl` | 762 | 199 | 1125 | 217 | 212 | 404 | **2919** |
