@@ -8,14 +8,18 @@ import { PATHS, LIVE_FIVE, filled } from './lib.mjs';
 const records = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 
 const byGroup = (a, b) => a.group_name.localeCompare(b.group_name) || (a.ordinal ?? 0) - (b.ordinal ?? 0) || a.id.localeCompare(b.id);
-const signature = (missing) => (missing.length === LIVE_FIVE.length ? 'bare' : `missing-${missing.join('+')}`);
+const signatureOf = (r) => {
+  const layers = { concept: r.concept, discriminator: r.discriminator, trap: r.trap, rule: r.rule, others: r.others };
+  const missing = LIVE_FIVE.filter((k) => !filled(layers[k]));
+  return missing.length === LIVE_FIVE.length ? 'bare' : `missing-${missing.join('+')}`;
+};
 
 const queues = new Map(); // signature -> records[]
 const complete = [];
 for (const r of records) {
-  if (r.status === 'complete') complete.push(r);
+  if (r.status === 'complete' && Array.isArray(r.missing)) complete.push(r);
   else {
-    const sig = signature(r.missing);
+    const sig = signatureOf(r);
     if (!queues.has(sig)) queues.set(sig, []);
     queues.get(sig).push(r);
   }
@@ -54,7 +58,7 @@ md += `- concept_echo (concept === answer text): **${echoCount}** of ${records.l
 md += `- Live-vintage discriminators imported: **${discImported} of ${records.length} records** (from ${LIVE_DISC_UNIQUE} unique authored stems in the live bank — repeated stems each inherit their copy)\n\n`;
 md += `Regenerate: \`node bank/tools/build-views.mjs && node bank/tools/verify.mjs all\`\n\n`;
 md += `## Queues (miss-signature × group)\n\n| queue | ${groups.join(' | ')} | total |\n|---|${groups.map(() => '---').join('|')}|---|\n`;
-for (const [sig, { row, total }] of [...crossTab.entries()].sort(([, a], [, b]) => b.total - a.total || a.localeCompare(b))) {
+for (const [sig, { row, total }] of [...crossTab.entries()].sort(([a], [b]) => b.total - a.total || a.localeCompare(b))) {
   md += `| \`${sig}.jsonl\` | ${groups.map((g) => row[g] || 0).join(' | ')} | **${total}** |\n`;
 }
 md += `| \`complete.jsonl\` | ${groups.map((g) => complete.filter((r) => r.group_name === g).length).join(' | ')} | **${complete.length}** |\n`;
