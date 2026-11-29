@@ -8,7 +8,6 @@ export const LIVE_FIVE = ['concept', 'discriminator', 'trap', 'rule', 'others'];
 export function filled(v) {
   if (v === null || v === undefined) return false;
   if (typeof v === 'string') return v.trim().length > 0;
-  if (Array.isArray(v)) return v.length > 0;
   if (typeof v === 'object') {
     return Object.values(v).some((x) => typeof x === 'string' && x.trim().length > 0);
   }
