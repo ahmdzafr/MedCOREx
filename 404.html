@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — MedCoreX</title>
+<meta name="description" content="This call number does not exist.">
+<meta name="robots" content="index, follow">
+<link rel="stylesheet" href="/assets/studyverse.css">
+<style>
+/* blobs */
+.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+/* shared components */
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn.sm{padding:.45em .9em;font-size:.8rem;box-shadow:3px 3px 0 var(--ink)}
+/* reveal */
+.portal{display:none;padding-bottom:80px}
+.portal.active{display:block}
+.portal.active .rv{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;padding:12px 0;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
+/* category bar — the portal menu */
+.catbar{position:sticky;top:64px;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
+.catbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+.catbar .chip{font-size:.78rem;padding:.4em .95em}
+/* portal picker */
+.picker{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:26px}
+.picker .card{cursor:pointer;text-align:left;font:inherit;color:inherit;min-height:150px;display:flex;flex-direction:column;gap:8px;background:var(--accent)}
+.picker .emoji{font-size:2rem;transition:transform .4s var(--ease)}
+.picker .card:hover .emoji{transform:scale(1.3) rotate(-12deg)}
+.picker h3{font-size:1.35rem}
+.picker p{font-size:.92rem;color:var(--muted);flex:1}
+/* resource cards (inside portals) */
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.res{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.res::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:var(--accent);border-bottom:2px solid var(--ink)}
+.res .top{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.res h3{font-size:1.15rem}
+.res p{font-size:.93rem;color:var(--muted);flex:1}
+.res .foot{display:flex;justify-content:space-between;align-items:center}
+.star{background:none;border:none;font-size:1.5rem;cursor:pointer;transition:transform .35s var(--ease);line-height:1;color:inherit}
+.star:hover{transform:scale(1.3) rotate(20deg)}
+.star.on{animation:pop .45s var(--ease)}
+@keyframes pop{50%{transform:scale(1.6) rotate(-20deg)}}
+.size{font-weight:800;font-size:.8rem;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:22px}
+.toolbar .field{flex:1 1 240px}
+.empty{grid-column:1/-1;text-align:center;padding:50px}
+/* toast + confetti */
+.toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,calc(100% + 90px));background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:transform .5s var(--ease);box-shadow:4px 4px 0 var(--c1)}
+/* footer */
+.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);transition:background .8s}
+@media (max-width:900px){.links{order:3;width:100%}.catbar{top:110px}}
+@media print{.nav,.catbar,.blobs,.toast,.btn,.icon-btn{display:none!important}.portal{display:block!important;break-after:page}.card{box-shadow:none;break-inside:avoid}.portal .rv{animation:none!important}}
+#e404{max-width:680px;margin:70px auto;text-align:center}
+#e404 .mega{font-size:clamp(4.5rem,16vw,9rem);margin:18px 0 14px}
+#e404 .lede{margin:0 auto 26px}
+#e404 .row{justify-content:center}
+#e404 .eyebrow{justify-content:center}
+</style>
+<script src="/assets/studyverse.js"></script>
+</head>
+<body>
+<!--NAV-->
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/library">Library</a>
+      <a href="/about">About</a>
+      <a href="/stats">Stats</a> <a href="/login" id="navAuth">Sign in</a>
+    </nav>
+    <div class="engine" title="Theme engine" data-sv-engine></div>
+  </div>
+</header>
+<!--/NAV-->
+
+<main class="wrap">
+  <div class="rv" style="max-width:680px;margin:70px auto;text-align:center">
+    <p class="eyebrow" style="justify-content:center">MedCoreX · page not found</p>
+    <h1 class="mega" style="font-size:clamp(4.5rem,16vw,9rem);margin:18px 0 14px">4<span class="w2">0</span>4</h1>
+    <p class="lede" style="margin:0 auto 26px">This page doesn't exist. Whatever was here has either moved or been withdrawn to stay exact.</p>
+    <div class="row" style="justify-content:center"><a class="btn" href="/">Front page →</a><a class="btn alt" href="/library">Open the library</a></div>
+  </div>
+</main>
+
+<!--FOOTER-->
+<footer class="foot"><div class="wrap foot-in">
+  <div>
+    <div class="logo" style="font-size:1.2rem"><span class="logo-mark" style="width:30px;height:30px;font-size:.8rem"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</div>
+    <p class="foot-tag">A genuinely great study resource — curated with discipline, and kept current and exact.</p>
+  </div>
+  <nav class="foot-links" aria-label="Footer">
+    <a href="/">Home</a><a href="/library">Library</a><a href="/about">About</a><a href="/faq">FAQ</a><a href="/stats">Stats</a><a href="/login" id="footAuth">Sign in</a>
+  </nav>
+  <div class="foot-legal">
+    <span>© 2026 MedCoreX. All rights reserved. · Developed by AHMDZAFR</span>
+    <span>·</span>
+    <span>read · learn · repeat</span>
+  </div>
+</div></footer>
+<!--/FOOTER-->
+
+
+<script src="/medcore-sync.js" defer></script>
+<script src="/auth-nav.js" defer></script>
+</body>
+</html>

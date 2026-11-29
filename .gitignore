@@ -1,0 +1,9 @@
+.DS_Store
+.openchamber/
+
+# design reference — lives on disk, kept out of git (owner deletion a05bba5)
+studyverse.html
+.google-oauth.env
+__pycache__/
+.alma-snapshots
+node_modules/
