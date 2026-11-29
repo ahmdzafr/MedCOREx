@@ -25,6 +25,7 @@ export const PATHS = {
   source: path.join(BANK, 'sources', 'questions-7232.jsonl'),
   discMap: path.join(BANK, 'sources', 'live-discriminator-map.json'),
   canonical: path.join(BANK, 'questions.jsonl'),
+  appliedLedger: path.join(BANK, 'fills', 'applied.jsonl'),
   queuesDir: path.join(BANK, 'queues'),
   complete: path.join(BANK, 'complete.jsonl'),
   manifest: path.join(BANK, 'MANIFEST.md'),

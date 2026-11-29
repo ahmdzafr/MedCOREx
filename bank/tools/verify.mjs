@@ -22,18 +22,25 @@ const recompute = (r) => {
 const mode = process.argv[2] || 'all';
 
 if (mode === 'all' || mode === 'canonical') {
-  // G1 — source fidelity
+  // G1 — source fidelity: every non-derived field equals source, UNLESS the diff
+  // is an authorized fill recorded in the append-only ledger (fills/applied.jsonl)
   const src = lines(PATHS.source);
   const can = lines(PATHS.canonical);
   const sm = new Map(src.map((r) => [r.id, r]));
-  const DERIVED = new Set(['discriminator', 'missing', 'status', 'concept_echo']);
+  const ledger = fs.existsSync(PATHS.appliedLedger) ? fs.readFileSync(PATHS.appliedLedger, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const authorized = new Set(ledger.flatMap((e) => e.keys.map((k) => `${e.id}|${k}`)));
   let bad = 0;
+  let filled = 0;
   for (const r of can) {
     const s = sm.get(r.id);
     if (!s) { bad++; continue; }
-    for (const k of Object.keys(s)) if (JSON.stringify(s[k]) !== JSON.stringify(r[k])) bad++;
+    for (const k of Object.keys(s)) {
+      if (JSON.stringify(s[k]) === JSON.stringify(r[k])) continue;
+      if (authorized.has(`${r.id}|${k}`)) { filled++; continue; }
+      bad++;
+    }
   }
-  gate('G1 source fidelity (7232 ids, content untouched)', can.length === src.length && src.length === 7232 && new Set(src.map((r) => r.id)).size === 7232 && bad === 0, `${bad} diffs`);
+  gate('G1 source fidelity (7232 ids; diffs only via authorized-fill ledger)', can.length === src.length && src.length === 7232 && new Set(src.map((r) => r.id)).size === 7232 && bad === 0, `${bad} unauthorized diffs, ${filled} authorized fills`);
 
   // G2 — derived fields recompute
   let stale = 0;

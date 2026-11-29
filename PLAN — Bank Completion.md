@@ -147,7 +147,7 @@ git add bank && git commit -m "feat(bank): derived work queues, complete view, m
 - Consumes: everything above.
 - Produces: `apply-fills.mjs <fills.jsonl>` — takes records `{id, layers:{...}}`; aborts on unknown id or non-layer field; by default only fills keys that are currently empty (`--overwrite` to replace); recomputes `missing`/`status`/`concept_echo` per touched record; then rebuilds views. `verify.mjs [canonical|views|fills|all]` runs the gates below.
 
-- [ ] **Step 1: Write `verify.mjs` gates** — G1 source fidelity (7,232 ids, non-derived fields deep-equal frozen source); G2 derived recompute (stored `missing`/`status`/`concept_echo` == recomputed, all records); G3 partition (exactly-once, sum 7,232, signature==filename, no complete-in-queue); G4 determinism (rebuild → byte-identical); G5 apply-fills fixture tests (unknown id aborts; overwrite-without-flag aborts; valid fill updates only target layers + derived; id set unchanged).
+- [ ] **Step 1: Write `verify.mjs` gates** — G1 source fidelity (7,232 ids; every non-derived field equals the frozen source UNLESS the diff is recorded in the append-only fills ledger `bank/fills/applied.jsonl` as an authorized fill); G2 derived recompute (stored `missing`/`status`/`concept_echo` == recomputed, all records); G3 partition (exactly-once, sum 7,232, signature==filename, no complete-in-queue); G4 determinism (rebuild → byte-identical); G5 apply-fills fixture tests (unknown id aborts; overwrite-without-flag aborts; valid fill updates only target layers + derived; id set unchanged).
 
 - [ ] **Step 2: Write `apply-fills.mjs`** per interface above.
 

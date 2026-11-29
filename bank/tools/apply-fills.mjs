@@ -46,7 +46,13 @@ for (const f of fills) {
 }
 
 fs.writeFileSync(PATHS.canonical, records.map((r) => JSON.stringify(r)).join('\n') + '\n');
-console.log(`applied ${touched} fill record(s) to canonical`);
+
+// audit trail: record every applied (id, layer) pair so verify can distinguish
+// authorized fills from corruption. Append-only; never rewritten.
+fs.mkdirSync(path.dirname(PATHS.appliedLedger), { recursive: true });
+const ledger = fills.map((f) => JSON.stringify({ id: f.id, keys: Object.keys(f.layers), applied_at: new Date().toISOString() })).join('\n') + '\n';
+fs.appendFileSync(PATHS.appliedLedger, ledger);
+console.log(`applied ${touched} fill record(s) to canonical; ledger updated`);
 
 const r = spawnSync(process.execPath, [path.join(import.meta.dirname, 'build-views.mjs')], { env: process.env, stdio: 'inherit' });
 process.exit(r.status ?? 1);
