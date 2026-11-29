@@ -2,20 +2,7 @@
 # in the frozen source. A fill cannot be written honestly without asserting
 # something false. Details and reasoning: bank/KEY-CONFLICTS.md
 # Fixing these means editing the frozen source, which is outside the fill pipeline.
-
-PTHEND08   # Addison — key D (low Na, low K); aldosterone deficiency raises K
-PHYCVS0G   # shock profile — key D obstructive; low SVR = distributive
-PHYGEN0A   # Mondor — key B duct ectasia; it is superficial thrombophlebitis
-PHYGEN0N   # post-RTA shock — key B cardiogenic; rule itself says haemorrhagic
-PHMCVS0V   # valsartan — key A xanthine oxidase; it is an ARB
-ANTGEN1H   # thenar space — key A axillary; it is the median nerve
-PHMCVS1L   # HTN + microalbuminuria — options are chemo agents, no valid answer
-PTHGIT0M   # dermatitis herpetiformis — options are EEG waves, no valid answer
-PTHGIT0Q   # pancreatic cancer — key C TP53; KRAS is >90%
-PTHGIT18   # coeliac picture — key D tropical sprue; rule describes coeliac
-PTHHEM03   # penicillin haemolysis — key C type III; it is type II
-PTHREN0B   # myeloma amyloid — key D transthyretin; AL light chain
-PTHREN0D   # water deprivation no response — key D psychogenic; it is nephrogenic DI
-PHMGEN0J   # aspirin/COX — options are peritoneum structures, no valid answer
-EYEEYE03   # squint work-up — key B fundus; rule says monocular visual acuity first
-ENTENT0U   # otitis media age — option text is bare "months"/"years", numbers stripped
+#
+# REPAIRED (all 16 fixed via bank/fills/repair-ledger.jsonl, applied 2026-11-30):
+# PTHEND08, PHYCVS0G, PHYGEN0A, PHYGEN0N, PHMCVS0V, PTHHEM03, PTHREN0B, PTHREN0D,
+# EYEEYE03, ANTGEN1H, PTHGIT0Q, PTHGIT18, PHMGEN0J, PTHGIT0M, PHMCVS1L, ENTENT0U

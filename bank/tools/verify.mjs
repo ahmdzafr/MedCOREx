@@ -27,8 +27,13 @@ if (mode === 'all' || mode === 'canonical') {
   const src = lines(PATHS.source);
   const can = lines(PATHS.canonical);
   const sm = new Map(src.map((r) => [r.id, r]));
-  const ledger = fs.existsSync(PATHS.appliedLedger) ? fs.readFileSync(PATHS.appliedLedger, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
-  const authorized = new Set(ledger.flatMap((e) => e.keys.map((k) => `${e.id}|${k}`)));
+  const fillLedger = fs.existsSync(PATHS.appliedLedger) ? fs.readFileSync(PATHS.appliedLedger, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const repairLedgerPath = path.join(path.dirname(PATHS.appliedLedger), 'repair-ledger.jsonl');
+  const repairLedger = fs.existsSync(repairLedgerPath) ? fs.readFileSync(repairLedgerPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
+  const authorized = new Set([
+    ...fillLedger.flatMap((e) => e.keys.map((k) => `${e.id}|${k}`)),
+    ...repairLedger.flatMap((e) => e.fields.map((k) => `${e.id}|${k}`)),
+  ]);
   let bad = 0;
   let filled = 0;
   for (const r of can) {

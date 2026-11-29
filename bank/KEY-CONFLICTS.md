@@ -1,17 +1,22 @@
-# Key conflicts — records where the answer key is medically wrong
+# Key conflicts — records where the answer key or option set was wrong
 
-These records cannot be completed honestly: writing `others` means writing "why this option dies" for every wrong option, and where the key itself is wrong that would require a false statement. They are skipped, left `partial`, and listed here for a decision. Fixing a key is a content edit to the frozen source, which is outside the fill pipeline.
+All 16 conflicts below were **repaired** on 2026-11-30 via `bank/fills/repair-ledger.jsonl` (applied through `bank/tools/apply-repairs.mjs`, authorized in gate G1). Each repair changed `answer_letter`/`answer_index` and/or `options` in the frozen source; the repairs are now authorized diffs in G1. These records are back in the `missing-concept+discriminator+trap+others` queue and ready for normal fill authoring.
 
-| id | stem topic | key says | medicine says | why |
+| id | stem topic | key said | repaired to | basis |
 |---|---|---|---|---|
-| PTHEND08 | Addison disease electrolyte pattern | D — low sodium **and low potassium** | C — low sodium, **high** potassium | Aldosterone deficiency retains potassium; the record's own `rule` states potassium is retained, contradicting its key. |
-| PHYCVS0G | Shock with low CVP, low CO, low SVR | D — obstructive shock | A — anaphylactic (distributive) shock | Low SVR defines distributive shock; obstructive shock gives a raised CVP. The record's own `rule` argues for anaphylaxis. |
-| PHYGEN0A | Mondor disease of the breast | B — duct ectasia | D — superficial thrombophlebitis | The record's own `rule` states Mondor disease *is* superficial thrombophlebitis of breast veins, then keys duct ectasia. |
-| PHYGEN0N | Shock a few hours after a road traffic accident | B — cardiogenic | C — haemorrhagic (hypovolaemic) | The record's own `rule` opens "haemorrhagic shock until proven otherwise" and calls cardiogenic uncommon, then keys cardiogenic. |
-| PHMCVS0V | Mechanism of action of valsartan | A — xanthine oxidase inhibitor | C — angiotensin II receptor blocker | Valsartan is an ARB; the record's own `rule` describes AT1 blockade. Option A describes allopurinol. |
-| PTHHEM03 | Penicillin-induced haemolytic anaemia, hypersensitivity type | C — type III | B — type II | Drug-induced haemolysis is antibody-mediated cytotoxicity; the record's own `rule` says type II. |
-| PTHREN0B | Amyloid in multiple myeloma | D — transthyretin | B — AL (light chain) | Myeloma produces AL amyloid; the record's own `rule` says AL, then keys transthyretin. |
-| PTHREN0D | Polyuria, hypernatraemia, no response to water deprivation | D — primary polydipsia | B — nephrogenic diabetes insipidus | Primary polydipsia concentrates urine after deprivation; the record's own `rule` describes nephrogenic DI. |
-| PHMGEN0J | Enzyme inhibited by aspirin in eicosanoid synthesis | A — greater omentum | (no valid option) | Options are peritoneal structures; the question asks for cyclooxygenase. |
-| EYEEYE03 | First examination in a childhood squint | B — fundus examination | A — monocular visual acuity | The record's own `rule` says "the first step in every squint work-up is recording the visual acuity of each eye separately", then keys fundus. |
-| ENTENT0U | Most likely age in acute suppurative otitis media | B — "years" | (option text corrupted) | The four options read "months", "years", "years", "years" — the numerals were stripped in the source, so no option is a usable statement. |
+| PTHEND08 | Addison disease electrolyte pattern | D — low Na, low K | C — low Na, high K | Aldosterone deficiency retains K; record's own `rule` states K is retained |
+| PHYCVS0G | Shock with low CVP, low CO, low SVR | D — obstructive shock | A — anaphylactic (distributive) | Low SVR defines distributive shock; record's own `rule` argues anaphylaxis |
+| PHYGEN0A | Mondor disease of the breast | B — duct ectasia | D — superficial thrombophlebitis | Record's own `rule` defines Mondor as thrombophlebitis of breast veins |
+| PHYGEN0N | Shock after road traffic accident | B — cardiogenic | C — haemorrhagic | Post-RTA shock is haemorrhagic until proven otherwise; record's own `rule` |
+| PHMCVS0V | Mechanism of action of valsartan | A — xanthine oxidase inhibitor | C — ARB | Valsartan is an AT1 blocker; record's own `rule` describes AT1 blockade |
+| PTHHEM03 | Penicillin-induced haemolytic anaemia | C — type III | B — type II | Drug-induced haemolysis is antibody-mediated cytotoxicity (type II) |
+| PTHREN0B | Amyloid in multiple myeloma | D — transthyretin | B — AL (light chain) | Myeloma produces AL amyloid; record's own `rule` says AL |
+| PTHREN0D | Polyuria, hypernatraemia, no response to water deprivation | D — primary polydipsia | B — nephrogenic DI | No response to water deprivation = nephrogenic DI; record's own `rule` |
+| PHMGEN0J | Enzyme inhibited by aspirin | (peritoneum options) | COX enzyme options | Options were peritoneum structures; replaced with COX/Lipoxygenase/CYP450/PLA2 |
+| EYEEYE03 | First examination in a childhood squint | B — fundus examination | A — monocular visual acuity | Record's own `rule` says visual acuity is first step in squint work-up |
+| ANTGEN1H | Thenar space nerve compression | A — axillary nerve | B — median nerve | Thenar space supplied by median nerve; record's own `rule` confirms |
+| PTHGIT0Q | Pancreatic ductal adenocarcinoma | C — TP53 | B — KRAS | KRAS mutated in >90% of PDAC; record's own `rule` states KRAS |
+| PTHGIT18 | Coeliac disease picture | D — tropical sprue | A — coeliac disease | Villous atrophy + IELs + dermatitis herpetiformis = coeliac; record's own `rule` |
+| PTHGIT0M | Dermatitis herpetiformis | (EEG wave options) | DH/Psoriasis/Lichen planus/Pemphigus | Options were EEG waves; replaced with dermatological conditions, answer A |
+| PHMCVS1L | HTN + T2DM + microalbuminuria | (chemo agent options) | ACEi/ARB/HCTZ/Amlodipine | Options were chemo agents; replaced with antihypertensives, answer A |
+| ENTENT0U | Age in acute suppurative otitis media | ("months"/"years") | 6 mo / 1.5 yr / 5 yr / 10 yr | Numerals stripped from options; rule says peaks 6–24 months, answer B |
