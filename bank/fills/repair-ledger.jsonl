@@ -113,3 +113,4 @@
 {"id":"MEDGIT3H","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T18:10:11.197Z"}
 {"id":"MEDGIT4J","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T18:11:34.109Z"}
 {"id":"MEDRSP02","fields":["options"],"applied_at":"2026-11-30T18:13:14.414Z"}
+{"id":"MEDRSP53","fields":["options","answer_letter","answer_index"],"applied_at":"2026-11-30T18:14:49.319Z"}
