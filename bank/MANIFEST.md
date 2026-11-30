@@ -3,9 +3,9 @@
 - Canonical: `bank/questions.jsonl` — **7232 records**
 - Source sha256: `f9eaa39bdadd09cb7fc0075b99935d53…` (frozen import, byte-faithful)
 - Completeness standard: live-render five — concept, discriminator, trap, rule, others (hook is bonus content, not counted)
-- Status: **complete 3141** · partial 3173 · bare 918
+- Status: **complete 3155** · partial 3159 · bare 918
 - concept_echo (concept === answer text): **2398** of 7232 — authored-concept rule applies to all future fills
-- Live-vintage discriminators imported: **4031 of 7232 records** (from 2787 unique authored stems in the live bank — repeated stems each inherit their copy)
+- Live-vintage discriminators imported: **4045 of 7232 records** (from 2787 unique authored stems in the live bank — repeated stems each inherit their copy)
 
 Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 
@@ -16,7 +16,7 @@ Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 | `bare.jsonl` | 128 | 66 | 457 | 72 | 54 | 141 | **918** |
 | `missing-concept+discriminator+rule+others.jsonl` | 24 | 8 | 63 | 9 | 10 | 23 | **137** |
 | `missing-concept+discriminator+trap.jsonl` | 4 | 1 | 81 | 2 | 5 | 4 | **97** |
-| `missing-concept+discriminator+trap+others.jsonl` | 0 | 0 | 290 | 54 | 57 | 28 | **429** |
+| `missing-concept+discriminator+trap+others.jsonl` | 0 | 0 | 276 | 54 | 57 | 28 | **415** |
 | `missing-discriminator.jsonl` | 62 | 15 | 91 | 10 | 14 | 40 | **232** |
 | `missing-discriminator+others.jsonl` | 2 | 3 | 4 | 1 | 0 | 0 | **10** |
 | `missing-discriminator+rule+others.jsonl` | 0 | 0 | 0 | 0 | 0 | 2 | **2** |
@@ -24,4 +24,4 @@ Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 | `missing-discriminator+trap+others.jsonl` | 8 | 0 | 5 | 0 | 1 | 1 | **15** |
 | `missing-discriminator+trap+rule+others.jsonl` | 258 | 125 | 417 | 163 | 77 | 163 | **1203** |
 | `missing-trap+rule+others.jsonl` | 215 | 38 | 386 | 54 | 44 | 153 | **890** |
-| `complete.jsonl` | 858 | 235 | 1215 | 217 | 212 | 404 | **3141** |
+| `complete.jsonl` | 858 | 235 | 1229 | 217 | 212 | 404 | **3155** |
