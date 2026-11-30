@@ -69,3 +69,6 @@
 {"id":"MEDGEN1H","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T15:07:45.723Z"}
 {"id":"MEDGEN1T","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T15:07:45.723Z"}
 {"id":"MEDGEN1Z","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T15:10:21.264Z"}
+{"id":"MEDGEN2E","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T15:12:18.099Z"}
+{"id":"MEDGEN2Q","fields":["options","answer_letter","answer_index"],"applied_at":"2026-11-30T15:12:18.101Z"}
+{"id":"MEDGEN3Y","fields":["options"],"applied_at":"2026-11-30T15:12:18.101Z"}

@@ -1,1 +1,3 @@
-{"id":"MEDGEN1Z","repairs":{"answer_letter":"C","answer_index":2}}
+{"id":"MEDGEN2E","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"MEDGEN2Q","repairs":{"options":["Oligospermia","Azoospermia","Aspermia","Teratospermia"],"answer_letter":"B","answer_index":1}}
+{"id":"MEDGEN3Y","repairs":{"options":["Cardiac tamponade","Pleural effusion","Ascites","Hydrocephalus"]}}
