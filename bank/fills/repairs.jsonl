@@ -1,32 +1,5 @@
-{"id":"PTHEND08","repairs":{"answer_letter":"C","answer_index":2}}
-{"id":"PHYCVS0G","repairs":{"answer_letter":"A","answer_index":0}}
-{"id":"PHYGEN0A","repairs":{"answer_letter":"D","answer_index":3}}
-{"id":"PHYGEN0N","repairs":{"answer_letter":"C","answer_index":2}}
-{"id":"PHMCVS0V","repairs":{"answer_letter":"C","answer_index":2}}
-{"id":"PTHHEM03","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"PTHREN0B","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"PTHREN0D","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"EYEEYE03","repairs":{"answer_letter":"A","answer_index":0}}
-{"id":"ANTGEN1H","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"PTHGIT0Q","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"PTHGIT18","repairs":{"answer_letter":"A","answer_index":0}}
-{"id":"PHMGEN0J","repairs":{"options":["Cyclooxygenase (COX)","Lipoxygenase","Cytochrome P450","Phospholipase A2"]}}
-{"id":"PTHGIT0M","repairs":{"options":["Dermatitis herpetiformis","Psoriasis","Lichen planus","Pemphigus vulgaris"]}}
-{"id":"PHMCVS1L","repairs":{"options":["ACE inhibitor (e.g., lisinopril)","ARB (e.g., losartan)","Hydrochlorothiazide","Amlodipine"]}}
-{"id":"ENTENT0U","repairs":{"options":["6 months","1.5 years","5 years","10 years"]}}
-{"id":"PTHEND08","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.863Z"}
-{"id":"PHYCVS0G","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PHYGEN0A","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PHYGEN0N","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PHMCVS0V","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHHEM03","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHREN0B","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHREN0D","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"EYEEYE03","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"ANTGEN1H","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHGIT0Q","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHGIT18","fields":["answer_letter","answer_index"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PHMGEN0J","fields":["options"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PTHGIT0M","fields":["options"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"PHMCVS1L","fields":["options"],"applied_at":"2026-11-29T23:17:23.865Z"}
-{"id":"ENTENT0U","fields":["options"],"applied_at":"2026-11-29T23:17:23.865Z"}
+{"id":"ENTENT5V","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"ENTENT5Y","repairs":{"answer_letter":"A","answer_index":0}}
+{"id":"MEDCNS0D","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"DRMSKN0E","repairs":{"answer_letter":"D","answer_index":3}}
+{"id":"RENREN0L","repairs":{"answer_letter":"C","answer_index":2}}
