@@ -1,5 +1,3 @@
-{"id":"MEDGEN40","repairs":{"options":["Benign paroxysmal positional vertigo","Meniere disease","Vestibular neuritis","Labyrinthitis"],"answer_letter":"A","answer_index":0}}
-{"id":"MEDGEN48","repairs":{"options":["Venous Doppler ultrasound","CT pulmonary angiography","Venography","D-dimer"],"answer_letter":"A","answer_index":0}}
-{"id":"MEDGEN4M","repairs":{"options":["Pulmonary oedema","Pneumonia","Pleural effusion","Pneumothorax"],"answer_letter":"A","answer_index":0}}
-{"id":"MEDGEN4R","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"MEDGEN56","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"MEDGEN59","repairs":{"options":["Tension pneumothorax","Simple pneumothorax","Hemothorax","Pleural effusion"],"answer_letter":"A","answer_index":0}}
+{"id":"MEDGEN5E","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"MEDGEN5U","repairs":{"answer_letter":"D","answer_index":3}}
