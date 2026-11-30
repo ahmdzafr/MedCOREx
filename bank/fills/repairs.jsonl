@@ -1,3 +1,5 @@
-{"id":"MEDGEN2E","repairs":{"answer_letter":"B","answer_index":1}}
-{"id":"MEDGEN2Q","repairs":{"options":["Oligospermia","Azoospermia","Aspermia","Teratospermia"],"answer_letter":"B","answer_index":1}}
-{"id":"MEDGEN3Y","repairs":{"options":["Cardiac tamponade","Pleural effusion","Ascites","Hydrocephalus"]}}
+{"id":"MEDGEN40","repairs":{"options":["Benign paroxysmal positional vertigo","Meniere disease","Vestibular neuritis","Labyrinthitis"],"answer_letter":"A","answer_index":0}}
+{"id":"MEDGEN48","repairs":{"options":["Venous Doppler ultrasound","CT pulmonary angiography","Venography","D-dimer"],"answer_letter":"A","answer_index":0}}
+{"id":"MEDGEN4M","repairs":{"options":["Pulmonary oedema","Pneumonia","Pleural effusion","Pneumothorax"],"answer_letter":"A","answer_index":0}}
+{"id":"MEDGEN4R","repairs":{"answer_letter":"B","answer_index":1}}
+{"id":"MEDGEN56","repairs":{"answer_letter":"B","answer_index":1}}
