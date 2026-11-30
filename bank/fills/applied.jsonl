@@ -1409,3 +1409,12 @@
 {"id":"PHYEND01","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:48:25.829Z"}
 {"id":"ANTEND07","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:48:25.829Z"}
 {"id":"BCHGEN0S","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:48:25.829Z"}
+{"id":"PHMCNS19","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.217Z"}
+{"id":"PHMCNS1A","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"FRMGEN1C","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"PTHGEN0F","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"BCHGEN0X","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"ANTENT02","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"ANTENT03","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"PTHGEN0J","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
+{"id":"ANTEYE01","keys":["discriminator","trap","rule","others"],"applied_at":"2026-11-30T23:53:17.219Z"}
