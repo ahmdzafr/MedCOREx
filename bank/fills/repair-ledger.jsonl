@@ -107,3 +107,7 @@
 {"id":"MEDGIT1E","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T16:20:07.809Z"}
 {"id":"MEDGIT1I","fields":["options","answer_letter","answer_index"],"applied_at":"2026-11-30T18:01:57.352Z"}
 {"id":"MEDGIT1Z","fields":["options","answer_letter","answer_index"],"applied_at":"2026-11-30T18:01:57.354Z"}
+{"id":"MEDGIT2H","fields":["options"],"applied_at":"2026-11-30T18:10:11.195Z"}
+{"id":"MEDGIT2L","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T18:10:11.197Z"}
+{"id":"MEDGIT3T","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T18:10:11.197Z"}
+{"id":"MEDGIT3H","fields":["answer_letter","answer_index"],"applied_at":"2026-11-30T18:10:11.197Z"}
