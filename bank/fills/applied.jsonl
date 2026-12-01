@@ -1535,3 +1535,12 @@
 {"id":"PHMEYE04","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:14:00.649Z"}
 {"id":"PHMEYE05","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:14:00.649Z"}
 {"id":"PHMEYE06","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:14:00.649Z"}
+{"id":"PTHREN04","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:53.997Z"}
+{"id":"PHMEYE08","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PTHREN06","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PTHREN09","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"ANTMSK0J","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PHMGEN03","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PHMGEN08","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PHMGEN0C","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
+{"id":"PTHREP05","keys":["discriminator","trap","rule","others"],"applied_at":"2026-12-01T00:17:54.002Z"}
