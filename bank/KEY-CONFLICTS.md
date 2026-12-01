@@ -1,6 +1,6 @@
 # Key conflicts — records where the answer key or option set was wrong
 
-All 16 conflicts below were **repaired** on 2026-11-30 via `bank/fills/repair-ledger.jsonl` (applied through `bank/tools/apply-repairs.mjs`, authorized in gate G1). Each repair changed `answer_letter`/`answer_index` and/or `options` in the frozen source; the repairs are now authorized diffs in G1. These records are back in the `missing-concept+discriminator+trap+others` queue and ready for normal fill authoring.
+The original 16 conflicts below were **repaired** on 2026-11-30 via `bank/fills/repair-ledger.jsonl` (applied through `bank/tools/apply-repairs.mjs`, authorized in gate G1). Further repairs corrected `RENREN0R`'s options, `HEMHEM2C`'s answer key, and `MEDGEN77`'s answer key. All 19 records now have the five required live layers and are marked complete.
 
 | id | stem topic | key said | repaired to | basis |
 |---|---|---|---|---|
@@ -20,3 +20,8 @@ All 16 conflicts below were **repaired** on 2026-11-30 via `bank/fills/repair-le
 | PTHGIT0M | Dermatitis herpetiformis | (EEG wave options) | DH/Psoriasis/Lichen planus/Pemphigus | Options were EEG waves; replaced with dermatological conditions, answer A |
 | PHMCVS1L | HTN + T2DM + microalbuminuria | (chemo agent options) | ACEi/ARB/HCTZ/Amlodipine | Options were chemo agents; replaced with antihypertensives, answer A |
 | ENTENT0U | Age in acute suppurative otitis media | ("months"/"years") | 6 mo / 1.5 yr / 5 yr / 10 yr | Numerals stripped from options; rule says peaks 6–24 months, answer B |
+| RENREN0R | Cause of bladder squamous cell carcinoma | A — options were unrelated drug names | A — schistosomiasis option restored; distractors now match the question | Original options contradicted the stem and rule; answer letter A retained |
+| HEMHEM2C | Malaria species with crescent-shaped gametocytes | C — *P. malariae* | B — *P. falciparum* | Crescent gametocytes are characteristic of *P. falciparum*; the original key contradicted the stem and rule |
+| MEDGEN77 | Reperfusion after STEMI in a patient who took sildenafil | B — fibrinolysis should be avoided | C — neither PCI nor fibrinolysis is contraindicated by sildenafil | Sildenafil contraindicates nitrates, not reperfusion; select PCI/fibrinolysis by standard STEMI criteria |
+
+`RENREN0R`'s `answer_text` still contains the imported value `Aspirin`, `HEMHEM2C`'s still says `Plasmodium malariae`, and `MEDGEN77`'s still says `Fibrinolysis`; the authorized repair tool does not support editing that field. Their answer keys and rules are corrected, and all required layers are complete.
