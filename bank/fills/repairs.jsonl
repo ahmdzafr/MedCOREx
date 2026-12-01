@@ -1,1 +1,9 @@
-{"id":"ONGREP6C","options":["Chlamydia","Beta haemolytic streptococcus","Escherichia coli","Staphylococcus aureus"],"others":{"A":"Chlamydia more often causes mild or late-onset postpartum infection, not the most virulent puerperal sepsis.","C":"Escherichia coli is a common postpartum pathogen but is less classically associated with fulminant puerperal sepsis than group A streptococcus.","D":"Staphylococcus aureus can cause wound infection and toxic shock, but group A streptococcus is the classic most virulent puerperal organism."}}
+{"id":"PHMREP01","repairs":{"answer_letter":"C","answer_index":2}}
+{"id":"PHMRSP02","repairs":{"answer_letter":"D","answer_index":3}}
+{"id":"PHMTOX1B","repairs":{"options":["Acute renal failure","Hepatic failure","Encephalopathy","Chemical pneumonitis from aspiration"]}}
+{"id":"EYEEYE23","repairs":{"answer_letter":"D","answer_index":3}}
+{"id":"ENTENT3Y","repairs":{"answer_letter":"A","answer_index":0}}
+{"id":"EYEEYE5L","repairs":{"answer_letter":"C","answer_index":2}}
+{"id":"ENTENT65","repairs":{"answer_letter":"C","answer_index":2}}
+{"id":"HEMHEM02","repairs":{"answer_letter":"D","answer_index":3}}
+{"id":"MSKMSK06","repairs":{"answer_letter":"C","answer_index":2}}
