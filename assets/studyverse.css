@@ -15,11 +15,6 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);color:var(--ink);background-color:var(--bg);line-height:1.55;min-height:100vh;overflow-x:hidden;transition:background-color .8s ease,color .8s ease}
-html[data-pattern=dots] body{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.4px,transparent 1.6px);background-size:22px 22px}
-html[data-pattern=grid] body{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:34px 34px}
-html[data-pattern=stripes] body{background-image:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--c2) 20%,transparent) 0 14px,transparent 14px 30px)}
-html[data-pattern=checks] body{background-image:conic-gradient(color-mix(in srgb,var(--c1) 11%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--c3) 11%,transparent) 0 75%,transparent 0);background-size:56px 56px}
-html[data-pattern=waves] body{background-image:radial-gradient(circle at 50% 0,transparent 13px,color-mix(in srgb,var(--c4) 20%,transparent) 14px 16px,transparent 17px);background-size:36px 18px}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:var(--c2)}
@@ -83,7 +78,7 @@ h3{font-size:1.25rem}
 .burger:active{transform:scale(.86);box-shadow:1px 1px 0 var(--ink)}
 .burger[aria-expanded=true]{background:var(--c2)}
 .burger::after{content:"";position:absolute;inset:-6px;border-radius:16px}
-.burger:focus-visible{outline:2px solid var(--c4);outline-offset:2px}
+.burger:focus-visible{outline:2px solid var(--focus,var(--c4));outline-offset:2px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:var(--dw);font-size:1.35rem;text-transform:none}
 .logo-mark{width:38px;height:38px;background:var(--c1);border:var(--bw) solid var(--ink);border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 6s ease-in-out infinite alternate;display:grid;place-items:center;font-size:1rem}
 .links{display:flex;gap:6px;flex-wrap:wrap}
@@ -105,7 +100,7 @@ h3{font-size:1.25rem}
 .icon-btn::after,.nav-tog::after{content:"";position:absolute;inset:-4px;border-radius:11px}
 .icon-btn:hover{transform:rotate(180deg) scale(1.1)}
 .icon-btn:active{transform:scale(.86)}
-.icon-btn:focus-visible,.nav-tog:focus-visible{outline:2px solid var(--c4);outline-offset:2px}
+.icon-btn:focus-visible,.nav-tog:focus-visible{outline:2px solid var(--focus,var(--c4));outline-offset:2px}
 .icon-btn[aria-pressed=true]{background:var(--c4)}
 /* topbar hide/show — chevron lives in the engine cluster, restore pill appears when hidden */
 .nav-tog{position:relative;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .25s var(--ease)}

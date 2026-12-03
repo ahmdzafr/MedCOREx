@@ -19,7 +19,7 @@ html[data-theme=dark]{--on-accent:#0d0d0d}
 /* ═══ Studyverse design system — ported to MedCoreX ═══ */
 :root{
   --bg:#fff4e0; --surface:#fffdf8; --ink:#1d1433;
-  --c1:#ff6b9a; --c2:#ffd34d; --c3:#4cc9d8; --c4:#9b7bff;
+  --c1:#ff6b9a; --c2:#ffd34d; --c3:#328b83; --c4:#9b7bff;
   --radius:14px; --bw:2px;
   --shadow:4px 4px 0 var(--ink);
   --shadow-hover:7px 7px 0 var(--ink);
@@ -33,5 +33,5 @@ html[data-theme=dark]{--on-accent:#0d0d0d}
   --muted:color-mix(in srgb,var(--ink) 68%,transparent);
   --line:color-mix(in srgb,var(--ink) 14%,transparent);
   --pill:min(var(--radius),999px);
-  --ok:#2fbf71; --bad:#f2385a;
+  --ok:#328b83; --bad:#f2385a;
 }

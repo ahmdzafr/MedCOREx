@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-pattern="dots">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedCORE Question Bank</title>
-<meta name="description" content="MedCORE Question Bank: practice mode with instant right or wrong and the full seven-layer breakdown.">
+<meta name="description" content="MedCORE Question Bank: practice with instant feedback and a complete question breakdown.">
 <link rel="stylesheet" href="/assets/studyverse.css">
 <link rel="stylesheet" href="/resources/medcore-question-bank/style.css">
 <script src="/assets/studyverse.js"></script>
@@ -36,11 +36,13 @@
 
   <!-- ============ SUBJECTS ============ -->
   <section id="home" hidden>
+    <p class="bank-status" id="bankMeta" role="status" aria-live="polite">Loading the updated question bank…</p>
+    <button class="btn ghost sm" id="bankRetry" type="button" hidden>Retry loading</button>
     <div class="hero">
       <div class="rv">
         <p class="eyebrow">◆ MedCORE · Practice mode</p>
         <h1 class="mega"><span>MedCORE</span> <span class="w2">Question</span> <span class="w3">Bank.</span></h1>
-        <p class="lede">Instant right or wrong with the <span class="hl">full seven-layer breakdown</span>: concept, discriminator, trap, rule, and why every other option dies. Choose a subject to start.</p>
+        <p class="lede">Instant right or wrong with a <span class="hl">complete question breakdown</span>: concept, discriminator, trap, rule, and why every other option dies. Choose a subject to start.</p>
         <div class="row"><button class="btn" data-scroll="subjects">Choose a subject ↓</button><button class="btn ghost" data-open-keys>Shortcuts</button></div>
       </div>
       <div class="hero-art rv" aria-hidden="true">

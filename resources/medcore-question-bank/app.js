@@ -5,31 +5,48 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const L=['A','B','C','D','E'];
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- saved progress · medcore_qb → medcore.qb one-time migration ---------- */
-let P={fs:1,best:0,subj:{}};
+/* ---------- new bank progress uses stable IDs; legacy progress stays untouched ---------- */
+const PROGRESS_KEY='medcore.qb.v2';
+let P={fs:1,best:0,subj:{}},legacyProgressFound=false;
 try{
-  let raw=localStorage.getItem('medcore.qb');
-  if(raw==null){
-    raw=localStorage.getItem('medcore_qb');
-    if(raw!=null){ try{localStorage.setItem('medcore.qb',raw)}catch(e){} }
-  }
-  if(raw) P=Object.assign(P,JSON.parse(raw));
-}catch(e){}
-try{localStorage.removeItem('medcore_qb')}catch(e){}
-const save=()=>{try{localStorage.setItem('medcore.qb',JSON.stringify(P))}catch(e){}};
-const stOf=id=>P.subj[id]||(P.subj[id]={ans:{},flags:[],conf:{},cur:0,time:0});
+  const raw=localStorage.getItem(PROGRESS_KEY);
+  if(raw){const saved=JSON.parse(raw);if(saved&&typeof saved==='object')P=Object.assign(P,saved)}
+  else legacyProgressFound=!!(localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
+}catch(e){console.warn('Could not read saved question-bank progress.',e)}
+if(!P.subj||typeof P.subj!=='object'||Array.isArray(P.subj))P.subj={};
+const save=()=>{try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(P))}catch(e){console.warn('Could not save question-bank progress.',e)}};
+const stOf=id=>{
+  let state=P.subj[id];
+  if(!state||typeof state!=='object'||Array.isArray(state))state=P.subj[id]={ans:{},flags:[],conf:{},cur:0,curId:null,time:0};
+  if(!state.ans||typeof state.ans!=='object'||Array.isArray(state.ans))state.ans={};
+  if(!Array.isArray(state.flags))state.flags=[];
+  if(!state.conf||typeof state.conf!=='object'||Array.isArray(state.conf))state.conf={};
+  if(!Number.isFinite(state.cur)||state.cur<0)state.cur=0;
+  if(!Number.isFinite(state.time)||state.time<0)state.time=0;
+  return state;
+};
 document.documentElement.style.setProperty('--qs',P.fs);
 
-const tally=(S,st)=>{let g=0,r=0;Object.entries(st.ans).forEach(([i,a])=>{const q=S.questions[i];if(!q)return;a===q.answer?g++:r++});return {g,r,n:S.questions.length}};
+const answerFor=(state,q)=>{
+  const record=state.ans[q.id];
+  return record&&record.revision===q.revision&&Number.isInteger(record.choice)&&record.choice>=0&&record.choice<q.options.length?record.choice:undefined;
+};
+const tally=(S,state)=>{
+  let g=0,r=0;
+  S.questions.forEach(q=>{const answer=answerFor(state,q);if(answer===undefined)return;answer===q.answer?g++:r++});
+  return {g,r,n:S.questions.length};
+};
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* =========================================================
    ROUTER  #/  = subjects,  #/s/<id> = practice
    ========================================================= */
-let S=null,st=null,streak=0,sel=null;
+let SUBJECTS=[],bankReady=false,S=null,st=null,streak=0,sel=null;
 function route(){
+  if(!bankReady)return;
   const m=location.hash.match(/^#\/s\/([\w-]+)/),subj=m&&SUBJECTS.find(s=>s.id===m[1]);
   stopClock();
-  if(subj){S=subj;st=stOf(S.id);st.conf=st.conf||{};showPractice()}
+  if(subj){S=subj;st=stOf(S.id);showPractice()}
   else{S=null;showHome()}
   scrollTo({top:0});
 }
@@ -41,14 +58,16 @@ addEventListener('hashchange',route);
 $('#tips').innerHTML=[...TIPS,...TIPS].map(t=>`<span>${t}</span>`).join('');
 function showHome(){
   $('#practice').hidden=true;$('#home').hidden=false;
+  $('#bankRetry').hidden=true;
+  $('#bankMeta').textContent=`Loaded ${SUBJECTS.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} complete questions from the current question bank.${legacyProgressFound?' Earlier progress is preserved separately and has not been applied to this bank.':''}`;
   let g=0,r=0,time=0;
   SUBJECTS.forEach(s=>{const t=tally(s,stOf(s.id));g+=t.g;r+=t.r;time+=stOf(s.id).time});
   SV.countUp($('#stAnswered'),g+r);SV.countUp($('#stAcc'),g+r?Math.round(g/(g+r)*100):0,'%');SV.countUp($('#stBest'),P.best);SV.countUp($('#stTime'),Math.round(time/60));
   $('#subjGrid').innerHTML=SUBJECTS.map((s,i)=>{const t=tally(s,stOf(s.id));const done=t.g+t.r;
-    return `<button class="card hov subj rv" data-go="${s.id}" style="--accent:var(--c${i%4+1})">
+    return `<button class="card hov subj rv" data-go="${esc(s.id)}" style="--accent:var(--c${i%4+1})">
       <div class="top"><span class="no">${String(i+1).padStart(2,'0')}</span></div>
-      <h3>${s.name}</h3>
-      <div class="prog" aria-label="${done} of ${t.n} answered"><i class="g" style="width:${t.g/t.n*100}%"></i><i class="r" style="width:${t.r/t.n*100}%"></i></div>
+      <h3>${esc(s.name)}</h3>
+      <div class="prog" aria-label="${done} of ${t.n} answered"><i class="g" style="width:${t.n?t.g/t.n*100:0}%"></i><i class="r" style="width:${t.n?t.r/t.n*100:0}%"></i></div>
       <div class="foot"><span>${done} / ${t.n} answered${done?` · ${Math.round(t.g/done*100)}%`:''}</span><span class="go">${done?'Resume':'Start'} →</span></div>
     </button>`}).join('');
   SV.stagger($('#home'));
@@ -62,7 +81,9 @@ function showPractice(){
   $('#home').hidden=true;$('#practice').hidden=false;
   $('#pName').textContent=S.name;
   streak=0;sel=null;
-  st.cur=Math.min(st.cur,S.questions.length-1);
+  if(st.curId&&S.indexById.has(st.curId))st.cur=S.indexById.get(st.curId);
+  st.cur=Math.max(0,Math.min(Math.floor(st.cur),S.questions.length-1));
+  st.curId=S.questions[st.cur].id;
   drawClock();
   renderQ();renderScore();renderRail();
 }
@@ -72,21 +93,21 @@ const LAYERS=[['concept','Concept'],['discriminator','Discriminator'],['trap','T
 function breakdown(q){
   const Ly=q.layers||{};let n=0;
   return `<div class="bd">${LAYERS.filter(([k])=>Ly[k]).map(([k,label])=>{n++;
-    const body=k==='others'?`<ul>${Object.entries(Ly.others).map(([l,t])=>`<li><b>${l}</b><span>${t}</span></li>`).join('')}</ul>`:`<p>${Ly[k]}</p>`;
+    const body=k==='others'?`<ul>${Object.entries(Ly.others).map(([l,t])=>`<li><b>${esc(l)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:`<p>${esc(Ly[k])}</p>`;
     return `<div class="layer${k==='others'?' wide':''}" style="--accent:var(--c${(n-1)%4+1});--i:${n}"><h4><span>${n}</span>${label}</h4>${body}</div>`}).join('')}</div>`;
 }
 
 /* ---------- one question ---------- */
 function renderQ(){
-  const i=st.cur,q=S.questions[i],a=st.ans[i],done=a!==undefined,ok=done&&a===q.answer,flag=st.flags.includes(i);
+  const i=st.cur,q=S.questions[i],a=answerFor(st,q),done=a!==undefined,ok=done&&a===q.answer,flag=st.flags.includes(q.id);
   const ready=sel!==null;
   $('#qcard').innerHTML=`
     <div class="qhead"><span class="qno">Question ${i+1} <span class="muted" style="font-size:.8em">of ${S.questions.length}</span></span>
       <button class="flag" id="flagBtn" aria-pressed="${flag}">⚑ ${flag?'Flagged':'Flag'}</button></div>
-    <p class="stem">${q.q}</p>
+    <p class="stem">${esc(q.q)}</p>
     <div class="opts" role="group" aria-label="Answer options">${q.options.map((o,j)=>{
       let cls='';if(done){if(j===q.answer)cls='correct';else if(j===a)cls='wrong';else cls='dim'}else if(j===sel)cls='sel';
-      return `<button class="opt ${cls}" data-a="${j}" ${done?'disabled':''} aria-label="Option ${L[j]}: ${o}"><span class="let">${L[j]}</span><span>${o}</span>${done&&j===q.answer?'<span class="mark">✓</span>':done&&j===a?'<span class="mark">✗</span>':`<span class="key">${j+1}</span>`}</button>`}).join('')}</div>
+      return `<button class="opt ${cls}" data-a="${j}" ${done?'disabled':''} aria-label="Option ${L[j]}: ${esc(o)}"><span class="let">${L[j]}</span><span>${esc(o)}</span>${done&&j===q.answer?'<span class="mark">✓</span>':done&&j===a?'<span class="mark">✗</span>':`<span class="key">${j+1}</span>`}</button>`}).join('')}</div>
     ${done?`<div class="verdict ${ok?'good':'bad'}"><span class="vtxt">${ok?'✓ Correct!':'✗ Not quite.'} The answer is ${L[q.answer]}.</span><button class="btn ghost sm" id="expandBtn">⤢ Expand <kbd>E</kbd></button></div>
       <div class="bd-wrap"><div class="bd-head"><h3>Question breakdown</h3></div>${breakdown(q)}</div>`
     :`<div class="conf-row${ready?' ready':''}" id="confRow" role="group" aria-label="Confidence">
@@ -110,16 +131,16 @@ $('#qcard').addEventListener('click',e=>{
 });
 function selectOpt(j){
   const i=st.cur,q=S.questions[i];
-  if(st.ans[i]!==undefined||j>=q.options.length)return;
+  if(answerFor(st,q)!==undefined||j<0||j>=q.options.length)return;
   sel=j;renderQ();
 }
 function lockIn(conf){
   const i=st.cur,q=S.questions[i];
-  if(st.ans[i]!==undefined||sel===null)return;
+  if(answerFor(st,q)!==undefined||sel===null)return;
   const j=sel;
-  st.ans[i]=j;
+  st.ans[q.id]={choice:j,revision:q.revision};
   st.conf=st.conf||{};
-  st.conf[i]=conf;
+  st.conf[q.id]=conf;
   const ok=j===q.answer;
   if(ok){streak++;if(streak>P.best)P.best=streak;const el=$(`#qcard [data-a="${j}"]`);if(el){const b=el.getBoundingClientRect();SV.burst(b.left+40,b.top+b.height/2)}if(streak%5===0)SV.toast(`${streak} in a row`)}
   else streak=0;
@@ -131,12 +152,16 @@ function go(d){
   const n=st.cur+d;
   if(n<0)return;
   if(n>=S.questions.length){const t=tally(S,st);SV.toast(`End of ${S.name}: ${t.g} right, ${t.r} wrong, ${t.n-t.g-t.r} left`);SV.burst(innerWidth/2,innerHeight/3,60);return}
-  st.cur=n;sel=null;save();renderQ();
+  st.cur=n;st.curId=S.questions[n].id;sel=null;save();renderQ();
   if(innerWidth<1000)$('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('#prevBtn').onclick=()=>go(-1);
 $('#nextBtn').onclick=()=>go(1);
-function toggleFlag(){const i=st.cur;st.flags=st.flags.includes(i)?st.flags.filter(x=>x!==i):[...st.flags,i];save();renderQ();SV.toast(st.flags.includes(i)?'Flagged for review':'Flag removed');renderRail()}
+function toggleFlag(){
+  const id=S.questions[st.cur].id,wasFlagged=st.flags.includes(id);
+  st.flags=wasFlagged?st.flags.filter(x=>x!==id):[...st.flags,id];
+  save();renderQ();SV.toast(wasFlagged?'Flag removed':'Flagged for review');renderRail();
+}
 
 /* ---------- rail: jump, progress, review ---------- */
 function renderRail(){
@@ -147,7 +172,8 @@ function renderRail(){
   $('#barTxt').textContent=`${done} / ${n} answered`;
   $('#trRight b').textContent=t.g;
   $('#trWrong b').textContent=t.r;
-  $('#trFlag b').textContent=st.flags.length;
+  const flags=st.flags.filter(id=>S.indexById.has(id));
+  $('#trFlag b').textContent=flags.length;
   $('#trLeft b').textContent=left;
   const jumpInput=$('#jumpInput');
   jumpInput.max=n;
@@ -155,11 +181,12 @@ function renderRail(){
   /* confidence: accuracy grouped by how sure you were */
   const conf=st.conf||{},groups={sure:[0,0],guess:[0,0],blind:[0,0]};
   let unmarked=0;
-  Object.keys(st.ans).forEach(k=>{
-    const i=+k,q=S.questions[i];if(!q)return;
-    const c=conf[i];
+  Object.keys(st.ans).forEach(id=>{
+    const i=S.indexById.get(id);if(i===undefined)return;
+    const q=S.questions[i],answer=answerFor(st,q);if(answer===undefined)return;
+    const c=conf[id];
     if(!c||!groups[c]){unmarked++;return}
-    groups[c][1]++;if(st.ans[i]===q.answer)groups[c][0]++;
+    groups[c][1]++;if(answer===q.answer)groups[c][0]++;
   });
   const confTally=$('#confTally'),confEmpty=$('#confEmpty');
   const rows=[];
@@ -172,8 +199,12 @@ function renderRail(){
   confTally.innerHTML=rows.join('');
   /* review: wrong answers + flags, nearest first, capped */
   const items=[];
-  Object.keys(st.ans).forEach(k=>{const i=+k;if(S.questions[i]&&st.ans[i]!==S.questions[i].answer)items.push({i,w:true})});
-  st.flags.forEach(i=>{if(!items.some(x=>x.i===i))items.push({i,w:false})});
+  Object.keys(st.ans).forEach(id=>{
+    const i=S.indexById.get(id);if(i===undefined)return;
+    const q=S.questions[i],answer=answerFor(st,q);
+    if(answer!==undefined&&answer!==q.answer)items.push({i,w:true});
+  });
+  flags.forEach(id=>{const i=S.indexById.get(id);if(!items.some(x=>x.i===i))items.push({i,w:false})});
   items.sort((a,b)=>a.i-b.i);
   const CAP=48;
   const list=$('#reviewList'),empty=$('#reviewEmpty'),more=$('#reviewMore');
@@ -184,12 +215,16 @@ function renderRail(){
     `<button class="qchip ${w?'w':'f'} ${i===st.cur?'cur':''}" data-q="${i}">${i+1}${w?'':' ⚑'}</button>`).join('');
 }
 $('#jumpForm').addEventListener('submit',e=>{e.preventDefault();jumpTo(parseInt($('#jumpInput').value,10)-1)});
-$('#firstUnanswered').onclick=()=>{const i=S.questions.findIndex((q,i)=>st.ans[i]===undefined);jumpTo(i<0?0:i)};
-$('#firstFlagged').onclick=()=>{if(!st.flags.length){SV.toast('No flagged questions yet');return}const next=st.flags.find(i=>i>st.cur);jumpTo(next!==undefined?next:st.flags.slice().sort((a,b)=>a-b)[0])};
+$('#firstUnanswered').onclick=()=>{const i=S.questions.findIndex(q=>answerFor(st,q)===undefined);jumpTo(i<0?0:i)};
+$('#firstFlagged').onclick=()=>{
+  const flagged=st.flags.map(id=>S.indexById.get(id)).filter(Number.isInteger).sort((a,b)=>a-b);
+  if(!flagged.length){SV.toast('No flagged questions yet');return}
+  jumpTo(flagged.find(i=>i>st.cur)??flagged[0]);
+};
 function jumpTo(i){
   if(!Number.isFinite(i))return;
   i=Math.max(0,Math.min(S.questions.length-1,i));
-  st.cur=i;sel=null;save();renderQ();renderRail();
+  st.cur=i;st.curId=S.questions[i].id;sel=null;save();renderQ();renderRail();
   $('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('#reviewList').addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)jumpTo(+c.dataset.q)});
@@ -224,14 +259,14 @@ qsearch.addEventListener('keydown',e=>{
 /* ---------- full breakdown dialog ---------- */
 const bdDlg=$('#bdDlg');
 function openBd(){
-  const q=S.questions[st.cur],a=st.ans[st.cur];
+  const q=S.questions[st.cur],a=answerFor(st,q);
   if(a===undefined){SV.toast('Answer the question first');return}
   $('#bdTitle').textContent=`Question ${st.cur+1} · full breakdown`;
-  $('#bdBody').innerHTML=`<p class="stem">${q.q}</p><div class="verdict ${a===q.answer?'good':'bad'}" style="margin:0 0 18px"><span class="vtxt">Answer ${L[q.answer]}: ${q.options[q.answer]}${a!==q.answer?` · you chose ${L[a]}`:''}</span></div>${breakdown(q)}`;
+  $('#bdBody').innerHTML=`<p class="stem">${esc(q.q)}</p><div class="verdict ${a===q.answer?'good':'bad'}" style="margin:0 0 18px"><span class="vtxt">Answer ${L[q.answer]}: ${esc(q.options[q.answer])}${a!==q.answer?` · you chose ${L[a]}`:''}</span></div>${breakdown(q)}`;
   $('#bdPrev').disabled=st.cur===0;
   if(!bdDlg.open)bdDlg.showModal();
 }
-$('#bdPrev').onclick=()=>{bdDlg.close();go(-1);if(st.ans[st.cur]!==undefined)openBd()};
+$('#bdPrev').onclick=()=>{bdDlg.close();go(-1);if(st&&answerFor(st,S.questions[st.cur])!==undefined)openBd()};
 $('#bdNext').onclick=()=>{bdDlg.close();go(1)};
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $$('[data-open-keys]').forEach(b=>b.onclick=()=>$('#keysDlg').showModal());
@@ -250,7 +285,7 @@ function restart(){
   if(!S)return;
   if(Date.now()-armed>3000){armed=Date.now();SV.toast(`Restart ${S.name}? Press again within 3 seconds to clear answers, flags and time`);return}
   armed=0;
-  stopClock();P.subj[S.id]={ans:{},flags:[],conf:{},cur:0,time:0};st=P.subj[S.id];streak=0;sel=null;save();drawClock();SV.toast('Fresh start');renderQ();renderRail();renderScore();
+  stopClock();P.subj[S.id]={ans:{},flags:[],conf:{},cur:0,curId:S.questions[0].id,time:0};st=P.subj[S.id];streak=0;sel=null;save();drawClock();SV.toast('Fresh start');renderQ();renderRail();renderScore();
 }
 
 
@@ -265,7 +300,7 @@ addEventListener('keydown',e=>{
   if(k===' '){e.preventDefault();go(1);return}
   if(k==='ArrowRight'){go(1);return}
   if(k==='ArrowLeft'){go(-1);return}
-  const answered=st.ans[st.cur]!==undefined;
+  const answered=answerFor(st,S.questions[st.cur])!==undefined;
   if(!answered){
     if(sel!==null){
       const c={s:'sure',g:'guess',b:'blind'}[k.toLowerCase()];
@@ -275,11 +310,55 @@ addEventListener('keydown',e=>{
     const n='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k.toLowerCase());
     if(n>=0&&n<S.questions[st.cur].options.length){selectOpt(n);return}
   }
-  if(k==='e'||k==='E'){if(st.ans[st.cur]!==undefined)openBd();return}
+  if(k==='e'||k==='E'){if(answerFor(st,S.questions[st.cur])!==undefined)openBd();return}
   if(k==='f'||k==='F'){toggleFlag();return}
   if(k==='r'||k==='R'){restart();return}
 });
 
 /* ---------- init ---------- */
 $$('[data-scroll]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.scroll).scrollIntoView({behavior:reduce?'auto':'smooth'}));
-route();
+$('#bankRetry').onclick=initializeQuestionBank;
+async function initializeQuestionBank(){
+  bankReady=false;S=null;
+  $('#home').hidden=false;$('#practice').hidden=true;
+  $('#bankMeta').classList.remove('error');
+  $('#bankRetry').hidden=true;
+  $('#bankMeta').textContent='Loading the updated question bank…';
+  document.querySelector('main').setAttribute('aria-busy','true');
+  try{
+    const bank=await loadQuestionBank();
+    SUBJECTS=bank.subjects;
+    bankReady=true;
+    document.querySelector('main').setAttribute('aria-busy','false');
+    route();
+  }catch(error){
+    console.error('Question bank failed to load.',error);
+    $('#bankMeta').classList.add('error');
+    $('#bankMeta').textContent=`The updated question bank could not be loaded. ${error.message}`;
+    $('#bankRetry').hidden=false;
+    document.querySelector('main').setAttribute('aria-busy','false');
+  }
+}
+document.addEventListener('medcore:synced',()=>{
+  try{
+    const raw=localStorage.getItem(PROGRESS_KEY);
+    if(!raw){
+      legacyProgressFound=!!(localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
+      if(bankReady&&!S)showHome();
+      return;
+    }
+    const saved=JSON.parse(raw);
+    if(!saved||typeof saved!=='object')return;
+    P=Object.assign({fs:1,best:0,subj:{}},saved);
+    if(!P.subj||typeof P.subj!=='object'||Array.isArray(P.subj))P.subj={};
+    if(S){
+      st=stOf(S.id);
+      if(st.curId&&S.indexById.has(st.curId))st.cur=S.indexById.get(st.curId);
+      st.cur=Math.max(0,Math.min(Math.floor(st.cur),S.questions.length-1));
+      st.curId=S.questions[st.cur].id;
+      if(answerFor(st,S.questions[st.cur])!==undefined)sel=null;
+      renderQ();renderScore();renderRail();drawClock();
+    }else if(bankReady)showHome();
+  }catch(error){console.warn('Could not adopt synced question-bank progress.',error)}
+});
+initializeQuestionBank();

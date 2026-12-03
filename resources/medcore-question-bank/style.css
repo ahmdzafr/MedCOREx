@@ -8,7 +8,7 @@
    ========================================================= */
 :root{
   --bg:#fff4e0; --surface:#fffdf8; --ink:#1d1433;
-  --c1:#ff6b9a; --c2:#ffd34d; --c3:#4cc9d8; --c4:#9b7bff;
+  --c1:#ff6b9a; --c2:#ffd34d; --c3:#328b83; --c4:#9b7bff;
   --radius:18px; --bw:3px;
   --shadow:6px 6px 0 var(--ink);
   --shadow-hover:10px 10px 0 var(--ink);
@@ -169,11 +169,15 @@ body{
 /* =========================================================
    MODULE · QUESTIONS BANK  — nav chip, subjects, practice
    ========================================================= */
-:root{--ok:#2fbf71;--bad:#f2385a;--qs:1}
+:root{--ok:#328b83;--bad:#f2385a;--qs:1}
 /* =========================================================
    SUBJECTS GRID
    ========================================================= */
 #home,#practice{padding-bottom:120px}
+.bank-status{margin:18px 0 0;font-size:.92rem;font-weight:700;overflow-wrap:anywhere}
+.bank-status.error{color:var(--bad)}
+#bankRetry[hidden]{display:none}
+#bankRetry:not([hidden]){margin-top:8px}
 .subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
 .subj{text-align:left;display:flex;flex-direction:column;gap:16px;cursor:pointer;font:inherit;min-height:190px}
 .stats+h2{margin-top:38px}

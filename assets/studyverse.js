@@ -27,8 +27,41 @@ const IC={
 /* ── engine (verbatim from index.html) ── */
 const rand=(a,b)=>Math.random()*(b-a)+a;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const hsl=(h,s,l)=>`hsl(${Math.round((h%360+360)%360)} ${Math.round(s)}% ${Math.round(l)}%)`;
+const hsl=(h,s,l)=>{
+  const hue=(h%360+360)%360;
+  const paletteHue=hue>=64.5&&hue<=165.5?168+(hue-64.5)*22/101:hue;
+  return `hsl(${Math.round(paletteHue)} ${Math.round(s)}% ${Math.round(l)}%)`;
+};
+const lightAccent=(h,s,l)=>{
+  const hue=(h%360+360)%360,isTeal=hue>=64.5&&hue<=196;
+  return hsl(h,s>52&&isTeal?52:s,l>55&&isTeal?55:l);
+};
+const darkHsl=(h,s,l)=>{
+  const hue=(h%360+360)%360;
+  const paletteHue=hue>=27.5&&hue<=65.5?190+(hue-27.5)*30/38:hue;
+  return hsl(paletteHue,s,l);
+};
 const SCHEMES={Triadic:[0,120,240,60],Complementary:[0,180,30,210],Split:[0,150,210,45],Analogous:[0,32,64,-32],Tetradic:[0,90,180,270],Candy:[0,300,60,200],Monochromatic:[0,18,36,54],SplitComplement:[0,150,210,330],Vibrant:[0,60,120,240],Sunset:[0,25,50,200],Ocean:[0,180,200,225],Forest:[0,120,240,150],Pastel:[0,30,60,90],Retro:[0,300,240,60],Electric:[0,60,120,180],Neon:[0,90,210,300]};
+const DARK_PALETTE_KEYS=['--bg','--surface','--ink','--c1','--c2','--c3','--c4','--muted','--line','--on-accent','--focus','--ok','--bad','--shadow','--shadow-hover'];
+function makeDarkPalette(){
+  const h=rand(0,360),offsets=pick(Object.values(SCHEMES));
+  const accent=offset=>darkHsl(h+offset+rand(-8,8),rand(54,82),rand(22,26));
+  const c1=accent(offsets[0]),c2=accent(offsets[1]);
+  const c3=accent(offsets[2]),c4=accent(offsets[3]);
+  const ink=pick(['#cbd5e1','#d1d5db','#dbeafe']);
+  return {
+    '--bg':darkHsl(h+rand(-8,8),rand(28,48),rand(4,8)),
+    '--surface':darkHsl(h+rand(-7,7),rand(22,42),rand(10,16)),
+    '--ink':ink,'--c1':c1,'--c2':c2,'--c3':c3,'--c4':c4,
+    '--muted':darkHsl(h+rand(-10,10),rand(10,22),rand(64,72)),
+    '--line':`color-mix(in srgb,${ink} ${Math.round(rand(14,22))}%,transparent)`,
+    '--on-accent':'#f1f5f9','--focus':darkHsl(h+rand(-12,12),rand(60,82),rand(66,74)),
+    '--ok':darkHsl(174+rand(-6,6),rand(48,62),26),
+    '--bad':darkHsl(rand(-8,8),rand(62,78),30),
+    '--shadow':`0 8px 24px -8px rgba(0,0,0,${rand(.55,.72).toFixed(2)})`,
+    '--shadow-hover':`0 12px 30px -8px rgba(0,0,0,${rand(.68,.86).toFixed(2)})`
+  };
+}
 const DISPLAY=[
  {f:'Futura,"Century Gothic","Trebuchet MS",sans-serif',w:800,c:'uppercase',t:'.01em'},
  {f:'Rockwell,"Roboto Slab",Georgia,serif',w:800,c:'none',t:'-.01em'},
@@ -53,8 +86,8 @@ function makeTheme(){
   const h=rand(0,360), name=Object.keys(SCHEMES), scheme=pick(name), offs=SCHEMES[scheme], s=rand(74,96);
   const d=pick(DISPLAY), sh=pick(SHADOWS);
   return {name:`${pick(ADJ)} ${pick(NOUN)}`, scheme, vars:{
-    '--c1':hsl(h+offs[0],s,rand(60,68)),'--c2':hsl(h+offs[1],s,rand(62,72)),
-    '--c3':hsl(h+offs[2],s,rand(60,70)),'--c4':hsl(h+offs[3],s*.9,rand(64,74)),
+    '--c1':lightAccent(h+offs[0],s,rand(60,68)),'--c2':lightAccent(h+offs[1],s,rand(62,72)),
+    '--c3':lightAccent(h+offs[2],s,rand(60,70)),'--c4':lightAccent(h+offs[3],s*.9,rand(64,74)),
     '--bg':hsl(h+offs[1]*.25,rand(70,95),rand(93,96)),
     '--surface':hsl(h,100,rand(98.5,99.5)),
     '--ink':hsl(h+200,rand(35,60),rand(9,15)),
@@ -65,22 +98,17 @@ function makeTheme(){
     '--shadow':sh[0],'--shadow-hover':sh[1],
     '--title-shadow':pick(['2px 2px 0 var(--c2)','3px 3px 0 var(--c3)','none','-2px 2px 0 var(--c1)']),
     '--tilt':pick(['0deg','-1deg','1.2deg','-2deg'])},
-    pattern:pick(['dots','grid','stripes','checks','waves','plain'])};
+    darkVars:makeDarkPalette()};
 }
 let current;
 function hue(v){const m=String(v).match(/hsl\(\s*([\d.]+)/);return m?+m[1]:0}
 function paint(){
   const r=document.documentElement;
+  if(r.dataset.theme!=='dark') DARK_PALETTE_KEYS.forEach(k=>r.style.removeProperty(k));
   Object.entries(current.vars).forEach(([k,v])=>r.style.setProperty(k,v));
-  r.dataset.pattern=current.pattern;
   if(r.dataset.theme==='dark'){
-    r.style.setProperty('--bg', hsl(hue(current.vars['--bg']),26,8));
-    r.style.setProperty('--surface', hsl(hue(current.vars['--surface']),22,12));
-    r.style.setProperty('--ink','#FFFFFF');
-    r.style.setProperty('--muted','rgba(255,255,255,.74)');
-  } else {
-    /* engine has no --muted value: clear the dark inline so :root light value applies */
-    r.style.removeProperty('--muted');
+    current.darkVars ||= makeDarkPalette();
+    Object.entries(current.darkVars).forEach(([k,v])=>r.style.setProperty(k,v));
   }
   const tn=document.getElementById('themeName'); if(tn) tn.textContent=current.name;
   try{document.dispatchEvent(new CustomEvent('sv:theme',{detail:{theme:current,mode:r.dataset.theme}}))}catch(e){}
@@ -98,21 +126,24 @@ function syncMode(){
   b.setAttribute('aria-pressed',d); b.innerHTML=d?IC.sun:IC.moon;
 }
 document.addEventListener('click',e=>{
-  if(e.target.id==='modeBtn'){
+  const target=e.target instanceof Element?e.target.closest('button'):null;
+  if(target?.id==='modeBtn'){
     const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=n;
     try{localStorage.setItem(MKEY,n)}catch(err){}
-    syncMode(); paint(); toast(n==='dark'?'Dark mode on':'Light mode on');
+    syncMode(); paint();
   }
 });
 let LOCK=null; try{LOCK=JSON.parse(localStorage.getItem('mx-lock')||'null')}catch(e){}
 function saveLock(){try{localStorage.setItem('mx-lock',JSON.stringify(LOCK))}catch(e){}}
+if(LOCK&&!LOCK.darkVars){LOCK.darkVars=makeDarkPalette();saveLock()}
 const syncLock=()=>{const b=document.getElementById('lockBtn');if(!b)return;b.setAttribute('aria-pressed',!!LOCK);b.innerHTML=LOCK?IC.lock:IC.unlock};
 syncLock();
-function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} toast(`New theme: ${current.name} · ${current.scheme}`); burst(innerWidth-60,40)}
+function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burst(innerWidth-60,40)}
 document.addEventListener('click',e=>{
-  if(e.target.id==='remixBtn') remix();
-  if(e.target.id==='lockBtn'){ LOCK=LOCK?null:current; saveLock(); syncLock(); toast(LOCK?'Theme locked for next visit':'A new theme every visit'); }
+  const target=e.target instanceof Element?e.target.closest('button'):null;
+  if(target?.id==='remixBtn') remix();
+  if(target?.id==='lockBtn'){ LOCK=LOCK?null:current; saveLock(); syncLock(); }
 });
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;
