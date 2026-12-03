@@ -134,8 +134,6 @@ input.field{width:100%}
       <h1>Sign in</h1>
       <p class="sub">Your account at MedCoreX.</p>
       <div id="err" role="alert"></div>
-      <a class="btn alt" href="/api/google/start" style="width:100%;justify-content:center"><svg viewBox="0 0 24 24" width="14" height="14" fill="#000" aria-hidden="true" style="vertical-align:-2px"><path d="M8 5v14l11-7z"/></svg> Continue with Google</a>
-      <div class="gsep">or with email</div>
       <form id="f" novalidate style="display:grid;gap:14px">
         <div><label for="email">Email or username</label><input class="field" id="email" name="email" type="text" inputmode="email" autocapitalize="none" autocorrect="off" autocomplete="username" required></div>
         <div><label for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="current-password" required></div>
@@ -197,21 +195,7 @@ input.field{width:100%}
       .catch(function(){ err.textContent='The server didn\u2019t answer. Try again.';err.classList.add('on');go.disabled=false;go.textContent='Sign in'; });
   });
 
-  /* Google sign-in failure reasons (callback redirects here with ?e=) */
-  (function(){
-    var code=(new URLSearchParams(location.search).get('e')||'');
-    if(!code) return;
-    var GOOGLE_MSGS={
-      'google-state':'Google sign-in was interrupted — an older attempt expired or another tab was open. Close extra tabs and press Continue with Google once.',
-      'google-exchange':'Google did not accept the sign-in response. Try once more; if it repeats, the stored client secret needs re-checking.',
-      'google-token':'Google sent a sign-in response we could not verify. Try again.',
-      'google-email':'Your Google email is not verified with Google.',
-      'google-config':'Google sign-in is not configured on this deployment yet.'
-    };
-    var m=GOOGLE_MSGS[code]; if(!m) return;
-    err.textContent=m; err.classList.add('on');
-    if(window.history&&history.replaceState) history.replaceState(null,'',location.pathname);
-  })();
+
 })();
 </script>
 <script src="/auth-nav.js" defer></script>

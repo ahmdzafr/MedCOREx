@@ -141,10 +141,6 @@ function deepMerge(base, inc) {
       '<div style="width:min(380px,92vw);background:var(--panel, #141619);border:1px solid var(--line, #23262B);color:var(--chalk, #EDEFF2);padding:24px">' +
         '<div style="font:700 15px/1.2 inherit;margin-bottom:4px" id="mcTitle">Sign in</div>' +
         '<div style="font-size:13px;color:var(--muted, #8A919B);margin-bottom:16px">Your progress syncs to your account — sign in on any device and continue where you left off.</div>' +
-        '<a id="mcGoogle" href="#" style="display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;background:#fff;color:#1a1a1a;font:600 14px/1 inherit;padding:12px;border:1px solid #dadce0;margin-bottom:14px">' +
-          '<svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M45 24c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8C35.3 30.9 33.2 33.4 30.3 35v4h4.8C40.7 34.4 45 29.7 45 24z"/><path fill="#34A853" d="M24 46c5.4 0 9.9-1.8 13.2-4.9l-4.8-4c-1.4.9-3.2 1.5-5.4 1.5-4.2 0-7.7-2.8-9-6.6H13v4.1C16.2 41.6 19.8 46 24 46z"/><path fill="#FBBC05" d="M15 31.9c-.5-1.4-.8-2.9-.8-4.4s.3-3 .8-4.4V19H13c-1.3 2.6-2 5.6-2 8.9s.7 6.3 2 8.9l2-4.9z"/><path fill="#EA4335" d="M24 13.6c2.9 0 5.5 1 7.6 2.9l5.4-5.4C33.9 7.7 29.4 6 24 6c-4.2 0-7.8 2.4-9.6 6l4.8 4c1.3-3.8 4.8-6.4 9-6.4z"/></svg>' +
-          'Continue with Google</a>' +
-        '<div style="text-align:center;font-size:11px;color:var(--muted, #8A919B);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px">or</div>' +
         '<input id="mcEmail" type="email" placeholder="Email" autocomplete="username" style="width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:8px;background:var(--ground, #0B0C0E);border:1px solid var(--line-2, #2B2F35);color:inherit;font:inherit;font-size:14px;border-radius:0">' +
         '<input id="mcPass" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:6px;background:var(--ground, #0B0C0E);border:1px solid var(--line-2, #2B2F35);color:inherit;font:inherit;font-size:14px;border-radius:0">' +
         '<div id="mcErr" style="color:var(--coral, #C05A5A);font-size:12.5px;min-height:16px;margin:4px 0 10px"></div>' +
@@ -169,10 +165,6 @@ function deepMerge(base, inc) {
       modal.querySelector('#mcPass').setAttribute('autocomplete', nw ? 'new-password' : 'current-password');
       modal.querySelector('#mcErr').textContent = '';
     }
-    modal.querySelector('#mcGoogle').addEventListener('click', function (e) {
-      e.preventDefault();
-      location.href = '/api/google/start?return=' + encodeURIComponent(location.pathname + location.search);
-    });
     modal.querySelector('#mcToggle').addEventListener('click', function (e) { e.preventDefault(); setMode(!isNew); });
     modal.querySelector('#mcClose').addEventListener('click', function (e) { e.preventDefault(); closeModal(); });
     modal.querySelector('#mcSignOut').addEventListener('click', function () { signOut().then(function () { renderBtn(); closeModal(); }); });
