@@ -7,7 +7,7 @@ const PUBLIC_EXACT = new Set([
   '/', '/index.html', '/about', '/about/', '/faq', '/faq/', '/library', '/library/',
   '/login', '/login/', '/signup', '/signup/', '/404', '/404.html',
   '/robots.txt', '/favicon.ico', '/manifest.json', '/site.webmanifest',
-  '/auth-nav.js', '/medcore-sync.js', '/stats-keys.js', '/studyverse.js', '/studyverse.css'
+  '/auth-nav.js', '/medcore-sync.js', '/studyverse.js', '/studyverse.css'
 ]);
 const PUBLIC_PREFIX = ['/assets/', '/images/', '/img/', '/fonts/'];
 function isPublicFile(pathname) {
