@@ -4,6 +4,12 @@ Produced 1 Dec 2026 against `bank/questions.jsonl` at commit `cd0f4c9` (repo HEA
 Every number below was computed from the files, not estimated. Reproduction commands in §8.
 Where a number contradicts `HANDOFF-CODEX.md`, the contradiction is flagged — two were found.
 
+> **Status update — 4 Dec 2026:** the figures below are a historical snapshot at `cd0f4c9`.
+> The bank has since advanced: **7,232 records, 5,000 with all five layers (69.1%)**;
+> `bank/complete.jsonl` holds exactly **5,000** fully layered records; **2,232 remain incomplete**.
+> The "3,570 / 49.4%" and "~61 hours remaining" lines below are superseded — keep them only as the
+> 1 Dec baseline.
+
 ---
 
 ## 0. Summary
