@@ -209,7 +209,7 @@ function fillChips(){
   });
 }
 /* Library hover menu in the nav — the shelves, one hover away (catbar's job, moved to the kit) */
-const SHELVES=[['Core Books','core-books'],['Mocks & Drills','mocks-drills'],['Past Papers','past-papers-answer-keys'],['Exam Intelligence & Strategy','exam-intelligence-strategy'],['Quick Reference','quick-reference'],['Frameworks & Interactive','frameworks-interactive'],['MedCORE Systems','medcore-systems']];
+const SHELVES=[['Core Books','core-books'],['Mocks & Drills','mocks-drills'],['Past Papers','past-papers-answer-keys'],['Quick Reference','quick-reference'],['Frameworks & Interactive','frameworks-interactive'],['MedCORE Systems','medcore-systems']];
 function buildNavMenu(){
   const a=document.querySelector('.links a[href="/library"]');
   if(!a||a.parentNode.classList.contains('navdrop'))return;

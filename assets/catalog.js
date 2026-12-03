@@ -5,8 +5,8 @@
    Load in <head> right after /assets/studyverse.js.
    t = title · d = description · c = category · f = file · k = size (KB, never shown)
    ============================================================ */
-const CATS=["Core Books","Mocks & Drills","Past Papers & Answer Keys","Exam Intelligence & Strategy","Quick Reference","Frameworks & Interactive","MedCORE Systems"]
-const HUES={'Core Books':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Exam Intelligence & Strategy':'var(--c4)','Quick Reference':'var(--c1)','Frameworks & Interactive':'var(--c3)','MedCORE Systems':'var(--c2)'}
+const CATS=["Core Books","Mocks & Drills","Past Papers & Answer Keys","Quick Reference","Frameworks & Interactive","MedCORE Systems"]
+const HUES={'Core Books':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Quick Reference':'var(--c1)','Frameworks & Interactive':'var(--c3)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
 {t:"MCQ Architecture",d:"How the exam actually sets questions",c:"Core Books",f:"standalone-htmls-800-plus-mcq-architecture.html",k:525.9},
@@ -16,15 +16,11 @@ const Items=[
 {t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"Mocks & Drills",f:"medcore-question-bank.html",k:5301.1},
 {t:"Fresh Mock Bank",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Mocks & Drills",f:"medcore-fresh-mock-bank.html",k:531.2},
 {t:"Grand Mock Five Layer Breakdowns",d:"200 MCQs across 12 subjects · five-layer breakdown",c:"Mocks & Drills",f:"grand-mock-five-layer-breakdowns.html",k:312.4},
-{t:"Past Paper Hub",d:"All recalled past papers",c:"Past Papers & Answer Keys",f:"medcore-past-paper-hub.html",k:202.5},
 {t:"June 2025",d:"140 MCQs, verified key + distractor analysis",c:"Past Papers & Answer Keys",f:"standalone-htmls-june-2025-answer-key.html",k:111.4},
 {t:"December 2025",d:"200 MCQs, key + explanations",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-answer-key.html",k:153.5},
 {t:"Dec 2025 Recalled",d:"187 MCQs, original recall set",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-recalled-key.html",k:87.8},
 {t:"May 2026",d:"Full paper · 200 MCQs · explained",c:"Past Papers & Answer Keys",f:"standalone-htmls-may-2026-mcq-breakdown.html",k:207.9},
 {t:"Prediction Exam 2026",d:"Full sitting · 14 subjects · key + explanations",c:"Past Papers & Answer Keys",f:"medcore-prediction-exam.html",k:135.2},
-{t:"2026 Prediction Intel",d:"What the paper will test",c:"Exam Intelligence & Strategy",f:"medcore-prediction-intelligence-report.html",k:51.9},
-{t:"Pattern Analysis",d:"Four papers decoded · recurring patterns",c:"Exam Intelligence & Strategy",f:"medcore-pattern-analysis.html",k:19.6},
-{t:"High-Yield Topic Pool",d:"Where to spend your time",c:"Exam Intelligence & Strategy",f:"standalone-htmls-prediction-sheet-1-high-yield-topic-pool.html",k:73.1},
 {t:"Cheat Card",d:"One-page recall sheet",c:"Quick Reference",f:"medcore-cheat-card.html",k:24.9},
 {t:"Magic Table",d:"Licensing thresholds · memorise once",c:"Quick Reference",f:"standalone-htmls-magic-table-medical-licensing.html",k:207.2},
 {t:"Symptom Clusters",d:"Symptom to differential, grouped",c:"Quick Reference",f:"standalone-htmls-disease-symptom-clusters.html",k:62.1},
