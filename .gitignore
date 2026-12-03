@@ -7,3 +7,5 @@ studyverse.html
 __pycache__/
 .alma-snapshots
 node_modules/
+
+.wrangler/
