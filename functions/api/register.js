@@ -36,13 +36,21 @@ async function assignUsername(env, email) {
   return null;
 }
 
+async function ensureSignupCodes(env) {
+  await env.medcore_db.prepare(
+    'CREATE TABLE IF NOT EXISTS signup_codes (code TEXT PRIMARY KEY, user_id TEXT, claimed_at INTEGER, created_at INTEGER)'
+  ).run();
+}
+
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return bad('invalid JSON'); }
   const email = (body.email || '').trim().toLowerCase();
   const password = body.password || '';
+  const code = String(body.code || '').trim();
   if (!validEmail(email)) return bad('Enter a valid email address.');
   if (password.length < 6) return bad('Password must be at least 6 characters.');
+  if (!code) return bad('A signup code is required.');
   // Optional: let a reader propose their own seat name at signup.
   const wanted = (body.username || '').trim().toLowerCase();
   if (wanted && !validUsername(wanted)) return bad('Username must be 3–24 lowercase letters, numbers or dashes.');
@@ -50,6 +58,11 @@ export async function onRequestPost({ request, env }) {
 
   const existing = await env.medcore_db.prepare('SELECT id FROM users WHERE email=?').bind(email).first();
   if (existing) return bad('That email is already registered.', 409);
+
+  await ensureSignupCodes(env);
+  const codeRow = await env.medcore_db.prepare('SELECT code, user_id FROM signup_codes WHERE code=?').bind(code).first();
+  if (!codeRow) return bad('Invalid signup code.', 403);
+  if (codeRow.user_id) return bad('This signup code is already linked to another account.', 403);
 
   let username = wanted || null;
   if (username) {
@@ -85,6 +98,15 @@ export async function onRequestPost({ request, env }) {
     } else {
       return bad('Could not create the account. Try again.', 503);
     }
+  }
+
+  // bind signup code to this user (one code per account; not one-time globally)
+  const claim = await env.medcore_db.prepare(
+    'UPDATE signup_codes SET user_id=?, claimed_at=? WHERE code=? AND user_id IS NULL'
+  ).bind(id, Date.now(), code).run();
+  if (!claim || !claim.meta || !claim.meta.changes) {
+    await env.medcore_db.prepare('DELETE FROM users WHERE id=?').bind(id).run().catch(()=>{});
+    return bad('This signup code could not be claimed. Try another code.', 403);
   }
 
   const token = await createSession(env, id);

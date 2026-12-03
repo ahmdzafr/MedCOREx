@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var API = '/api';
-  var PREFIXES = ['ts-prog-2', 'ts-session-2', 'medcore.', 'adversary.'];
+  var PREFIXES = ['medcorex.qb','medcore.qb.v2','medcore.qb','medcore_qb','ts-prog-2', 'ts-session-2', 'medcore.', 'adversary.'];
   function syncable(k) { for (var i = 0; i < PREFIXES.length; i++) if (k === PREFIXES[i] || k.indexOf(PREFIXES[i]) === 0) return true; return false; }
 
   var MED = window.MEDCORE = window.MEDCORE || {};

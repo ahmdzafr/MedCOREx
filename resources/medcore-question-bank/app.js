@@ -6,12 +6,12 @@ const L=['A','B','C','D','E'];
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- new bank progress uses stable IDs; legacy progress stays untouched ---------- */
-const PROGRESS_KEY='medcore.qb.v2';
+const PROGRESS_KEY='medcorex.qb';
 let P={fs:1,best:0,subj:{}},legacyProgressFound=false;
 try{
   const raw=localStorage.getItem(PROGRESS_KEY);
   if(raw){const saved=JSON.parse(raw);if(saved&&typeof saved==='object')P=Object.assign(P,saved)}
-  else legacyProgressFound=!!(localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
+  else legacyProgressFound=!!(localStorage.getItem('medcore.qb.v2')||localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
 }catch(e){console.warn('Could not read saved question-bank progress.',e)}
 if(!P.subj||typeof P.subj!=='object'||Array.isArray(P.subj))P.subj={};
 const save=()=>{try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(P))}catch(e){console.warn('Could not save question-bank progress.',e)}};
@@ -59,7 +59,7 @@ $('#tips').innerHTML=[...TIPS,...TIPS].map(t=>`<span>${t}</span>`).join('');
 function showHome(){
   $('#practice').hidden=true;$('#home').hidden=false;
   $('#bankRetry').hidden=true;
-  $('#bankMeta').textContent=`Loaded ${SUBJECTS.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} complete questions from the current question bank.${legacyProgressFound?' Earlier progress is preserved separately and has not been applied to this bank.':''}`;
+  $('#bankMeta').textContent=`Loaded ${SUBJECTS.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} complete questions from the current question bank.${legacyProgressFound?' Earlier progress format was found locally and is kept separate; sign-in syncs your account progress.':''}`;
   let g=0,r=0,time=0;
   SUBJECTS.forEach(s=>{const t=tally(s,stOf(s.id));g+=t.g;r+=t.r;time+=stOf(s.id).time});
   SV.countUp($('#stAnswered'),g+r);SV.countUp($('#stAcc'),g+r?Math.round(g/(g+r)*100):0,'%');SV.countUp($('#stBest'),P.best);SV.countUp($('#stTime'),Math.round(time/60));
@@ -343,7 +343,7 @@ document.addEventListener('medcore:synced',()=>{
   try{
     const raw=localStorage.getItem(PROGRESS_KEY);
     if(!raw){
-      legacyProgressFound=!!(localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
+      legacyProgressFound=!!(localStorage.getItem('medcore.qb.v2')||localStorage.getItem('medcore.qb')||localStorage.getItem('medcore_qb'));
       if(bankReady&&!S)showHome();
       return;
     }

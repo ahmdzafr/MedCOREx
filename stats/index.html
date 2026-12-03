@@ -155,24 +155,38 @@
 
 
 
-<script src="/stats-keys.js"></script>
 <script src="/auth-nav.js" defer></script>
 
 <script>
 (function(){
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  function readLocal(){var P=null;try{P=JSON.parse(localStorage.getItem('medcore.qb')||'null');}catch(e){}
-    if(!P){try{P=JSON.parse(localStorage.getItem('medcore_qb')||'null');}catch(e){}}
+  function readLocal(){var P=null;['medcorex.qb','medcore.qb.v2','medcore.qb','medcore_qb'].some(function(k){try{var v=JSON.parse(localStorage.getItem(k)||'null');if(v&&typeof v==='object'){P=v;return true;}}catch(e){} return false;});
     return P||{};}
   function mergeSub(a,b){if(!a)return b;if(!b)return a;return Object.keys(a.ans||{}).length>=Object.keys(b.ans||{}).length?a:b;}
-  function grade(st,id){ // truth from STATKEYS
-    var keys=STATKEYS[id]||[],g=0,r=0,conf={sure:[0,0],guess:[0,0],blind:[0,0],none:[0,0]};
-    Object.keys(st.ans||{}).forEach(function(i){
-      var a=st.ans[i];if(typeof a!=='number')return;
-      if(a===keys[i])g++;else r++;
-      var lvl=(st.conf&&st.conf[i])||'none';
-      if(!conf[lvl])lvl='none';
-      conf[lvl][1]++;if(a===keys[i])conf[lvl][0]++;
+  function ansFor(state,q){
+    var rec=(state.ans||{})[q.id];
+    return rec&&rec.revision===q.revision&&Number.isInteger(rec.choice)&&rec.choice>=0&&rec.choice<q.options.length?rec.choice:undefined;
+  }
+  async function loadBank(){
+    var res=await fetch('/bank/complete.jsonl',{cache:'no-cache'});
+    if(!res.ok)throw new Error('bank');
+    var text=await res.text();
+    var by=Object.create(null); var meta=Object.create(null);
+    text.split(/\r?\n/).forEach(function(line){
+      if(!line.trim())return;
+      var r=JSON.parse(line);
+      if(!by[r.group_id]){by[r.group_id]=[]; meta[r.group_id]=r.group_name||r.group_id;}
+      by[r.group_id].push({id:r.id, revision:String(r.answer_index)+':'+r.stem.length, answer:r.answer_index});
+    });
+    return {by:by, meta:meta};
+  }
+  function gradeV2(st,qs){
+    var g=0,r=0,conf={sure:[0,0],guess:[0,0],blind:[0,0],none:[0,0]};
+    qs.forEach(function(q){
+      var a=ansFor(st,q); if(a===undefined)return;
+      if(a===q.answer)g++; else r++;
+      var lvl=(st.conf&&st.conf[q.id])||'none'; if(!conf[lvl])lvl='none';
+      conf[lvl][1]++; if(a===q.answer)conf[lvl][0]++;
     });
     return {g:g,r:r,time:Math.round((st.time||0)/60),conf:conf};
   }
@@ -190,81 +204,50 @@
     if(!out.length)out.push('Nothing else on this browser yet — star a file or run the case ladder.');
     return out;
   }
-  function render(stats,acct){
+  function render(stats,acct,bank){
+    var order=['medicine','surgery','eye-ent','obgyn','paeds','basic'];
     var rows=[],solved=0,right=0,minutes=0,touched=0,bankTotal=0,confTot={sure:[0,0],guess:[0,0],blind:[0,0],none:[0,0]};
-    STATS_ORDER.forEach(function(id){
-      var meta=STATS_META[id],bank=meta[2];bankTotal+=bank;
-      var st=(stats.subj&&stats.subj[id])||null;
-      var gr=st?grade(st,id):{g:0,r:0,time:0,conf:{sure:[0,0],guess:[0,0],blind:[0,0],none:[0,0]}};
-      var done=gr.g+gr.r;
-      if(done>0)touched++;
-      solved+=done;right+=gr.g;minutes+=gr.time;
+    order.forEach(function(id){
+      var qs=(bank.by[id]||[]), bankN=qs.length, name=bank.meta[id]||id; bankTotal+=bankN;
+      var st=(stats.subj&&stats.subj[id])||{ans:{},conf:{},time:0};
+      var gr=gradeV2(st,qs); var done=gr.g+gr.r;
+      if(done>0)touched++; solved+=done; right+=gr.g; minutes+=gr.time;
       ['sure','guess','blind','none'].forEach(function(k){confTot[k][0]+=gr.conf[k][0];confTot[k][1]+=gr.conf[k][1];});
-      rows.push({id:id,name:meta[0],emoji:meta[1],bank:bank,done:done,g:gr.g,r:gr.r,min:gr.time});
+      rows.push({id:id,name:name,bank:bankN,done:done,g:gr.g,r:gr.r,min:gr.time});
     });
     var acc=solved?Math.round(right/solved*100):0;
-    var coverage=bankTotal?solved/bankTotal:0;
-    var best=stats.best||0;
-    var cards=[
-      [solved,'MCQs solved',solved+' of '+bankTotal],
-      [acc+'%','Accuracy',right+' correct of '+solved],
-      [best,'Best streak','in a row'],
-      [minutes,'Minutes practised','timer on this browser'],
-      [touched+'/6','Topics studied','subjects started']
-    ];
-    document.getElementById('cards').innerHTML=cards.map(function(c,i){
-      return '<div class="card" style="--accent:var(--c'+(i%4+1)+')"><div class="num">'+c[0]+'</div><div class="lbl">'+c[1]+'</div><div class="sub">'+esc(c[2])+'</div></div>';
-    }).join('');
-    document.getElementById('subjList').innerHTML=rows.map(function(r){
-      var pct=r.done?Math.round(r.g/r.done*100):0;
-      return '<div class="subjrow"><div class="r1"><span>'+r.emoji+' '+esc(r.name)+'</span><span class="min">'+r.min+' min</span></div>'+
-        '<div class="prog" aria-label="'+r.done+' of '+r.bank+'"><i class="g" style="width:'+Math.min(100,r.done/r.bank*100)+'%"></i></div>'+
-        '<div class="r2"><span>'+r.done+' / '+r.bank+' solved</span><span>'+(r.done?pct+'% right':'not started')+'</span></div></div>';
-    }).join('');
+    var coverage=bankTotal?solved/bankTotal:0; var best=stats.best||0;
+    var cards=[[solved,'MCQs solved',solved+' of '+bankTotal],[acc+'%','Accuracy',right+' correct of '+solved],[best,'Best streak','in a row'],[minutes,'Minutes practised','timer on this browser'],[touched+'/6','Topics studied','subjects started']];
+    document.getElementById('cards').innerHTML=cards.map(function(c,i){return '<div class="card" style="--accent:var(--c'+(i%4+1)+')"><div class="num">'+c[0]+'</div><div class="lbl">'+c[1]+'</div><div class="sub">'+esc(c[2])+'</div></div>';}).join('');
+    document.getElementById('subjList').innerHTML=rows.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0;return '<div class="subjrow"><div class="r1"><span>'+esc(r.name)+'</span><span class="min">'+r.min+' min</span></div><div class="prog" aria-label="'+r.done+' of '+r.bank+'"><i class="g" style="width:'+Math.min(100,r.bank?r.done/r.bank*100:0)+'%"></i></div><div class="r2"><span>'+r.done+' / '+r.bank+' solved</span><span>'+(r.done?pct+'% right':'not started')+'</span></div></div>';}).join('');
     var any=confTot.sure[1]+confTot.guess[1]+confTot.blind[1];
     var NAMES={sure:'● Sure',guess:'◐ Guess',blind:'○ Blind'};
-    document.getElementById('confBox').innerHTML=any?
-      ['sure','guess','blind'].map(function(k){var b=confTot[k];if(!b[1])return '';
-        var a=Math.round(b[0]/b[1]*100);
-        return '<div class="confrow"><span>'+NAMES[k]+'</span><em>'+b[0]+'/'+b[1]+' right</em><b>'+a+'%</b></div>';}).join('')+
-      (confTot.none[1]?'<div class="confrow"><span>○ Unmarked</span><em>'+confTot.none[1]+' answers</em><b>—</b></div>':'')
-      :'<p class="muted" style="font-weight:700;font-size:.92rem">No confidence marks yet — answer with Sure / Guess / Blind and this card grades your self-knowledge against the bank.</p>';
+    document.getElementById('confBox').innerHTML=any?['sure','guess','blind'].map(function(k){var b=confTot[k];if(!b[1])return '';var a=Math.round(b[0]/b[1]*100);return '<div class="confrow"><span>'+NAMES[k]+'</span><em>'+b[0]+'/'+b[1]+' right</em><b>'+a+'%</b></div>';}).join('')+(confTot.none[1]?'<div class="confrow"><span>○ Unmarked</span><em>'+confTot.none[1]+' answers</em><b>—</b></div>':''):'<p class="muted" style="font-weight:700;font-size:.92rem">No confidence marks yet — answer with Sure / Guess / Blind and this card grades your self-knowledge against the bank.</p>';
     var score=Math.round(100*(0.5*acc/100+0.5*Math.min(1,coverage*5)));
     var band=score<40?'Warm-up zone':score<60?'Building':score<75?'Sharp':score<88?'Exam-ready':'Dangerous';
-    document.getElementById('rScore').textContent=score;
-    document.getElementById('rBand').textContent=band;
-    document.getElementById('rNote').textContent='Blend of accuracy ('+acc+'%) and coverage ('+Math.round(coverage*100)+'% of the bank).';
+    document.getElementById('rScore').textContent=score; document.getElementById('rBand').textContent=band; document.getElementById('rNote').textContent='Blend of accuracy ('+acc+'%) and coverage ('+Math.round(coverage*100)+'% of the bank).';
     var focus=rows.filter(function(r){return r.done>=5;}).sort(function(a,b){return (a.g/a.done)-(b.g/b.done);}).slice(0,3);
     if(!focus.length)focus=rows.slice().sort(function(a,b){return a.done-b.done;}).slice(0,3);
-    document.getElementById('focusBox').innerHTML=focus.map(function(r){
-      var pct=r.done?Math.round(r.g/r.done*100):0,cls=r.done?(pct<60?'bad':'good'):'';
-      return '<div class="focusli"><span>'+r.emoji+' '+esc(r.name)+'</span><span class="acc '+cls+'">'+(r.done?pct+'% right · '+r.r+' to redo':'not started')+'</span></div>';}).join('');
+    document.getElementById('focusBox').innerHTML=focus.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0,cls=r.done?(pct<60?'bad':'good'):'';return '<div class="focusli"><span>'+esc(r.name)+'</span><span class="acc '+cls+'">'+(r.done?pct+'% right · '+r.r+' to redo':'not started')+'</span></div>';}).join('');
     document.getElementById('hubBox').innerHTML=hubChips().map(function(c){return '<span class="chipx">'+esc(c)+'</span>';}).join('');
     var box=document.getElementById('acctBox'),row=document.getElementById('acctRow');
-    if(acct&&acct.email){
-      box.innerHTML='<p style="font-weight:700">Signed in as <b>'+esc(acct.email)+'</b>.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Progress syncs to your account across devices.</p><a class="btn alt sm" href="/account">Your account</a>';
-      row.innerHTML='<span class="chipx">● Signed in · progress syncs to your account</span>';
-    }else{
-      box.innerHTML='<p style="font-weight:700">Local to this browser.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Sign in and your numbers follow you across devices.</p><a class="btn sm" href="/login?next=/stats">Sign in</a>';
-      row.innerHTML='<span class="chipx">○ Not signed in · showing this browser only</span>';
-    }
+    if(acct&&acct.email){box.innerHTML='<p style="font-weight:700">Signed in as <b>'+esc(acct.email)+'</b>.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Progress syncs to your account across devices.</p><a class="btn alt sm" href="/account">Your account</a>'; row.innerHTML='<span class="chipx">● Signed in · progress syncs to your account</span>';}
+    else{box.innerHTML='<p style="font-weight:700">Local to this browser.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Sign in and your numbers follow you across devices.</p><a class="btn sm" href="/login?next=/stats">Sign in</a>'; row.innerHTML='<span class="chipx">○ Not signed in · showing this browser only</span>';}
   }
-  function boot(){
+  async function boot(){
     var local=readLocal();
+    var bank;
+    try{ bank=await loadBank(); }catch(e){ document.getElementById('acctRow').innerHTML='<span class="chipx">Could not load current question bank.</span>'; return; }
     fetch('/api/me').then(function(r){return r.json();}).then(function(j){
-      if(!(j&&j.ok&&j.user)){render({subj:local.subj||{},best:local.best||0},null);return;}
+      if(!(j&&j.ok&&j.user)){render({subj:local.subj||{},best:local.best||0},null,bank);return;}
       fetch('/api/progress').then(function(r){return r.json();}).then(function(p){
-        var blob=(p&&p.data)||{};
-        var remote=blob['medcore_qb']||blob['medcore.qb']||{};
+        var blob=(p&&p.data)||{}; var remote=blob['medcorex.qb']||blob['medcore.qb.v2']||blob['medcore.qb']||blob['medcore_qb']||{};
         var merged={subj:{},best:Math.max(local.best||0,remote.best||0)};
-        var ids={};Object.keys(local.subj||{}).forEach(function(k){ids[k]=1;});
-        Object.keys(remote.subj||{}).forEach(function(k){ids[k]=1;});
-        Object.keys(ids).forEach(function(k){
-          merged.subj[k]=mergeSub((local.subj||{})[k],(remote.subj||{})[k]);
-        });
-        render(merged,{email:j.user.email});
-      }).catch(function(){render({subj:local.subj||{},best:local.best||0},{email:j.user.email});});
-    }).catch(function(){render({subj:local.subj||{},best:local.best||0},null);});
+        var ids={}; Object.keys(local.subj||{}).forEach(function(k){ids[k]=1;}); Object.keys(remote.subj||{}).forEach(function(k){ids[k]=1;});
+        Object.keys(ids).forEach(function(k){ merged.subj[k]=mergeSub((local.subj||{})[k],(remote.subj||{})[k]); });
+        render(merged,{email:j.user.email},bank);
+      }).catch(function(){render({subj:local.subj||{},best:local.best||0},{email:j.user.email},bank);});
+    }).catch(function(){render({subj:local.subj||{},best:local.best||0},null,bank);});
   }
   boot();
 })();
