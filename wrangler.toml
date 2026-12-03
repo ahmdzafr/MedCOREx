@@ -1,0 +1,29 @@
+name = "medcorex"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+[placement]
+mode = "off"
+
+[[d1_databases]]
+binding = "medcore_db"
+database_name = "medcore-db"
+database_id = "2d13a393-397b-4f29-bec8-ebd9c5e1ee36"
+
+[[d1_databases]]
+binding = "medcore_progress_db"
+database_name = "medcore-progress-db"
+database_id = "88e1f8db-07bb-44cb-a738-9e2b014d93d3"
+
+[env.production.placement]
+mode = "off"
+
+[[env.production.d1_databases]]
+binding = "medcore_db"
+database_name = "medcore-db"
+database_id = "2d13a393-397b-4f29-bec8-ebd9c5e1ee36"
+
+[[env.production.d1_databases]]
+binding = "medcore_progress_db"
+database_name = "medcore-progress-db"
+database_id = "88e1f8db-07bb-44cb-a738-9e2b014d93d3"

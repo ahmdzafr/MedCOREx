@@ -172,11 +172,17 @@
     if(!res.ok)throw new Error('bank');
     var text=await res.text();
     var by=Object.create(null); var meta=Object.create(null);
+    function qRev(r){
+      var src=JSON.stringify([r.stem,r.options,r.answer_index]);
+      var h=2166136261;
+      for(var i=0;i<src.length;i++){h^=src.charCodeAt(i); h=Math.imul(h,16777619);} 
+      return (h>>>0).toString(36);
+    }
     text.split(/\r?\n/).forEach(function(line){
       if(!line.trim())return;
       var r=JSON.parse(line);
       if(!by[r.group_id]){by[r.group_id]=[]; meta[r.group_id]=r.group_name||r.group_id;}
-      by[r.group_id].push({id:r.id, revision:String(r.answer_index)+':'+r.stem.length, answer:r.answer_index});
+      by[r.group_id].push({id:r.id, revision:qRev(r), answer:r.answer_index});
     });
     return {by:by, meta:meta};
   }
