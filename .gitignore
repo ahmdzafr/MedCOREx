@@ -10,3 +10,6 @@ node_modules/
 
 .wrangler/
 .impeccable/
+
+# Native desktop build output
+desktop/build/
