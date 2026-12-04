@@ -283,20 +283,11 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 55%,transparent)}
 .keys{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .keys>div{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:.9rem;border:2px solid var(--line);border-radius:calc(var(--radius) * .5);padding:11px 13px}
 /* =========================================================
-   TOOLBAR · search + confidence + selection
+   TOOLBAR · question search
    ========================================================= */
 .search{display:flex;align-items:center;gap:10px;flex:1 1 240px;min-width:0}
 .search .field{flex:1;min-width:0;padding:.6em 1.1em}
 .shint{font-weight:800;font-size:.8rem;white-space:nowrap;color:var(--muted)}
-.conf-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;border:var(--bw) dashed var(--ink);border-radius:calc(var(--radius) * .8);background:color-mix(in srgb,var(--surface) 65%,transparent);transition:border-color .3s,background .3s,box-shadow .3s}
-.conf-row.ready{border-style:solid;background:var(--surface);box-shadow:3px 3px 0 var(--ink)}
-.conf-lbl{font-weight:800;font-size:.92rem;margin-right:auto}
-.confb{cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:var(--surface);padding:.5em 1.05em;font-weight:800;font-size:.88rem;transition:transform .15s var(--ease),box-shadow .15s,background .2s}
-.confb:disabled{opacity:.6;cursor:default}
-.confb:not(:disabled):hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}
-.confb.sure:not(:disabled){background:color-mix(in srgb,var(--ok) 35%,var(--surface))}
-.confb.guess:not(:disabled){background:color-mix(in srgb,var(--c2) 50%,var(--surface))}
-.confb.blind:not(:disabled){background:color-mix(in srgb,var(--c4) 35%,var(--surface))}
 .trow em{font-style:normal;font-weight:700;font-size:.8rem;color:var(--muted);margin-left:auto}
 /* =========================================================
    RESPONSIVE + PRINT

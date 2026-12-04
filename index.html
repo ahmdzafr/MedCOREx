@@ -10,7 +10,7 @@
 <title>MedCoreX — a private study library</title>
 <meta name="description" content="Six categories, one standard. A curated library of books, drills and recalled papers.">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="/assets/studyverse.css?v=edge-layout-2">
+<link rel="stylesheet" href="/assets/studyverse.css?v=compact-ui">
 <style>
 /* ═══ PAGE: home — catalogue tabs, rules, quote (kit carries the rest) ═══ */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -34,6 +34,7 @@
 .resume{display:none;align-items:center;gap:8px;text-decoration:none;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:.55em 1em;background:var(--c4);transition:transform .2s var(--ease)}
 .resume.on{display:inline-flex}
 .resume:hover{transform:translateY(-2px) rotate(-2deg)}
+#standard{margin-top:52px}
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
 .rule .num{font-family:var(--font-display);font-weight:var(--dw);font-size:.9rem;letter-spacing:.14em;background:var(--c2);border:2px solid var(--ink);border-radius:999px;display:inline-block;padding:.2em .8em;margin-bottom:12px}
 .rule h3{font-size:1.35rem;margin-bottom:8px}
@@ -94,7 +95,7 @@
   <div class="tabs rv" id="tablist" role="tablist" aria-label="Categories"></div>
   <div class="panels rv" id="panels"></div>
 
-  <section class="section-head rv" id="standard" style="margin-top:52px">
+  <section class="section-head rv" id="standard">
     <div><p class="eyebrow">The standard</p><h2>Three rules, no exceptions</h2></div>
   </section>
   <div class="rules">

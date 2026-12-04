@@ -288,3 +288,39 @@ body.site-frame{
   .nav-study .logo{gap:0;font-size:.92rem}
   .nav-study .logo-mark{display:none}
 }
+
+/* Keep study content close on narrow screens without shrinking answer text. */
+@media screen and (max-width: 700px) {
+  .site-frame > main.wrap,.site-frame .foot-in{width:min(1180px,100% - 28px)}
+  .site-frame > header.nav-study{padding-block:7px}
+  .site-frame .hero{gap:12px;padding:22px 0 16px}
+  .site-frame .hero-art,.site-frame .marquee{display:none}
+  .site-frame .mega{font-size:clamp(2rem,8vw,3.35rem);margin:8px 0 12px}
+  .site-frame .lede{font-size:1rem;margin-bottom:14px}
+  .site-frame .section-head{gap:6px;margin:20px 0 12px}
+  .site-frame #standard{margin-top:24px}
+  .site-frame .rules,.site-frame .lib-grid,.site-frame .statsrow,.site-frame .statscol{gap:12px}
+  .site-frame .quote{margin-top:20px;padding:18px 14px}
+  .site-frame .picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+  .site-frame .picker .card{min-height:0;padding:12px;gap:4px;overflow-wrap:anywhere}
+  .site-frame .picker .emoji,.site-frame .picker h3{font-size:1.02rem}
+  .site-frame .picker .card p{font-size:.82rem}
+  .site-frame .toolbar{gap:8px;margin-bottom:12px}
+  .site-frame .tabs{gap:6px;margin-bottom:10px}
+  .site-frame .faqitem{margin-bottom:9px}
+  .site-frame .faqitem summary{min-height:44px;padding:9px 12px}
+  .site-frame .authcol{margin-top:18px}
+  .site-frame .statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .site-frame .statgrid .card{padding:12px}
+  .site-frame .foot-in{gap:12px;padding:16px 0 20px}
+  .site-frame .foot-tag{margin-top:5px}
+  .site-frame .foot-links{gap:6px 12px;margin-left:0}
+  .site-frame .foot-legal{gap:4px 12px;margin-top:2px;padding-top:8px}
+  .site-frame .page{padding-bottom:26px}
+  .site-frame .subjects,.site-frame .stats,.site-frame .rail{gap:12px}
+  .site-frame .stats+h2{margin-top:20px}
+  .site-frame .layout{gap:14px;margin-top:12px}
+  .site-frame .qcard{min-height:0;gap:12px;padding:12px;scroll-margin-top:76px}
+  .site-frame .opts{gap:7px}
+  .site-frame .opt{min-height:44px;padding:8px 10px}
+}

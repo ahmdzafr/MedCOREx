@@ -12,7 +12,7 @@ try{
   if(raw) P=Object.assign(P,JSON.parse(raw));
 }catch(e){}
 const save=()=>{try{localStorage.setItem('medcore.gm',JSON.stringify(P))}catch(e){}};
-const stOf=id=>P.subj[id]||(P.subj[id]={ans:{},flags:[],conf:{},cur:0,time:0});
+const stOf=id=>P.subj[id]||(P.subj[id]={ans:{},flags:[],cur:0,time:0});
 document.documentElement.style.setProperty('--qs',P.fs);
 
 const tally=(S,st)=>{let g=0,r=0;Object.entries(st.ans).forEach(([i,a])=>{const q=S.questions[i];if(!q)return;a===q.answer?g++:r++});return {g,r,n:S.questions.length}};
@@ -20,11 +20,11 @@ const tally=(S,st)=>{let g=0,r=0;Object.entries(st.ans).forEach(([i,a])=>{const 
 /* =========================================================
    ROUTER  #/  = subjects,  #/s/<id> = practice
    ========================================================= */
-let S=null,st=null,streak=0,sel=null;
+let S=null,st=null,streak=0;
 function route(){
   const m=location.hash.match(/^#\/s\/([\w-]+)/),subj=m&&SUBJECTS.find(s=>s.id===m[1]);
   stopClock();
-  if(subj){S=subj;st=stOf(S.id);st.conf=st.conf||{};showPractice()}
+  if(subj){S=subj;st=stOf(S.id);showPractice()}
   else{S=null;showHome()}
   scrollTo({top:0});
 }
@@ -56,7 +56,7 @@ $('#subjGrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.h
 function showPractice(){
   $('#home').hidden=true;$('#practice').hidden=false;
   $('#pName').textContent=S.name;
-  streak=0;sel=null;
+  streak=0;
   st.cur=Math.min(st.cur,S.questions.length-1);
   drawClock();
   renderQ();renderScore();renderRail();
@@ -73,59 +73,42 @@ function breakdown(q){
 
 /* ---------- one question ---------- */
 function renderQ(){  const i=st.cur,q=S.questions[i],a=st.ans[i],done=a!==undefined,ok=done&&a===q.answer,flag=st.flags.includes(i);
-  const ready=sel!==null;
   $('#qcard').innerHTML=`
     <div class="qhead"><span class="qno">Question ${i+1} <span class="muted" style="font-size:.8em">of ${S.questions.length}</span></span>
       <button class="flag" id="flagBtn" aria-pressed="${flag}">⚑ ${flag?'Flagged':'Flag'}</button></div>
     <p class="stem">${q.stem}</p>
     <div class="opts" role="group" aria-label="Answer options">${q.options.map((o,j)=>{
-      let cls='';if(done){if(j===q.answer)cls='correct';else if(j===a)cls='wrong';else cls='dim'}else if(j===sel)cls='sel';
+      let cls='';if(done){if(j===q.answer)cls='correct';else if(j===a)cls='wrong';else cls='dim'}
       return `<button class="opt ${cls}" data-a="${j}" ${done?'disabled':''} aria-label="Option ${L[j]}: ${o}"><span class="let">${L[j]}</span><span>${o}</span>${done&&j===q.answer?'<span class="mark">✓</span>':done&&j===a?'<span class="mark">✗</span>':`<span class="key">${j+1}</span>`}</button>`}).join('')}</div>
     ${done?`<div class="verdict ${ok?'good':'bad'}"><span class="vtxt">${ok?'✓ Correct!':'✗ Not quite.'} The answer is ${L[q.answer]}.</span><button class="btn ghost sm" id="expandBtn">⤢ Expand <kbd>E</kbd></button></div>
       <div class="bd-wrap"><div class="bd-head"><h3>Five-layer breakdown</h3></div>${breakdown(q)}</div>`
-    :`<div class="conf-row${ready?' ready':''}" id="confRow" role="group" aria-label="Confidence">
-        <span class="conf-lbl">${ready?'How sure were you?':'Pick an option, then lock it in'}</span>
-        <button class="confb sure" data-c="sure" ${ready?'':'disabled'}>● Sure</button>
-        <button class="confb guess" data-c="guess" ${ready?'':'disabled'}>◐ Guess</button>
-        <button class="confb blind" data-c="blind" ${ready?'':'disabled'}>○ Blind</button>
-      </div>
-      <div class="bd-wrap"><div class="placeholder"><b>◆ Confidence-locked reveal</b><p class="muted" style="margin-top:6px">Answering needs two taps: pick an option, then say how sure you are. The five-layer breakdown lands after the lock-in.</p></div></div>`}`;
+    :''}`;
   $('#prevBtn').disabled=i===0;
   $('#nextBtn').innerHTML=i===S.questions.length-1?'Finish ›':done?'Next question ›':'Skip ahead ›';
 }
 /* single delegated listener — survives re-renders */
 $('#qcard').addEventListener('click',e=>{
   const o=e.target.closest('[data-a]');
-  if(o){selectOpt(+o.dataset.a);return}
-  const c=e.target.closest('[data-c]');
-  if(c){lockIn(c.dataset.c);return}
+  if(o){submitAnswer(+o.dataset.a);return}
   if(e.target.closest('#flagBtn')){toggleFlag();return}
   if(e.target.closest('#expandBtn')){openBd()}
 });
-function selectOpt(j){
+function submitAnswer(j){
   const i=st.cur,q=S.questions[i];
-  if(st.ans[i]!==undefined||j>=q.options.length)return;
-  sel=j;renderQ();
-}
-function lockIn(conf){
-  const i=st.cur,q=S.questions[i];
-  if(st.ans[i]!==undefined||sel===null)return;
-  const j=sel;
+  if(st.ans[i]!==undefined||!Number.isInteger(j)||j<0||j>=q.options.length)return;
   st.ans[i]=j;
-  st.conf=st.conf||{};
-  st.conf[i]=conf;
+
   const ok=j===q.answer;
   if(ok){streak++;if(streak>P.best)P.best=streak;const el=$(`#qcard [data-a="${j}"]`);if(el){const b=el.getBoundingClientRect();SV.burst(b.left+40,b.top+b.height/2)}if(streak%5===0)SV.toast(`${streak} in a row`)}
   else streak=0;
   if(!clock&&!P.noAuto)startClock();
-  sel=null;
   save();renderQ();renderScore();renderRail();
 }
 function go(d){
   const n=st.cur+d;
   if(n<0)return;
   if(n>=S.questions.length){const t=tally(S,st);SV.toast(`End of ${S.name}: ${t.g} right, ${t.r} wrong, ${t.n-t.g-t.r} left`);SV.burst(innerWidth/2,innerHeight/3,60);return}
-  st.cur=n;sel=null;save();renderQ();
+  st.cur=n;save();renderQ();
   if(innerWidth<1000)$('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('#prevBtn').onclick=()=>go(-1);
@@ -146,24 +129,6 @@ function renderRail(){
   const jumpInput=$('#jumpInput');
   jumpInput.max=n;
   jumpInput.placeholder=`1–${n}`;
-  /* confidence: accuracy grouped by how sure you were */
-  const conf=st.conf||{},groups={sure:[0,0],guess:[0,0],blind:[0,0]};
-  let unmarked=0;
-  Object.keys(st.ans).forEach(k=>{
-    const i=+k,q=S.questions[i];if(!q)return;
-    const c=conf[i];
-    if(!c||!groups[c]){unmarked++;return}
-    groups[c][1]++;if(st.ans[i]===q.answer)groups[c][0]++;
-  });
-  const confTally=$('#confTally'),confEmpty=$('#confEmpty');
-  const rows=[];
-  const COL={sure:'var(--ok)',guess:'var(--c2)',blind:'var(--c4)'};
-  const NAME={sure:'Sure',guess:'Guess',blind:'Blind'};
-  Object.keys(groups).forEach(k=>{const [g,c2]=groups[k];if(c2)rows.push(
-    `<div class="trow"><i style="background:${COL[k]}"></i><span>${NAME[k]}</span><b>${Math.round(g/c2*100)}%</b><em>${g}/${c2}</em></div>`)});
-  if(unmarked)rows.push(`<div class="trow"><i style="background:var(--surface)"></i><span>Unmarked</span><b>—</b><em>${unmarked}</em></div>`);
-  confTally.hidden=!rows.length;confEmpty.hidden=!!rows.length;
-  confTally.innerHTML=rows.join('');
   /* review: wrong answers + flags, nearest first, capped */
   const items=[];
   Object.keys(st.ans).forEach(k=>{const i=+k;if(S.questions[i]&&st.ans[i]!==S.questions[i].answer)items.push({i,w:true})});
@@ -183,7 +148,7 @@ $('#firstFlagged').onclick=()=>{if(!st.flags.length){SV.toast('No flagged questi
 function jumpTo(i){
   if(!Number.isFinite(i))return;
   i=Math.max(0,Math.min(S.questions.length-1,i));
-  st.cur=i;sel=null;save();renderQ();renderRail();
+  st.cur=i;save();renderQ();renderRail();
   $('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('#reviewList').addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)jumpTo(+c.dataset.q)});
@@ -244,7 +209,7 @@ function restart(){
   if(!S)return;
   if(Date.now()-armed>3000){armed=Date.now();SV.toast(`Restart ${S.name}? Press again within 3 seconds to clear answers, flags and time`);return}
   armed=0;
-  stopClock();P.subj[S.id]={ans:{},flags:[],conf:{},cur:0,time:0};st=P.subj[S.id];streak=0;sel=null;save();drawClock();SV.toast('Fresh start');renderQ();renderRail();renderScore();
+  stopClock();P.subj[S.id]={ans:{},flags:[],cur:0,time:0};st=P.subj[S.id];streak=0;save();drawClock();SV.toast('Fresh start');renderQ();renderRail();renderScore();
 }
 
 
@@ -261,13 +226,8 @@ addEventListener('keydown',e=>{
   if(k==='ArrowLeft'){go(-1);return}
   const answered=st.ans[st.cur]!==undefined;
   if(!answered){
-    if(sel!==null){
-      const c={s:'sure',g:'guess',b:'blind'}[k.toLowerCase()];
-      if(c){lockIn(c);return}
-      if(k>='1'&&k<='5'){selectOpt(+k-1);return}
-    }
     const n='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k.toLowerCase());
-    if(n>=0&&n<S.questions[st.cur].options.length){selectOpt(n);return}
+    if(n>=0&&n<S.questions[st.cur].options.length){submitAnswer(n);return}
   }
   if(k==='e'||k==='E'){if(st.ans[st.cur]!==undefined)openBd();return}
   if(k==='f'||k==='F'){toggleFlag();return}

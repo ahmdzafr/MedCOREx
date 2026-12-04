@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forge Cards — Master (100)</title>
 <meta name="description" content="Forge Cards master deck — 100 spaced high-yield cards across four series, printed-sheet anatomy with rapid-fire MCQs.">
-<link rel="stylesheet" href="/assets/studyverse.css?v=edge-layout-2">
+<link rel="stylesheet" href="/assets/studyverse.css?v=compact-ui">
 <style>
 /* ═══════════════════════════════════════════════════════════════
    Forge Cards — Master Deck · Studyverse kit edition
@@ -64,7 +64,7 @@ body.forge-nav-hidden .forge-main{margin-left:0}
 .syllabus-code{color:var(--faint);font-family:var(--font-mono);font-size:7pt}
 
 /* ═══ zones grid ═══ */
-.zones{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto auto auto auto;gap:0}
+.zones{flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto auto auto;gap:0}
 .zone{padding:4mm 5mm;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);position:relative;display:flex;flex-direction:column;transition:background .2s var(--ease)}
 .zone:hover{background:color-mix(in srgb,var(--c2) 5%,transparent)}
 .zone:last-child,.zone:nth-child(3n){border-right:none}
@@ -81,7 +81,7 @@ body.forge-nav-hidden .forge-main{margin-left:0}
 .zone-trigger{grid-column:3;grid-row:4}
 .zone-links{grid-column:1;grid-row:5}
 .zone-rapid{grid-column:2/4;grid-row:5}
-.zone-confidence{grid-column:1/-1;grid-row:6;flex-direction:row;align-items:center;gap:8px;padding:3mm 8mm;background:var(--well)}
+
 
 /* ═══ tables ═══ */
 table{width:100%;border-collapse:collapse;font-size:6.8pt;line-height:1.3;margin:2mm 0}
@@ -135,10 +135,9 @@ td strong,td b{color:var(--ink);font-weight:800}
 .mcq-answer{font-size:7pt;color:var(--ok);font-weight:800;padding-left:4px}
 .mcq-why{font-size:6.5pt;color:var(--faint);margin-left:4px;font-weight:500}
 
-/* confidence */
-.confidence-prompt{font-family:var(--font-body);font-size:8.5pt;font-style:italic;font-weight:600;color:var(--ink-2)}
-.confidence-stars{color:var(--hair);font-size:10pt;letter-spacing:3px;cursor:pointer;margin-left:auto;transition:color .2s;text-shadow:1px 1px 0 var(--ink)}
-.confidence-stars:hover{color:var(--c3)}
+
+
+
 
 /* card footer + brand */
 .card-footer{padding:3mm 12mm;border-top:2px solid var(--hair);font-size:6pt;color:var(--faint);font-family:var(--font-mono);text-align:center;background:var(--well)}
@@ -239,7 +238,7 @@ footer.foot{background:var(--bg)}
   .attack-pattern-text,.trigger-text,.anchor-desc,.disguise-box,.distractor-box{font-size:.92rem}
   .trap-wrong,.trap-right{font-size:.95rem}
   .link-item{font-size:.9rem}
-  .confidence-prompt{font-size:1rem}
+
   .kbd-hint{display:none}
   .forge-placeholder{padding:40px 14px}
 }
@@ -600,15 +599,6 @@ footer.foot{background:var(--bg)}
       </div>
     </div>
 
-    <!-- Zone 9: Confidence Check -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I explain the ACS spectrum, reperfusion decision, and post-MI complications in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -865,14 +855,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I classify AKI using urine indices, manage hyperkalemia in sequence, and explain renal osteodystrophy in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -1125,14 +1107,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I explain DKA management sequence, missed-insulin hyperkalemia, and DKA vs HHS discrimination in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -1378,14 +1352,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I discriminate dissection from MI, choose CT over lysis, and sequence Type A vs Type B management in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -1621,14 +1587,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate RA (anti-CCP, MTX), OA (DIP, mechanical), and gout (podagra) in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -1882,14 +1840,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I confirm Cushing, then localize by ACTH/ACTH-high-dose-dex, and separate ectopic from pituitary in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -2143,14 +2093,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate PD from essential tremor, catch drug-induced parkinsonism, and choose therapy by age/severity in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -2403,14 +2345,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recognize fatigable MG, differentiate crisis types, and avoid MG-worsening drugs in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -2658,14 +2592,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I discriminate PSGN from IgA by latent period + C3, and tell nephritic from nephrotic in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -2913,14 +2839,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I pull the trigger on exploration, quote the salvage window, and separate torsion from epididymitis in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -3171,14 +3089,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recognize peritonitis, order free-air imaging, and choose surgery over PPI-only in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -3425,14 +3335,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I diagnose tension PTX clinically, decompress without imaging, and separate it from tamponade in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -3676,14 +3578,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I use dysphagia pattern + barium to separate cancer from achalasia, and pick the confirmatory test in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -3935,14 +3829,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I run the variceal protocol (vasoactive, antibiotics, early banding, TIPS bridge) and avoid overtransfusion in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -4195,14 +4081,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate cholangitis (ERCP) from cholecystitis (surgery) and colic (elective), and quote Charcot in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -4449,14 +4327,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I locate femoral vs direct vs indirect by pubic tubercle + vessels, and act on strangulation in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -4706,14 +4576,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I apply the 72-hour rule, list sensitizing events, and stop before giving anti-D to a sensitized mother in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -4964,14 +4826,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I use pain/uterine tone to separate praevia from abruption, and never PV-exam an un-scanned APH in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -5214,14 +5068,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I date HTN to ≥20wk, name every severe feature, and run the MgSO₄ → calcium-gluconate reflex in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -5447,14 +5293,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate croup from epiglottitis on drooling + toxicity, never touch an epiglottitis throat, and choose steroid vs airway in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -5694,14 +5532,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I lean on ALP, separate vitamin-D-deficient from hypophosphatemic, and pick the right replacement in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -5939,14 +5769,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I spot the rock-hard emergency among red eyes and pick acetazolamide + pilocarpine + iridotomy over atropine in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -6174,14 +5996,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I classify any disease into I–IV, quote the timing, and name the diagnostic test in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -6412,14 +6226,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I map every fracture → nerve → signature deficit in 60 seconds, and never call wrist drop 'median'?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -6659,14 +6465,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I run the full poison → clue → antidote matrix, never swap naloxone/flumazenil, and give atropine before pralidoxime in 90 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -6899,14 +6697,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recognise a unilateral foul discharge as a foreign body, flag a battery as an emergency, and pick a safe removal in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -7144,14 +6934,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I pick the right test of cure, apply the 4–2 washout, and refuse serology in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -7374,14 +7156,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I make IBS a positive diagnosis, spot every alarm feature, and separate it from IBD in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -7612,14 +7386,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I quote the 3×2 definition, split blue bloater from pink puffer, and give the spirometry threshold in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -7850,14 +7616,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate effusion, consolidation, and collapse by resonance + tracheal shift, and quote Light's criteria in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -8083,14 +7841,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I pair pulmonary-renal with anti-GBM, recognise linear IF, and name the triple therapy in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -8330,14 +8080,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I answer post-op tetany with IV calcium, check magnesium, and read the prolonged QT in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -8575,14 +8317,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I read the Ca/PO₄/PTH triple, sort primary/secondary/tertiary, and choose surgery in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -8813,14 +8547,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I pair ascending areflexic weakness with IVIG, avoid steroids, and intubate on FVC in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -9045,14 +8771,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I treat amaurosis fugax as a carotid emergency, start TIA therapy same-day, and catch GCA in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -9279,14 +8997,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recognise AML on blasts + Auer rods, start ATRA in APL without waiting, and separate it from ALL/CML in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -9513,14 +9223,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name Philadelphia on a blood-count vignette, start imatinib, and separate CML from leukemoid reaction in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -9760,14 +9462,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I read the ferritin/TIBC signature, scope the adult male, and always hunt the cause in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -9993,14 +9687,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate B12 from folate on the neuro exam, give IM B12 lifelong, and never folate-first in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -10227,14 +9913,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I treat the flare with NSAID/colchicine, delay allopurinol, name the crystal, and avoid thiazides in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -10466,14 +10144,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I match every organism to its association, choose the antibiotic, and score the site with CURB-65 in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -10705,14 +10375,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I read CSF cells/glucose/protein, start antibiotics on suspicion, and name the four eponymous patterns in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -10942,14 +10604,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I map each ATT drug to its toxicity, rescue with B6, stop ethambutol on vision loss, and reassure on orange urine in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -11180,14 +10834,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I spot the 3 Cs + Koplik, give vitamin A, notify, isolate, and separate measles from rubella in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -11418,14 +11064,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recite the toxicity menu, use levels to titrate (zero-order!), and manage pregnancy/interactions in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -11655,14 +11293,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give thiamine before glucose every time, spot the triad, and separate Wernicke from Korsakoff in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -11893,14 +11523,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I add ACEi for albuminuria even with normal BP, switch to ARB on cough, and hold at >30% creatinine or hyperkalaemia in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -12144,14 +11766,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I run the P-A-C-E-T check, treat medically, suspect vWD from menarche, and escalate the severe bleeder in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -12382,14 +11996,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I spot waiter's tip, separate Klumpke + Horner, reassure on recovery, and know when to escalate in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -12621,14 +12227,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I WHO-classify dehydration, run Plan A/B/C, bolus shock with isotonic fluid, and re-feed early in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -12859,14 +12457,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give vitamin K at every birth, diagnose late VKDB before abuse, and treat with K + FFP in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -13097,14 +12687,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I run the neonatal sequence (air → PPV → 3:1), quote the ratio, and escalate with the umbilical line in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -13335,14 +12917,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I spot the social-communication red flags, order audiology first, and refer early — never 'wait and see' — in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -13573,14 +13147,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I tell allergy from infection by itch + cobblestones, medicate correctly, and catch the shield ulcer in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -13811,14 +13377,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recognise post-op endophthalmitis instantly, name the organism, and mobilise intravitreal therapy in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -14049,14 +13607,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the S-A-D causes, patch the RIGHT eye, and move before the 8-year window closes in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -14286,14 +13836,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I localise CN VII lesions by taste/sound/tears, treat Bell's on time, and never miss the forehead-spared stroke in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -14524,14 +14066,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I localise Weber/M-G/Wallenberg by the CN + crossed body rule and launch a stroke workup in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -14763,14 +14297,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I match mediator → effect, name C5a as chemotaxis, and sequence neutrophil emigration in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -15001,14 +14527,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I biopsy any changed chronic ulcer, name SCC as the scar cancer, and plan wide excision in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -15240,14 +14758,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I split TTP from DIC on the coag panel, PEX the TTP, and chase the DIC cause in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -15478,14 +14988,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I read pH/HCO3, split by urine chloride, saline-fix the vomiter, and chase Conn's in the hypertensive in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -15716,14 +15218,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I triage AMS/HAPE/HACE, give nifedipine vs dexamethasone correctly, and never delay descent in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -15953,14 +15447,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I match secretin-HCO3 and CCK-enzymes, and explain CF's pancreatic insufficiency in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -16203,14 +15689,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the ion for rest/depolarisation/repolarisation, quote E values, and explain hyperkalaemia's ECG in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -16447,14 +15925,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name CO/SVR/CVP for all four shocks, read the neck veins, and pick the first-line fix in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -16682,14 +16152,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I apply 70 ÷ rate, do powers-of-two growth, and call aggressive vs indolent doubling in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -16928,14 +16390,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I match design → question → measure → bias (RCT, cohort, case-control, cross-sectional, ecological) in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -17167,14 +16621,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the right display for any dataset and catch a misleading axis in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -17407,14 +16853,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I pick mean vs median from skew, quote 68/95/99.7, and read a box plot in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -17636,14 +17074,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I protect the airway, avoid the classic three errors, and manage aspiration correctly in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -17877,14 +17307,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I quote onset/full/duration, the order, and the hot-cold modifiers — and never misread Nysten — in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -18106,14 +17528,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I apply Boyle's law to the ear, stop descent pain, and know when to tube in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -18336,14 +17750,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I spot the drooling toddler, read the prevertebral shadow, and go straight for airway + drainage in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -18580,14 +17986,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the four cardinal signs, spot guttate after strep, protect against drug flares, and ladder the treatment in 60 seconds?"</div>
-      <div class="confidence-stars">☆☆☆☆☆</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -18785,14 +18183,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give the 4–6 week timing, the resonant-mass sign, the abscess discriminator, and the drainage choice in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -18987,14 +18377,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I quote the lipase 94/96 superiority, the rise-peak-normalise timeline, and the late-presenter rule in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -19189,14 +18571,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recite the pain-to-exam mismatch, the AF-embolus association, the lactate warning, and the laparotomy trigger in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -19391,14 +18765,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I map cause-by-context (adhesions/hernia/malignancy), the surgical red flags, and the contrast trial in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -19593,14 +18959,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate papilloma from ectasia from carcinoma, and name the duct excision, in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -19798,14 +19156,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I split nephrotic from nephritic on haematuria, name the classic causes, and pick the treatment in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -20000,14 +19350,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recite the activity rule, the extra-articular quartet, and first-line therapy in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -20202,14 +19544,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate SDH from EDH, recall the crescent vs lens and weeks vs hours rules, and plan drainage in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -20404,14 +19738,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the CXR finding, the granuloma type, the blood tests, and the TB discriminator in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -20606,14 +19932,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give the triad, the best test, the alpha-then-beta rule, and the 10s in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -20808,14 +20126,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I quote the most-common-CHD crown, the murmur, the HF timeline, and the Eisenmenger warning in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -21010,14 +20320,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I list the preterm risk, the CXR pair, the surfactant answer, and the antenatal prevention in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -21212,14 +20514,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate the screening from the confirmatory test, name the biopsy findings, and the lifelong treatment in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -21414,14 +20708,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give the massage-first rule, the 90%/12–18 month numbers, the reflux sign, and the glaucoma red flag in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -21616,14 +20902,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I apply the traction test, the OE vs OM look, and the treatment split in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -21818,14 +21096,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recite the tetrad, the mechanism, the Dix-Hallpike discriminator, and the treatment split in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -22020,14 +21290,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I define metaplasia, name Barrett's as the example, list the trio, and the progression road in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -22222,14 +21484,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I rattle off the 40/20/5 ladder, the most-common trap, and the treatment in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -22424,14 +21678,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I name the safe quadrant, the at-risk nerve, the paediatric site, and the foot-drop clue in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -22626,14 +21872,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give the side-specific drainage, the varicocele explanation, and the right-side red flag in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -22828,14 +22066,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I write the formula, the MUDPILES list, the normal-gap list, and the exam discriminator in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -23030,14 +22260,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I state COX inhibition, the aspirin irreversibility, the lipoxygenase exclusion, and the isoform split in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -23232,14 +22454,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I separate synthase (ketones) from reductase (cholesterol/statin) and give the fasting context in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -23434,14 +22648,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I give the vaccine-only profile, the natural-infection profile, and the window period in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">
@@ -23636,14 +22842,6 @@ footer.foot{background:var(--bg)}
     </div>
 
     <!-- Zone 9 -->
-    <div class="zone zone-confidence">
-      <div class="zone-header" style="margin-bottom:0;">
-        <div class="zone-marker">IX</div>
-        <div class="zone-title">Confidence Check</div>
-      </div>
-      <div class="confidence-prompt">"Can I recite the internal order, the last-organ answer, and the first visible sign in 60 seconds?"</div>
-      <div class="confidence-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-    </div>
   </div>
 
   <footer class="card-footer">

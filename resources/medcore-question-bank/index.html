@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MedCORE Question Bank</title>
 <meta name="description" content="MedCORE Question Bank: practice with instant feedback and a complete question breakdown.">
-<link rel="stylesheet" href="/assets/studyverse.css?v=edge-layout-2">
-<link rel="stylesheet" href="/resources/medcore-question-bank/style.css">
+<link rel="stylesheet" href="/assets/studyverse.css?v=compact-ui">
+<link rel="stylesheet" href="/resources/medcore-question-bank/style.css?v=compact-practice">
 <script src="/assets/studyverse.js"></script>
 </head>
 <body class="site-frame">
@@ -122,11 +122,6 @@
           </div>
         </div>
         <div class="card">
-          <h3>Confidence</h3>
-          <p class="muted review-empty" id="confEmpty">Mark sure / guess / blind as you answer — then see where your real accuracy lives.</p>
-          <div class="tally" id="confTally" hidden></div>
-        </div>
-        <div class="card">
           <h3>Review</h3>
           <p class="muted review-empty" id="reviewEmpty">Wrong answers and flagged questions collect here for a second pass.</p>
           <div class="qlinks" id="reviewList" hidden></div>
@@ -151,7 +146,6 @@
   <div class="dbody keys">
     <div>Next or skip <kbd>Space</kbd></div>
     <div>Pick option <span><kbd>1</kbd>–<kbd>5</kbd> or <kbd>A</kbd>–<kbd>E</kbd></span></div>
-    <div>Lock in <span><kbd>S</kbd> Sure <kbd>G</kbd> Guess <kbd>B</kbd> Blind</span></div>
     <div>Move <span><kbd>←</kbd> <kbd>→</kbd></span></div>
     <div>Search this subject <kbd>/</kbd></div>
     <div>Expand breakdown <kbd>E</kbd></div>
@@ -164,7 +158,7 @@
 </dialog>
 
 <script src="/resources/medcore-question-bank/data.js"></script>
-<script src="/resources/medcore-question-bank/app.js"></script>
+<script src="/resources/medcore-question-bank/app.js?v=direct-answer"></script>
 <script src="/medcore-sync.js" defer></script>
 <script src="/auth-nav.js" defer></script>
 <!--FOOTER-->
