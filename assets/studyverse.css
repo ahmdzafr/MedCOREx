@@ -231,7 +231,12 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
   .nav .links .navmenu a{padding:8px 12px;font-size:.79rem}
 }
 
-/* Study homepage navigation */
+/* Shared site navigation */
+body:has(> .nav-study){overflow-x:clip}
+header.nav.nav-study{position:sticky;top:0}
+[data-auth-only][hidden]{display:none!important}
+.nav-study .links{min-width:0}
+
 .nav-study .wrap{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
 .nav-study .nav-actions{display:flex;justify-self:end;align-items:center;gap:12px}
 .nav-study .nav-account{display:flex;align-items:center}

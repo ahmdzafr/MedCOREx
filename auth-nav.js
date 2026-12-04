@@ -37,6 +37,7 @@
   }
 
   function build(user) {
+    document.querySelectorAll('[data-auth-only]').forEach(function (el) { el.hidden = false; });
     var nav = document.getElementById('navAuth');
     if (nav) {
       var wrap = document.createElement('span');
