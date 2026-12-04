@@ -233,11 +233,19 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
 
 /* Shared site navigation */
 body:has(> .nav-study){overflow-x:clip}
-header.nav.nav-study{position:sticky;top:0}
+body:has(> .nav-study):has(> footer.foot){
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column
+}
+body:has(> .nav-study) > footer.foot{margin-top:auto}
+header.nav.nav-study{position:sticky;top:0;background:var(--surface);backdrop-filter:none}
 [data-auth-only][hidden]{display:none!important}
 .nav-study .links{min-width:0}
 
-.nav-study .wrap{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+@media (min-width:901px){
+  header.nav-study > .wrap{
+    display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)
+  }
+}
 .nav-study .nav-actions{display:flex;justify-self:end;align-items:center;gap:12px}
 .nav-study .nav-account{display:flex;align-items:center}
 .nav-study #navAuth,.nav-study .appearance summary{
