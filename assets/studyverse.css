@@ -247,7 +247,7 @@ header.nav.nav-study{position:sticky;top:0}
 }
 .nav-study #navAuth{background:var(--ink);color:var(--bg)}
 .nav-study .appearance{position:relative}
-.nav-study .appearance summary{cursor:pointer;list-style:none;border-color:transparent}
+.nav-study .appearance summary{width:44px;padding:0;cursor:pointer;list-style:none;border-color:transparent}
 .nav-study .appearance summary::-webkit-details-marker{display:none}
 .nav-study .appearance summary:hover,.nav-study .appearance[open] summary{border-color:var(--ink)}
 .nav-study .appearance .engine{
@@ -269,7 +269,6 @@ header.nav.nav-study{position:sticky;top:0}
 }
 @media (max-width:560px){
   .nav-study .nav-actions{gap:4px}
-  .nav-study .appearance summary{padding:0 6px;font-size:.78rem;gap:3px}
   .nav-study #navAuth{padding:0 8px;font-size:.82rem}
   .nav-study .wrap:has(> .burger){gap:6px}
 }
