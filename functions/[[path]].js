@@ -1,10 +1,10 @@
 // Global auth gate for Cloudflare Pages Functions.
-// Public: home, about, faq, library, login, signup, 404, static assets, auth APIs.
+// Public: home, about, library, login, signup, 404, static assets, auth APIs.
 // Everything else requires a signed-in session.
 import { readCookie } from './api/_util.js';
 
 const PUBLIC_EXACT = new Set([
-  '/', '/index.html', '/about', '/about/', '/faq', '/faq/', '/library', '/library/',
+  '/', '/index.html', '/about', '/about/', '/library', '/library/',
   '/login', '/login/', '/signup', '/signup/', '/404', '/404.html',
   '/robots.txt', '/favicon.ico', '/manifest.json', '/site.webmanifest',
   '/auth-nav.js', '/medcore-sync.js', '/studyverse.js', '/studyverse.css'
@@ -37,6 +37,9 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const path = url.pathname;
+  if (path === '/faq' || path === '/faq/' || path === '/faq/index.html') {
+    return Response.redirect(new URL('/about/', url), 301);
+  }
   if (isPublic(path)) return next();
 
   const ok = await isSignedIn(request, env);

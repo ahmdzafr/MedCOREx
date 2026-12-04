@@ -6,7 +6,7 @@ app = root / 'desktop/build/MedCORE.app'
 if app.exists(): shutil.rmtree(app)
 mac = app/'Contents/MacOS'; site = app/'Contents/Resources/Site'
 mac.mkdir(parents=True); site.mkdir(parents=True)
-for name in ['index.html','404.html','about','account','assets','faq','library','login','resources','signup','stats','auth-nav.js','medcore-sync.js']:
+for name in ['index.html','404.html','about','account','assets','library','login','resources','signup','stats','auth-nav.js','medcore-sync.js']:
     src=root/name; dst=site/name
     if src.is_dir(): shutil.copytree(src,dst)
     else: shutil.copy2(src,dst)
