@@ -123,7 +123,7 @@ function initMode(){
 function syncMode(){
   const b=document.getElementById('modeBtn'); if(!b) return;
   const d=document.documentElement.dataset.theme==='dark';
-  b.setAttribute('aria-pressed',d); b.innerHTML=d?IC.sun:IC.moon;
+  b.setAttribute('aria-pressed',d); b.innerHTML=b.closest('.appearance')?'Dark mode':d?IC.sun:IC.moon;
 }
 document.addEventListener('click',e=>{
   const target=e.target instanceof Element?e.target.closest('button'):null;
@@ -137,7 +137,7 @@ document.addEventListener('click',e=>{
 let LOCK=null; try{LOCK=JSON.parse(localStorage.getItem('mx-lock')||'null')}catch(e){}
 function saveLock(){try{localStorage.setItem('mx-lock',JSON.stringify(LOCK))}catch(e){}}
 if(LOCK&&!LOCK.darkVars){LOCK.darkVars=makeDarkPalette();saveLock()}
-const syncLock=()=>{const b=document.getElementById('lockBtn');if(!b)return;b.setAttribute('aria-pressed',!!LOCK);b.innerHTML=LOCK?IC.lock:IC.unlock};
+const syncLock=()=>{const b=document.getElementById('lockBtn');if(!b)return;b.setAttribute('aria-pressed',!!LOCK);b.innerHTML=b.closest('.appearance')?'Lock theme':LOCK?IC.lock:IC.unlock};
 syncLock();
 function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burst(innerWidth-60,40)}
 document.addEventListener('click',e=>{
@@ -204,7 +204,11 @@ function fillChips(){
     if(el.dataset.svDone)return;
     if(el.contains(document.getElementById('themeName'))) {el.dataset.svDone='1';return;}
     if(document.getElementById('themeName')&&!el.contains(document.getElementById('themeName')))return;
-    el.innerHTML=CHIP_HTML;
+    el.innerHTML=el.closest('.appearance')
+      ? '<button type="button" id="modeBtn">Dark mode</button>'+
+        '<button type="button" id="lockBtn" aria-pressed="false">Lock theme</button>'+
+        '<button type="button" id="remixBtn">Remix theme</button>'
+      : CHIP_HTML;
     el.dataset.svDone='1';
   });
 }
@@ -229,8 +233,25 @@ function buildNavToggle(){
   const eng=document.querySelector('.nav .engine');
   if(eng&&!eng.querySelector('.nav-tog')){
     eng.insertAdjacentHTML('beforeend','<button class="nav-tog" type="button" aria-label="Hide topbar" aria-expanded="true" title="Hide topbar">'+IC.up+'</button>');
-    eng.querySelector('.nav-tog').onclick=function(){
+    const appearance=eng.closest('.appearance');
+    const toggle=eng.querySelector('.nav-tog');
+    if(appearance){
+      toggle.textContent='Hide topbar';
+      document.addEventListener('click',e=>{
+        if(!appearance.contains(e.target))appearance.open=false;
+      });
+      document.addEventListener('keydown',e=>{
+        if(e.key==='Escape'&&appearance.open){
+          const hadFocus=appearance.contains(document.activeElement);
+          appearance.open=false;
+          if(hadFocus)appearance.querySelector('summary').focus();
+        }
+      });
+    }
+    toggle.onclick=function(){
+      if(appearance)appearance.open=false;
       applyNav(false);
+      document.getElementById('navShow')?.focus();
       try{localStorage.setItem('medcore.nav','off');}catch(e){}
     };
   }
@@ -238,6 +259,7 @@ function buildNavToggle(){
     document.body.insertAdjacentHTML('beforeend','<button class="nav-show" id="navShow" type="button" aria-label="Show topbar">'+IC.burger+'</button>');
     document.getElementById('navShow').onclick=function(){
       applyNav(true);
+      document.querySelector('.nav .logo')?.focus();
       try{localStorage.setItem('medcore.nav','on');}catch(e){}
     };
   }
