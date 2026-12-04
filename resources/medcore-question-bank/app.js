@@ -41,12 +41,103 @@ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
    ROUTER  #/  = subjects,  #/s/<id> = practice
    ========================================================= */
 let SUBJECTS=[],bankReady=false,S=null,st=null,streak=0;
+const quizForm = $('#quizForm');
+const quizSubject = $('#quizSubject');
+const quizCount = $('#quizCount');
+const quizSets = () => P.quizSets && typeof P.quizSets === 'object' ? P.quizSets : {};
+
+function resolveQuiz(id){
+  const entry = quizSets()[id];
+  const subject = entry && SUBJECTS.find(item => item.id === entry.subjectId);
+  if(!subject || !Array.isArray(entry.questionIds))return null;
+  const questions = [...new Set(entry.questionIds)]
+    .map(questionId => subject.questions[subject.indexById.get(questionId)])
+    .filter(Boolean);
+  if(!questions.length)return null;
+  return {
+    id, name:`${subject.name} quiz`, questions, isQuiz:true,
+    indexById:new Map(questions.map((question,index) => [question.id,index])),
+    createdAt:entry.createdAt, originalCount:entry.questionIds.length
+  };
+}
+
+function availableQuestions(subject){
+  const seen = new Set();
+  return subject.questions.filter(question => {
+    const stem = question.q.trim().replace(/\s+/g,' ').toLowerCase();
+    if(seen.has(stem))return false;
+    seen.add(stem);
+    return true;
+  });
+}
+
+function updateQuizPool(){
+  const subject = SUBJECTS.find(item => item.id === quizSubject.value);
+  const pool = subject ? availableQuestions(subject) : [];
+  quizCount.max = pool.length;
+  $('#quizPool').textContent = `${pool.length.toLocaleString()} unique MCQs available.`;
+  quizForm.querySelector('button').disabled = pool.length === 0;
+  return pool;
+}
+
+function renderSavedQuizzes(){
+  const quizzes = Object.keys(quizSets())
+    .map(resolveQuiz).filter(Boolean)
+    .sort((a,b) => b.createdAt - a.createdAt);
+  $('#savedQuizzes').hidden = quizzes.length === 0;
+  $('#quizList').innerHTML = quizzes.map(quiz => {
+    const result = tally(quiz,stOf(quiz.id));
+    const answered = result.g + result.r;
+    const count = quiz.originalCount === result.n ? `${result.n} MCQs` : `${result.n} of ${quiz.originalCount} MCQs available`;
+    return `<li><a class="card" href="#/s/${esc(quiz.id)}"><span><strong>${esc(quiz.name)}</strong><br>${count} · ${answered}/${result.n} answered</span><span>${answered===result.n?'Review':'Resume'} →</span></a></li>`;
+  }).join('');
+}
+
+quizSubject.addEventListener('change',updateQuizPool);
+quizForm.addEventListener('submit',event => {
+  event.preventDefault();
+  if(!bankReady)return;
+  const pool = updateQuizPool();
+  if(!quizForm.reportValidity())return;
+  const count = quizCount.valueAsNumber;
+  if(!Number.isInteger(count) || count < 1 || count > pool.length)return;
+  // Sample without replacement using a partial Fisher–Yates shuffle.
+  for(let i=0;i<count;i++){
+    const j = i + Math.floor(Math.random() * (pool.length - i));
+    [pool[i],pool[j]] = [pool[j],pool[i]];
+  }
+  const id = `quiz-${crypto.randomUUID()}`;
+  P.quizSets = {
+    ...quizSets(),
+    [id]:{subjectId:quizSubject.value, questionIds:pool.slice(0,count).map(q => q.id), createdAt:Date.now()}
+  };
+  save();
+  location.hash = `#/s/${id}`;
+});
+
 function route(){
   if(!bankReady)return;
-  const m=location.hash.match(/^#\/s\/([\w-]+)/),subj=m&&SUBJECTS.find(s=>s.id===m[1]);
+  const match = location.hash.match(/^#\/s\/([\w-]+)$/);
+  const id = match?.[1];
+  const subject = id && (SUBJECTS.find(item => item.id === id) || resolveQuiz(id));
   stopClock();
-  if(subj){S=subj;st=stOf(S.id);showPractice()}
-  else{S=null;showHome()}
+  S = subject || null;
+  const openBuilder = location.hash === '#/build' ||
+    (!location.hash && new URLSearchParams(location.search).get('view') === 'build');
+  const showBuilder = openBuilder || (id?.startsWith('quiz-') && !S);
+  $('#quizBuilder').hidden = !showBuilder;
+  if(S){
+    st = stOf(S.id);
+    showPractice();
+  }else if(showBuilder){
+    $('#home').hidden = true;
+    $('#practice').hidden = true;
+    updateQuizPool();
+    renderSavedQuizzes();
+    $('#quizTitle').focus({preventScroll:true});
+  }else{
+    showHome();
+  }
   scrollTo({top:0});
 }
 addEventListener('hashchange',route);
@@ -79,6 +170,10 @@ $('#subjGrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.h
 function showPractice(){
   $('#home').hidden=true;$('#practice').hidden=false;
   $('#pName').textContent=S.name;
+  $('#practiceBack').href=S.isQuiz?'#/build':'#/';
+  $('#practiceBack').setAttribute('aria-label',S.isQuiz?'Back to quiz builder':'Back to subjects');
+  $('#practiceCrumb').href=$('#practiceBack').href;
+  $('#practiceCrumb').textContent=S.isQuiz?'Quiz Builder':'Question Bank';
   streak=0;
   if(st.curId&&S.indexById.has(st.curId))st.cur=S.indexById.get(st.curId);
   st.cur=Math.max(0,Math.min(Math.floor(st.cur),S.questions.length-1));
@@ -125,7 +220,7 @@ function submitAnswer(j){
   st.ans[q.id]={choice:j,revision:q.revision};
 
   const ok=j===q.answer;
-  if(ok){streak++;if(streak>P.best)P.best=streak;const el=$(`#qcard [data-a="${j}"]`);if(el){const b=el.getBoundingClientRect();SV.burst(b.left+40,b.top+b.height/2)}if(streak%5===0)SV.toast(`${streak} in a row`)}
+  if(ok){streak++;if(!S.isQuiz&&streak>P.best)P.best=streak;const el=$(`#qcard [data-a="${j}"]`);if(el){const b=el.getBoundingClientRect();SV.burst(b.left+40,b.top+b.height/2)}if(streak%5===0)SV.toast(`${streak} in a row`)}
   else streak=0;
   if(!clock&&!P.noAuto)startClock();
   save();renderQ();renderScore();renderRail();
@@ -133,6 +228,13 @@ function submitAnswer(j){
 function go(d){
   const n=st.cur+d;
   if(n<0)return;
+  if(n>=S.questions.length && S.isQuiz){
+    stopClock();
+    const {g,r,n:total}=tally(S,st);
+    $('#quizResultText').textContent=`${g} correct · ${r} incorrect · ${total-g-r} unanswered, out of ${total} MCQs.`;
+    $('#quizResult').showModal();
+    return;
+  }
   if(n>=S.questions.length){const t=tally(S,st);SV.toast(`End of ${S.name}: ${t.g} right, ${t.r} wrong, ${t.n-t.g-t.r} left`);SV.burst(innerWidth/2,innerHeight/3,60);return}
   st.cur=n;st.curId=S.questions[n].id;save();renderQ();
   if(innerWidth<1000)$('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
@@ -278,7 +380,7 @@ $$('[data-scroll]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.s
 $('#bankRetry').onclick=initializeQuestionBank;
 async function initializeQuestionBank(){
   bankReady=false;S=null;
-  $('#home').hidden=false;$('#practice').hidden=true;
+  $('#home').hidden=false;$('#practice').hidden=true;$('#quizBuilder').hidden=true;
   $('#bankMeta').classList.remove('error');
   $('#bankRetry').hidden=true;
   $('#bankMeta').textContent='Loading the updated question bank…';
@@ -286,6 +388,7 @@ async function initializeQuestionBank(){
   try{
     const bank=await loadQuestionBank();
     SUBJECTS=bank.subjects;
+    quizSubject.replaceChildren(...SUBJECTS.map(subject => new Option(subject.name,subject.id)));
     bankReady=true;
     document.querySelector('main').setAttribute('aria-busy','false');
     route();
@@ -315,7 +418,12 @@ document.addEventListener('medcore:synced',()=>{
       st.cur=Math.max(0,Math.min(Math.floor(st.cur),S.questions.length-1));
       st.curId=S.questions[st.cur].id;
       renderQ();renderScore();renderRail();drawClock();
-    }else if(bankReady)showHome();
+    }else if(bankReady){
+      if($('#quizBuilder').hidden)showHome();
+      else if(location.hash.startsWith('#/s/'))route();
+      else renderSavedQuizzes();
+    }
   }catch(error){console.warn('Could not adopt synced question-bank progress.',error)}
 });
+$('#quizBuildAgain').onclick=()=>$('#quizResult').close();
 initializeQuestionBank();

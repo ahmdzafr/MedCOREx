@@ -6,7 +6,8 @@ Live site: https://medcorex.pages.dev
 
 ## Features
 
-- 27 study resources across six categories: Core Books, Mocks & Drills, Past Papers & Answer Keys, Quick Reference, Frameworks & Interactive, and MedCORE Systems.
+- 28 study resources across six categories: Core Books, Mocks & Drills, Past Papers & Answer Keys, Quick Reference, Frameworks & Interactive, and MedCORE Systems.
+- Custom quizzes with a subject and question count under Mocks & Drills.
 - Subject-based question practice with explanations, flags, timers, and statistics.
 - Five explanation layers: concept, discriminator, examiner trap, rule, and incorrect-option analysis. Hooks are optional bonus content.
 - Email/password authentication, signup codes, protected study resources, and progress synchronization.
@@ -51,7 +52,7 @@ Do not manually edit canonical records, frozen sources, generated queues, or gen
 node bank/tools/verify.mjs all
 ```
 
-Current completion counts are recorded in `bank/MANIFEST.md`. The audit document contains a dated source inventory; the Quiz Builder plan describes proposed work rather than a shipped feature.
+Current completion counts are recorded in `bank/MANIFEST.md`. The audit document contains a dated source inventory. See the Quiz Builder plan for its workflow and storage design.
 
 ## Deployment
 

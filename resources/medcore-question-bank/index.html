@@ -9,7 +9,7 @@
 <title>MedCORE Question Bank</title>
 <meta name="description" content="MedCORE Question Bank: practice with instant feedback and a complete question breakdown.">
 <link rel="stylesheet" href="/assets/studyverse.css?v=compact-ui">
-<link rel="stylesheet" href="/resources/medcore-question-bank/style.css?v=compact-practice">
+<link rel="stylesheet" href="/resources/medcore-question-bank/style.css?v=quiz-builder">
 <script src="/assets/studyverse.js"></script>
 </head>
 <body class="site-frame">
@@ -52,7 +52,7 @@
         <p class="eyebrow">◆ MedCORE · Practice mode</p>
         <h1 class="mega"><span>MedCORE</span> <span class="w2">Question</span> <span class="w3">Bank.</span></h1>
         <p class="lede">Instant right or wrong with a <span class="hl">complete question breakdown</span>: concept, discriminator, trap, rule, and why every other option dies. Choose a subject to start.</p>
-        <div class="row"><button class="btn" data-scroll="subjects">Choose a subject ↓</button><button class="btn ghost" data-open-keys>Shortcuts</button></div>
+        <div class="row"><a class="btn" href="#/build">Build a quiz</a><button class="btn ghost" data-scroll="subjects">Choose a subject ↓</button><button class="btn ghost" data-open-keys>Shortcuts</button></div>
       </div>
       <div class="hero-art rv" aria-hidden="true">
         <div class="sticker">PRACTICE<br>✦ MODE ✦</div>
@@ -70,10 +70,29 @@
     <div class="subjects" id="subjGrid"></div>
   </section>
 
+  <section class="quiz-builder" id="quizBuilder" hidden aria-labelledby="quizTitle">
+    <a class="chip" href="#/">← Question Bank</a>
+    <h1 id="quizTitle" tabindex="-1">Custom Quiz Builder</h1>
+    <form class="card quiz-form" id="quizForm">
+      <label>Subject
+        <select class="field" id="quizSubject" required></select>
+      </label>
+      <label>Number of MCQs
+        <input class="field" id="quizCount" type="number" min="1" step="1" value="25" inputmode="numeric" aria-describedby="quizPool" required>
+      </label>
+      <p class="muted" id="quizPool" role="status"></p>
+      <button class="btn" type="submit">Start quiz →</button>
+    </form>
+    <section id="savedQuizzes" hidden aria-labelledby="savedQuizTitle">
+      <h2 id="savedQuizTitle">Saved quizzes</h2>
+      <ul class="quiz-list" id="quizList"></ul>
+    </section>
+  </section>
+
   <!-- ============ PRACTICE ============ -->
   <section id="practice" hidden>
     <div class="ptop">
-      <div class="ptitle"><a class="back" href="#/" aria-label="Back to subjects">‹</a><div><p class="crumbline"><a href="#/">Question Bank</a><span class="sep">→</span></p><h2 id="pName">Subject</h2></div></div>
+      <div class="ptitle"><a class="back" id="practiceBack" href="#/" aria-label="Back to subjects">‹</a><div><p class="crumbline"><a href="#/" id="practiceCrumb">Question Bank</a><span class="sep">→</span></p><h2 id="pName">Subject</h2></div></div>
     </div>
 
     <div class="card toolbar">
@@ -157,8 +176,14 @@
   </div>
 </dialog>
 
+<dialog id="quizResult" aria-labelledby="quizResultTitle">
+  <div class="dhead"><h3 id="quizResultTitle">Quiz results</h3><button class="icon-btn" type="button" data-close aria-label="Close">✕</button></div>
+  <div class="dbody"><p id="quizResultText"></p></div>
+  <div class="dfoot"><button class="btn ghost" type="button" data-close>Review answers</button><a class="btn" href="#/build" id="quizBuildAgain">Quiz builder</a></div>
+</dialog>
+
 <script src="/resources/medcore-question-bank/data.js"></script>
-<script src="/resources/medcore-question-bank/app.js?v=direct-answer"></script>
+<script src="/resources/medcore-question-bank/app.js?v=quiz-builder"></script>
 <script src="/medcore-sync.js" defer></script>
 <script src="/auth-nav.js" defer></script>
 <!--FOOTER-->

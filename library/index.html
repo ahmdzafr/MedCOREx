@@ -45,7 +45,7 @@ main.wrap{flex:1}
 @media print{.nav,.blobs,.toast,.btn,.icon-btn{display:none!important}.portal{display:block!important;break-after:page}.card{box-shadow:none;break-inside:avoid}.portal .rv{animation:none!important}}
 </style>
 <script src="/assets/studyverse.js"></script>
-<script src="/assets/catalog.js"></script>
+<script src="/assets/catalog.js?v=quiz-builder"></script>
 </head>
 <body class="site-frame">
 
@@ -113,7 +113,7 @@ const EMOJI={
 };
 const BLURB={'Core Books':'The heavy volumes — systems, architecture, memory.','Mocks & Drills':'Timed practice the way the real sitting feels.','Past Papers & Answer Keys':'Recalled sessions with their verified keys.','Quick Reference':'Last-night sheets, thresholds, clusters.','Frameworks & Interactive':'Case practice that behaves like a clinic.','MedCORE Systems':'Ten complete system books, cover to cover.'};
 function slug(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}
-function href(it){return '/resources/'+encodeURIComponent(it.f.replace(/\.html$/i,''))}
+function href(it){return it.href || '/resources/'+encodeURIComponent(it.f.replace(/\.html$/i,''))}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})}
 let STARS=[]; try{STARS=JSON.parse(localStorage.getItem('mx-stars')||'[]')}catch(e){}
 const saveStars=()=>{try{localStorage.setItem('mx-stars',JSON.stringify(STARS))}catch(e){}};
