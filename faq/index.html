@@ -39,14 +39,31 @@
 .icon-btn:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
 .icon-btn[aria-pressed=true]{background:var(--c4)}
 /* FAQ */
-.faq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-top:26px}
-.faq-item{border:var(--bw) solid var(--ink);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);overflow:hidden}
-.faq-item summary{padding:16px 20px;cursor:pointer;font-weight:700;list-style:none}
+.faq-page{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);
+  align-items:start;gap:clamp(24px,5vw,72px);padding-block:clamp(28px,5vw,64px)
+}
+.faq-intro p:last-child{margin-top:12px;max-width:32ch}
+.faq-list{display:grid;gap:10px;min-width:0}
+.faq-item{
+  border:var(--bw) solid var(--ink);border-radius:var(--radius);
+  background:var(--surface)
+}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  min-height:48px;padding:12px 16px;cursor:pointer;list-style:none;
+  border-radius:inherit;font-family:var(--font-display);font-weight:700
+}
 .faq-item summary::-webkit-details-marker{display:none}
-.faq-item .q{font-family:var(--font-display);font-size:1rem}
-.faq-item .a{padding:0 20px 18px;line-height:1.6;color:var(--ink)}
-.faq-item .a p{margin:0 0 10px}
-.faq-item .a p:last-child{margin-bottom:0}
+.faq-item summary:hover{background:color-mix(in srgb,var(--surface) 86%,var(--c2))}
+.faq-item summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.faq-toggle{flex:none;width:18px;height:18px}
+.faq-item[open] .faq-toggle-vertical{display:none}
+.faq-answer{padding:2px 16px 16px;max-width:68ch;line-height:1.6}
+.faq-answer p+p{margin-top:10px}
+@media (max-width:760px){
+  .faq-page{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <script src="/assets/studyverse.js"></script>
 </head>
@@ -72,17 +89,12 @@
 </header>
 <!--/NAV-->
 
-<main class="wrap">
-  <div class="section-head rv">
-    <div>
-      <p class="eyebrow">MedCoreX · Frequently asked</p>
-      <h1>FAQ</h1>
-    </div>
+<main class="wrap faq-page">
+  <div class="faq-intro">
+    <h1>FAQ</h1>
     <p class="muted">Questions about access, accounts, content, and how to use the library.</p>
   </div>
-  <div class="faq-grid" id="faq-grid">
-    <!-- FAQ items injected by JS below -->
-  </div>
+  <div class="faq-list" id="faq-list"></div>
 </main>
 
 <!--FOOTER-->
@@ -138,12 +150,23 @@ const FAQS = [
     a: ["MedCoreX is developed by AHMDZAFR as a personal study resource opened to a small set of readers. It is not affiliated with any examining body."]
   }
 ];
-const grid = document.getElementById('faq-grid');
-FAQS.forEach((f, i) => {
-  const item = document.createElement('div');
+const list = document.getElementById('faq-list');
+FAQS.forEach(({q, a}) => {
+  const item = document.createElement('details');
   item.className = 'faq-item';
-  item.innerHTML = '<details class="rv"><summary class="q">' + f.q + '</summary><div class="a">' + f.a.map(t => '<p>' + t + '</p>').join('') + '</div></details>';
-  grid.appendChild(item);
+  const question = document.createElement('summary');
+  question.textContent = q;
+  question.insertAdjacentHTML('beforeend',
+    '<svg class="faq-toggle" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12"/><path class="faq-toggle-vertical" d="M10 4v12"/></svg>');
+  const answer = document.createElement('div');
+  answer.className = 'faq-answer';
+  a.forEach(text => {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    answer.appendChild(paragraph);
+  });
+  item.append(question, answer);
+  list.appendChild(item);
 });
 </script>
 </body>
