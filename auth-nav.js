@@ -70,7 +70,9 @@
 
   function go() {
     style();
-    fetch('/api/me').then(function (r) { return r.json(); }).then(function (j) {
+    var account = window.MEDCORE = window.MEDCORE || {};
+    account.session = account.session || fetch('/api/me').then(function (r) { return r.json(); });
+    account.session.then(function (j) {
       if (j && j.ok && j.user) build(j.user);
     }).catch(function () {});
   }

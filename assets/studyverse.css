@@ -31,10 +31,14 @@ h3{font-size:1.25rem}
 .hl{background:linear-gradient(transparent 58%,var(--c2) 58%);padding:0 .1em}
 
 .blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.blob{position:absolute;width:42vmax;height:42vmax;filter:blur(50px);opacity:.55;border-radius:42% 58% 63% 37%/45% 41% 59% 55%;animation:morph 18s ease-in-out infinite alternate,drift 26s ease-in-out infinite alternate;transition:background .8s}
-.blob:nth-child(1){background:var(--c1);top:-12vmax;left:-10vmax}
-.blob:nth-child(2){background:var(--c3);bottom:-16vmax;right:-12vmax;animation-delay:-6s,-9s}
-.blob:nth-child(3){background:var(--c2);top:35%;left:45%;width:28vmax;height:28vmax;animation-delay:-11s,-3s}
+.blobs .blob{
+  position:absolute;width:56vmax;height:56vmax;opacity:.52;
+  background:radial-gradient(ellipse closest-side,var(--blob-color),transparent);
+  filter:none;animation:none
+}
+.blobs .blob:nth-child(1){--blob-color:var(--c1);top:-17vmax;left:-16vmax}
+.blobs .blob:nth-child(2){--blob-color:var(--c3);bottom:-21vmax;right:-17vmax}
+.blobs .blob:nth-child(3){--blob-color:var(--c2);top:24%;left:36%;width:42vmax;height:42vmax}
 @keyframes morph{50%{border-radius:61% 39% 36% 64%/57% 63% 37% 43%}100%{border-radius:35% 65% 50% 50%/30% 50% 50% 70%}}
 @keyframes drift{50%{transform:translate(8vw,6vh) rotate(60deg) scale(1.1)}100%{transform:translate(-5vw,10vh) rotate(140deg) scale(.95)}}
 
@@ -324,3 +328,8 @@ body.site-frame{
   .site-frame .opts{gap:7px}
   .site-frame .opt{min-height:44px;padding:8px 10px}
 }
+
+/* Decorative elements stay still while reading. */
+.site-frame .logo-mark,
+.site-frame .hero-art *,
+.site-frame .marquee .track{animation:none}

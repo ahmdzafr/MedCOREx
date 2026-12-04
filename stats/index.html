@@ -10,7 +10,7 @@
 <title>Your numbers — MedCoreX</title>
 <meta name="description" content="MedCoreX analytics: MCQs solved, accuracy, streaks, time spent and per-subject progress.">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="/assets/studyverse.css?v=compact-ui">
+<link rel="stylesheet" href="/assets/studyverse.css?v=lightweight">
 <style>
 /* blobs */
 .blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -159,7 +159,7 @@
 
 
 
-<script src="/auth-nav.js" defer></script>
+<script src="/auth-nav.js?v=lightweight" defer></script>
 
 <script>
 (function(){
@@ -169,26 +169,20 @@
   function mergeSub(a,b){if(!a)return b;if(!b)return a;return Object.keys(a.ans||{}).length>=Object.keys(b.ans||{}).length?a:b;}
   function ansFor(state,q){
     var rec=(state.ans||{})[q.id];
-    return rec&&rec.revision===q.revision&&Number.isInteger(rec.choice)&&rec.choice>=0&&rec.choice<q.options.length?rec.choice:undefined;
+    return rec&&rec.revision===q.revision&&Number.isInteger(rec.choice)&&rec.choice>=0&&rec.choice<q.optionCount?rec.choice:undefined;
   }
   async function loadBank(){
-    var res=await fetch('/bank/complete.jsonl',{cache:'no-cache'});
-    if(!res.ok)throw new Error('bank');
-    var text=await res.text();
-    var by=Object.create(null); var meta=Object.create(null);
-    function qRev(r){
-      var src=JSON.stringify([r.stem,r.options,r.answer_index]);
-      var h=2166136261;
-      for(var i=0;i<src.length;i++){h^=src.charCodeAt(i); h=Math.imul(h,16777619);} 
-      return (h>>>0).toString(36);
-    }
-    text.split(/\r?\n/).forEach(function(line){
-      if(!line.trim())return;
-      var r=JSON.parse(line);
-      if(!by[r.group_id]){by[r.group_id]=[]; meta[r.group_id]=r.group_name||r.group_id;}
-      by[r.group_id].push({id:r.id, revision:qRev(r), answer:r.answer_index});
+    var res=await fetch('/bank/practice/index.json',{cache:'no-cache'});
+    if(!res.ok)throw new Error('Could not load the question index.');
+    var index=await res.json();
+    var by=Object.create(null),meta=Object.create(null);
+    index.subjects.forEach(function(subject){
+      meta[subject.id]=subject.name;
+      by[subject.id]=subject.index.map(function([id,revision,answer,optionCount]){
+        return {id,revision,answer,optionCount};
+      });
     });
-    return {by:by, meta:meta};
+    return {by:by,meta:meta};
   }
   function gradeV2(st,qs){
     var g=0,r=0;
@@ -242,10 +236,13 @@
     var local=readLocal();
     var bank;
     try{ bank=await loadBank(); }catch(e){ document.getElementById('acctRow').innerHTML='<span class="chipx">Could not load current question bank.</span>'; return; }
-    fetch('/api/me').then(function(r){return r.json();}).then(function(j){
+    var account=window.MEDCORE=window.MEDCORE||{};
+    account.session=account.session||fetch('/api/me').then(function(r){return r.json();});
+    account.session.then(function(j){
       if(!(j&&j.ok&&j.user)){render({subj:local.subj||{},best:local.best||0},null,bank);return;}
       fetch('/api/progress').then(function(r){return r.json();}).then(function(p){
         var blob=(p&&p.data)||{}; var remote=blob['medcorex.qb']||blob['medcore.qb.v2']||blob['medcore.qb']||blob['medcore_qb']||{};
+        try { if(typeof remote==='string')remote=JSON.parse(remote); }catch(e){remote={};}
         var merged={subj:{},best:Math.max(local.best||0,remote.best||0)};
         var ids={}; Object.keys(local.subj||{}).forEach(function(k){ids[k]=1;}); Object.keys(remote.subj||{}).forEach(function(k){ids[k]=1;});
         Object.keys(ids).forEach(function(k){ merged.subj[k]=mergeSub((local.subj||{})[k],(remote.subj||{})[k]); });

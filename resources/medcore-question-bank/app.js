@@ -28,7 +28,7 @@ document.documentElement.style.setProperty('--qs',P.fs);
 
 const answerFor=(state,q)=>{
   const record=state.ans[q.id];
-  return record&&record.revision===q.revision&&Number.isInteger(record.choice)&&record.choice>=0&&record.choice<q.options.length?record.choice:undefined;
+  return record&&record.revision===q.revision&&Number.isInteger(record.choice)&&record.choice>=0&&record.choice<q.optionCount?record.choice:undefined;
 };
 const tally=(S,state)=>{
   let g=0,r=0;
@@ -64,9 +64,8 @@ function resolveQuiz(id){
 function availableQuestions(subject){
   const seen = new Set();
   return subject.questions.filter(question => {
-    const stem = question.q.trim().replace(/\s+/g,' ').toLowerCase();
-    if(seen.has(stem))return false;
-    seen.add(stem);
+    if(seen.has(question.family))return false;
+    seen.add(question.family);
     return true;
   });
 }
@@ -170,6 +169,8 @@ $('#subjGrid').onclick=e=>{const b=e.target.closest('[data-go]');if(b)location.h
 function showPractice(){
   $('#home').hidden=true;$('#practice').hidden=false;
   $('#pName').textContent=S.name;
+  qsearch.value='';
+  runSearch();
   $('#practiceBack').href=S.isQuiz?'#/build':'#/';
   $('#practiceBack').setAttribute('aria-label',S.isQuiz?'Back to quiz builder':'Back to subjects');
   $('#practiceCrumb').href=$('#practiceBack').href;
@@ -192,8 +193,34 @@ function breakdown(q){
 }
 
 /* ---------- one question ---------- */
-function renderQ(){
-  const i=st.cur,q=S.questions[i],a=answerFor(st,q),done=a!==undefined,ok=done&&a===q.answer,flag=st.flags.includes(q.id);
+let renderedQuestion = null;
+let renderVersion = 0;
+async function renderQ(){
+  const subject = S;
+  const state = st;
+  const i = state.cur;
+  const metadata = subject.questions[i];
+  const version = ++renderVersion;
+  let q = renderedQuestion;
+  if(q?.id !== metadata.id || q.revision !== metadata.revision){
+    renderedQuestion = null;
+    $('#qcard').innerHTML = '<p role="status">Loading question…</p>';
+    $('#prevBtn').disabled = i === 0;
+    $('#nextBtn').disabled = true;
+    try {
+      q = await loadQuestion(metadata);
+    }catch{
+      if(S!==subject || st!==state || version!==renderVersion)return;
+      $('#qcard').innerHTML = '<p role="alert">Could not load this question.</p><button type="button" class="btn" data-retry-question>Retry</button>';
+      $('#nextBtn').disabled = false;
+      $('#nextBtn').textContent = i===subject.questions.length-1?'Finish ›':'Skip ahead ›';
+      return;
+    }
+  }
+  if(S!==subject || st!==state || version!==renderVersion)return;
+  renderedQuestion = q;
+  const a=answerFor(st,q),done=a!==undefined,ok=done&&a===q.answer,flag=st.flags.includes(q.id);
+  $('#nextBtn').disabled=false;
   $('#qcard').innerHTML=`
     <div class="qhead"><span class="qno">Question ${i+1} <span class="muted" style="font-size:.8em">of ${S.questions.length}</span></span>
       <button class="flag" id="flagBtn" aria-pressed="${flag}">⚑ ${flag?'Flagged':'Flag'}</button></div>
@@ -209,6 +236,7 @@ function renderQ(){
 }
 /* single delegated listener — survives re-renders */
 $('#qcard').addEventListener('click',e=>{
+  if(e.target.closest('[data-retry-question]')){renderQ();return}
   const o=e.target.closest('[data-a]');
   if(o){submitAnswer(+o.dataset.a);return}
   if(e.target.closest('#flagBtn')){toggleFlag();return}
@@ -216,7 +244,7 @@ $('#qcard').addEventListener('click',e=>{
 });
 function submitAnswer(j){
   const i=st.cur,q=S.questions[i];
-  if(answerFor(st,q)!==undefined||!Number.isInteger(j)||j<0||j>=q.options.length)return;
+  if(renderedQuestion?.id!==q.id||answerFor(st,q)!==undefined||!Number.isInteger(j)||j<0||j>=q.optionCount)return;
   st.ans[q.id]={choice:j,revision:q.revision};
 
   const ok=j===q.answer;
@@ -225,7 +253,7 @@ function submitAnswer(j){
   if(!clock&&!P.noAuto)startClock();
   save();renderQ();renderScore();renderRail();
 }
-function go(d){
+async function go(d){
   const n=st.cur+d;
   if(n<0)return;
   if(n>=S.questions.length && S.isQuiz){
@@ -236,8 +264,10 @@ function go(d){
     return;
   }
   if(n>=S.questions.length){const t=tally(S,st);SV.toast(`End of ${S.name}: ${t.g} right, ${t.r} wrong, ${t.n-t.g-t.r} left`);SV.burst(innerWidth/2,innerHeight/3,60);return}
-  st.cur=n;st.curId=S.questions[n].id;save();renderQ();
+  st.cur=n;st.curId=S.questions[n].id;save();
+  const rendering = renderQ();
   if(innerWidth<1000)$('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  await rendering;
 }
 $('#prevBtn').onclick=()=>go(-1);
 $('#nextBtn').onclick=()=>go(1);
@@ -298,16 +328,23 @@ function renderScore(){const t=tally(S,st);$('#scOk').textContent='✓ '+t.g;$('
 /* ---------- search: in-subject stem + options ---------- */
 const qsearch=$('#qsearch'),searchCount=$('#searchCount');
 let hits=[],hi=-1;
-function runSearch(){
+async function runSearch(){
   const term=qsearch.value.trim().toLowerCase();
-  if(!term){hits=[];hi=-1;searchCount.hidden=true;return}
-  hits=[];
-  for(let i=0;i<S.questions.length;i++){
-    const q=S.questions[i];
-    if(q.q.toLowerCase().includes(term)||q.options.some(o=>o.toLowerCase().includes(term)))hits.push(i);
+  const subject=S;
+  hits=[];hi=-1;
+  searchCount.hidden=!term;
+  if(!term || !subject)return;
+  searchCount.textContent='Loading search…';
+  try {
+    const rows=await loadSearchIndex(subject.questions[0].search);
+    if(S!==subject || qsearch.value.trim().toLowerCase()!==term)return;
+    subject.questions.forEach((q,i)=>{
+      if(rows[q.position]?.some(text=>text.toLowerCase().includes(term)))hits.push(i);
+    });
+    searchCount.textContent=hits.length?`${hits.length} hit${hits.length>1?'s':''} · Enter ↕`:'no hits';
+  }catch{
+    if(S===subject && qsearch.value.trim().toLowerCase()===term)searchCount.textContent='Search unavailable';
   }
-  searchCount.hidden=false;hi=-1;
-  searchCount.textContent=hits.length?`${hits.length} hit${hits.length>1?'s':''} · Enter ↕`:'no hits';
 }
 function stepSearch(dir){
   if(!hits.length)return;
@@ -324,14 +361,21 @@ qsearch.addEventListener('keydown',e=>{
 /* ---------- full breakdown dialog ---------- */
 const bdDlg=$('#bdDlg');
 function openBd(){
-  const q=S.questions[st.cur],a=answerFor(st,q);
+  const q=renderedQuestion;
+  if(q?.id!==S.questions[st.cur].id)return;
+  const a=answerFor(st,q);
   if(a===undefined){SV.toast('Answer the question first');return}
   $('#bdTitle').textContent=`Question ${st.cur+1} · full breakdown`;
   $('#bdBody').innerHTML=`<p class="stem">${esc(q.q)}</p><div class="verdict ${a===q.answer?'good':'bad'}" style="margin:0 0 18px"><span class="vtxt">Answer ${L[q.answer]}: ${esc(q.options[q.answer])}${a!==q.answer?` · you chose ${L[a]}`:''}</span></div>${breakdown(q)}`;
   $('#bdPrev').disabled=st.cur===0;
   if(!bdDlg.open)bdDlg.showModal();
 }
-$('#bdPrev').onclick=()=>{bdDlg.close();go(-1);if(st&&answerFor(st,S.questions[st.cur])!==undefined)openBd()};
+$('#bdPrev').onclick=async()=>{
+  const subject=S;
+  bdDlg.close();
+  await go(-1);
+  if(S===subject && answerFor(st,S.questions[st.cur])!==undefined)openBd();
+};
 $('#bdNext').onclick=()=>{bdDlg.close();go(1)};
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 $$('[data-open-keys]').forEach(b=>b.onclick=()=>$('#keysDlg').showModal());
@@ -368,7 +412,7 @@ addEventListener('keydown',e=>{
   const answered=answerFor(st,S.questions[st.cur])!==undefined;
   if(!answered){
     const n='12345'.indexOf(k)>=0?'12345'.indexOf(k):'abcde'.indexOf(k.toLowerCase());
-    if(n>=0&&n<S.questions[st.cur].options.length){submitAnswer(n);return}
+    if(n>=0&&n<S.questions[st.cur].optionCount){submitAnswer(n);return}
   }
   if(k==='e'||k==='E'){if(answerFor(st,S.questions[st.cur])!==undefined)openBd();return}
   if(k==='f'||k==='F'){toggleFlag();return}

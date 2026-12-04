@@ -21,9 +21,10 @@ The frontend uses plain HTML, CSS, and JavaScript. Cloudflare Pages hosts the fi
 | `assets/catalog.js` | Shared resource catalog |
 | `assets/studyverse*` | Shared design system and browser utilities |
 | `resources/` | Books, practice applications, and reference material |
-| `resources/medcore-question-bank/data.js` | Loads `/bank/complete.jsonl` for the main practice app |
+| `resources/medcore-question-bank/data.js` | Loads the practice index, question batches, and search data on demand |
 | `bank/questions.jsonl` | Canonical question bank |
 | `bank/complete.jsonl` | Generated view of fully layered questions |
+| `bank/practice/` | Generated index and question files used by Quiz Builder, Question Bank, and Stats |
 | `bank/tools/` | Controlled authoring, repair, and verification tools |
 | `functions/` | Cloudflare Pages Functions and access gates |
 | `medcore-sync.js` | Browser progress and account synchronization |
@@ -56,7 +57,7 @@ Current completion counts are recorded in `bank/MANIFEST.md`. The audit document
 
 ## Deployment
 
-Review changes and verify the bank when its content changes. With authorized Cloudflare access, a direct deployment can be made using:
+Review changes and verify the bank when its content changes. The bank view builder regenerates `bank/practice/` alongside `bank/complete.jsonl`. Include `bank/practice/` when staging a Pages deployment. With authorized Cloudflare access, a direct deployment can be made using:
 
 ```sh
 npx wrangler pages deploy . --project-name medcorex --branch main

@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import { buildPracticeAssets } from './build-practice-assets.mjs';
 import { PATHS, LIVE_FIVE, filled } from './lib.mjs';
 
 const records = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
@@ -34,6 +35,8 @@ for (const [sig, recs] of [...queues.entries()].sort(([a], [b]) => a.localeCompa
 
 complete.sort(byGroup);
 fs.writeFileSync(PATHS.complete, complete.map((r) => JSON.stringify(r)).join('\n') + '\n');
+
+buildPracticeAssets(complete, path.join(path.dirname(PATHS.complete), 'practice'));
 
 // ---- manifest ----
 const shasum = crypto.createHash('sha256').update(fs.readFileSync(PATHS.source)).digest('hex');

@@ -1,205 +1,166 @@
-/* MedCORE account + progress sync (account is source of truth; localStorage is the cache).
-   Self-contained: works on every page. Include it with a deferred script tag: src="/medcore-sync.js". */
+/* Sync browser progress with the signed-in account. */
 (function () {
   'use strict';
-  var API = '/api';
-  var PREFIXES = ['medcorex.qb','medcore.qb.v2','medcore.qb','medcore_qb','ts-prog-2', 'ts-session-2', 'medcore.', 'adversary.'];
-  function syncable(k) { for (var i = 0; i < PREFIXES.length; i++) if (k === PREFIXES[i] || k.indexOf(PREFIXES[i]) === 0) return true; return false; }
 
-  var MED = window.MEDCORE = window.MEDCORE || {};
-  MED.user = null;
+  const prefixes = ['medcorex.qb', 'medcore.qb.v2', 'medcore.qb', 'medcore_qb',
+    'ts-prog-2', 'ts-session-2', 'medcore.', 'adversary.'];
+  const syncable = key => prefixes.some(prefix => key.startsWith(prefix));
+  const MED = window.MEDCORE = window.MEDCORE || {};
+  const pending = new Map();
+  let ready = false;
+  let sending = false;
+  let timer;
+  let failures = 0;
 
-  function collect() {
-    var d = {};
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && syncable(k)) d[k] = localStorage.getItem(k);
+  function schedule(delay = 1500) {
+    clearTimeout(timer);
+    if (ready && pending.size && !sending) timer = setTimeout(push, delay);
+  }
+
+  async function push() {
+    clearTimeout(timer);
+    if (!ready || !pending.size || sending) return;
+
+    const sent = new Map(pending);
+    const body = JSON.stringify({ data: Object.fromEntries(sent) });
+    sending = true;
+    try {
+      const response = await fetch('/api/progress', {
+        method: 'PUT',
+        headers: { 'content-type': 'application/json' },
+        body,
+        keepalive: new Blob([body]).size <= 60 * 1024
+      });
+      if (response.status === 401 || response.status === 403) {
+        ready = false;
+        return;
+      }
+      if (!response.ok) throw new Error('Could not sync progress.');
+
+      for (const [key, value] of sent) {
+        if (pending.get(key) === value) pending.delete(key);
+      }
+      failures = 0;
+    } catch {
+      failures++;
+    } finally {
+      sending = false;
+      if (failures <= 4) schedule(failures ? 1500 * 2 ** failures : 1500);
     }
-    return d;
   }
 
-  var pushT = null;
-  function push() {
-    if (!MED.user) return;
-    var data = collect();
-    if (!Object.keys(data).length) return;
-    return fetch(API + '/progress', {
-      method: 'PUT', credentials: 'include',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ data: data })
-    }).catch(function () {});
+  function markChanged(key, value) {
+    pending.set(key, value);
+    failures = 0;
+    schedule();
   }
-  function schedulePush() { clearTimeout(pushT); pushT = setTimeout(push, 1500); }
 
-  // Auto-push whenever a progress key is written (wrap setItem; fall back cleanly).
-  try {
-    var _set = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = function (k, v) { _set(k, v); if (syncable(k)) schedulePush(); };
-  } catch (e) {}
+  // Intercept normal local writes. Pulls use the original method so that
+  // values read from the server don't automatically become upload work.
+  const setItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = function (key, value) {
+    if (this !== localStorage || typeof key !== 'string' || !syncable(key)) {
+      return setItem.call(this, key, value);
+    }
+    const previous = this.getItem(key);
+    setItem.call(this, key, value);
+    const current = this.getItem(key);
+    if (current !== previous) markChanged(key, current);
+  };
 
-  // Push on leave / tab-hide too.
   window.addEventListener('pagehide', push);
-  document.addEventListener('visibilitychange', function () { if (document.hidden) push(); });
-  // Backstop: guaranteed periodic sync even if the setItem wrap is unavailable.
-  setInterval(function () { if (MED.user) push(); }, 15000);
+  window.addEventListener('online', function () {
+    failures = 0;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) push();
+  });
 
-
-// schema-safe deep merge: objects union, arrays union, numbers max (never regress), else incoming
-function deepMerge(base, inc) {
-  if (Array.isArray(base) && Array.isArray(inc)) {
-    const out = base.slice();
-    for (const v of inc) if (!out.some(x => JSON.stringify(x) === JSON.stringify(v))) out.push(v);
-    return out;
-  }
-  const bothObj = base && inc && typeof base === 'object' && typeof inc === 'object';
-  if (bothObj && !Array.isArray(base) && !Array.isArray(inc)) {
-    const out = Object.assign({}, base);
-    for (const k of Object.keys(inc)) out[k] = (k in base) ? deepMerge(base[k], inc[k]) : inc[k];
-    return out;
-  }
-  if (typeof base === 'number' && typeof inc === 'number') return Math.max(base, inc);
-  return inc;
-}
-
-  function pull() {
-    return fetch(API + '/progress', { credentials: 'include' })
-      .then(function (r) { return r.json(); })
-      .then(function (p) {
-        if (!p || !p.ok || !p.data) return;
-        for (var k in p.data) {
-          try {
-            var loc = localStorage.getItem(k), acc = p.data[k];
-            if (loc && loc !== acc) {
-              var A = null, B = null;
-              try { A = JSON.parse(loc); } catch (e) {}
-              try { B = JSON.parse(acc); } catch (e) {}
-              if (A && B && typeof A === 'object' && typeof B === 'object' && !Array.isArray(A) && !Array.isArray(B)) {
-                localStorage.setItem(k, JSON.stringify(deepMerge(B, A)));  // base=account, inc=local
-                continue;
-              }
-            }
-            localStorage.setItem(k, acc);
-          } catch (e) {}
-        }
-        document.dispatchEvent(new CustomEvent('medcore:synced'));
-      }).catch(function () {});
-  }
-
-  function checkAuth() {
-    return fetch(API + '/me', { credentials: 'include' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok && j.user) {
-          MED.user = j.user;
-          // First sign-in: if the account is empty, seed it from local progress (migration).
-          return fetch(API + '/progress', { credentials: 'include' }).then(function (r) { return r.json(); }).then(function (p) {
-            if (!p || !p.data || !Object.keys(p.data).length) return push();
-            return pull();
-          }).then(function () { renderBtn(); });
-        }
-        renderBtn();
-      }).catch(function () { renderBtn(); });
-  }
-
-  function signIn(email, password, isNew) {
-    return fetch(API + (isNew ? '/register' : '/login'), {
-      method: 'POST', credentials: 'include',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: email, password: password })
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok) throw new Error(j.error || 'Failed');
-      MED.user = j.user;
-      return push(); // push local → account, then adopt account state
-    }).then(function () { return pull(); });
-  }
-  function signOut() {
-    return fetch(API + '/logout', { method: 'POST', credentials: 'include' }).then(function () { MED.user = null; });
-  }
-
-  // ── account UI (self-contained, theme-agnostic) ──
-  var btn, modal;
-  function el(tag, css, html) { var e = document.createElement(tag); e.style.cssText = css; if (html != null) e.innerHTML = html; return e; }
-  function renderBtn() {
-    if (!btn) return;
-    btn.textContent = MED.user ? '●' : 'Sign in';
-    btn.title = MED.user ? (MED.user.email + ' — signed in') : 'Sign in to sync your progress';
-    btn.style.background = MED.user ? 'var(--ok, #4E9A6A)' : 'var(--a1, var(--amber, #B58AD6))';
-  }
-  function buildUI() {
-    if (document.getElementById('medcore-acct')) return;
-    var cssBtn = 'position:fixed;right:16px;bottom:16px;z-index:2147483000;appearance:none;border:0;cursor:pointer;' +
-      'font:600 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em;color:#0B0C0E;padding:11px 15px;border-radius:0;' +
-      'box-shadow:0 6px 24px rgba(0,0,0,.35)';
-    btn = el('button', cssBtn); btn.id = 'medcore-acct';
-    document.body.appendChild(btn);
-    btn.addEventListener('click', function () { openModal(); });
-
-    var cssWrap = 'position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;' +
-      'background:rgba(0,0,0,.55);font-family:"Plus Jakarta Sans",-apple-system,sans-serif';
-    modal = el('div', cssWrap); modal.id = 'medcore-acct-modal';
-    modal.innerHTML =
-      '<div style="width:min(380px,92vw);background:var(--panel, #141619);border:1px solid var(--line, #23262B);color:var(--chalk, #EDEFF2);padding:24px">' +
-        '<div style="font:700 15px/1.2 inherit;margin-bottom:4px" id="mcTitle">Sign in</div>' +
-        '<div style="font-size:13px;color:var(--muted, #8A919B);margin-bottom:16px">Your progress syncs to your account — sign in on any device and continue where you left off.</div>' +
-        '<input id="mcEmail" type="email" placeholder="Email" autocomplete="username" style="width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:8px;background:var(--ground, #0B0C0E);border:1px solid var(--line-2, #2B2F35);color:inherit;font:inherit;font-size:14px;border-radius:0">' +
-        '<input id="mcPass" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;box-sizing:border-box;padding:11px 12px;margin-bottom:6px;background:var(--ground, #0B0C0E);border:1px solid var(--line-2, #2B2F35);color:inherit;font:inherit;font-size:14px;border-radius:0">' +
-        '<div id="mcErr" style="color:var(--coral, #C05A5A);font-size:12.5px;min-height:16px;margin:4px 0 10px"></div>' +
-        '<button id="mcGo" style="width:100%;appearance:none;border:0;cursor:pointer;background:var(--a1, var(--amber, #B58AD6));color:#0B0C0E;font:700 14px/1 inherit;padding:13px;border-radius:0">Sign in</button>' +
-        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12.5px">' +
-          '<a href="#" id="mcToggle" style="color:var(--a1, var(--amber, #B58AD6));text-decoration:none">Create an account</a>' +
-          '<a href="#" id="mcClose" style="color:var(--muted, #8A919B);text-decoration:none">Close</a>' +
-        '</div>' +
-        '<div id="mcOut" style="display:none;margin-top:16px;border-top:1px solid var(--line, #23262B);padding-top:14px">' +
-          '<div id="mcWho" style="font-size:13px;color:var(--muted, #8A919B);margin-bottom:10px"></div>' +
-          '<button id="mcSignOut" style="appearance:none;border:1px solid var(--line-2, #2B2F35);background:transparent;color:inherit;cursor:pointer;font:600 13px/1 inherit;padding:10px 14px;border-radius:0">Sign out</button>' +
-        '</div>' +
-      '</div>';
-    document.body.appendChild(modal);
-
-    var isNew = false;
-    function setMode(nw) {
-      isNew = nw;
-      modal.querySelector('#mcTitle').textContent = nw ? 'Create account' : 'Sign in';
-      modal.querySelector('#mcGo').textContent = nw ? 'Create account' : 'Sign in';
-      modal.querySelector('#mcToggle').textContent = nw ? 'I already have an account' : 'Create an account';
-      modal.querySelector('#mcPass').setAttribute('autocomplete', nw ? 'new-password' : 'current-password');
-      modal.querySelector('#mcErr').textContent = '';
+  function merge(base, incoming) {
+    if (Array.isArray(base) && Array.isArray(incoming)) {
+      const seen = new Set(base.map(value => JSON.stringify(value)));
+      return base.concat(incoming.filter(value => {
+        const serialized = JSON.stringify(value);
+        if (seen.has(serialized)) return false;
+        seen.add(serialized);
+        return true;
+      }));
     }
-    modal.querySelector('#mcToggle').addEventListener('click', function (e) { e.preventDefault(); setMode(!isNew); });
-    modal.querySelector('#mcClose').addEventListener('click', function (e) { e.preventDefault(); closeModal(); });
-    modal.querySelector('#mcSignOut').addEventListener('click', function () { signOut().then(function () { renderBtn(); closeModal(); }); });
-    modal.querySelector('#mcGo').addEventListener('click', function () {
-      var email = modal.querySelector('#mcEmail').value.trim();
-      var pass = modal.querySelector('#mcPass').value;
-      var err = modal.querySelector('#mcErr');
-      err.textContent = '';
-      if (!email || !pass) { err.textContent = 'Enter email and password.'; return; }
-      modal.querySelector('#mcGo').disabled = true;
-      signIn(email, pass, isNew).then(function () { renderBtn(); closeModal(); toast(MED.user ? 'Signed in — progress synced.' : ''); })
-        .catch(function (e) { err.textContent = e.message || 'Failed'; })
-        .then(function () { modal.querySelector('#mcGo').disabled = false; });
-    });
-    modal.addEventListener('keydown', function (e) { if (e.key === 'Enter') modal.querySelector('#mcGo').click(); if (e.key === 'Escape') closeModal(); });
-  }
-  function openModal() {
-    if (!modal) return;
-    var signedIn = !!MED.user;
-    modal.querySelector('#mcOut').style.display = signedIn ? 'block' : 'none';
-    modal.querySelector('#mcEmail').style.display = signedIn ? 'none' : 'block';
-    modal.querySelector('#mcPass').style.display = signedIn ? 'none' : 'block';
-    modal.querySelector('#mcGo').style.display = signedIn ? 'none' : 'block';
-    modal.querySelector('#mcToggle').style.display = signedIn ? 'none' : 'inline';
-    if (signedIn) modal.querySelector('#mcWho').textContent = 'Signed in as ' + MED.user.email;
-    modal.style.display = 'flex';
-  }
-  function closeModal() { if (modal) modal.style.display = 'none'; }
-  function toast(msg) {
-    if (!msg) return;
-    var t = el('div', 'position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:2147483601;background:var(--chalk, #EDEFF2);color:var(--ground, #0B0C0E);font:600 12px/1 "JetBrains Mono",monospace;padding:10px 16px', msg);
-    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600);
+    if (isRecord(base) && isRecord(incoming)) {
+      return Object.fromEntries([
+        ...Object.entries(base),
+        ...Object.entries(incoming).map(([key, value]) => [
+          key, Object.hasOwn(base, key) ? merge(base[key], value) : value
+        ])
+      ]);
+    }
+    if (typeof base === 'number' && typeof incoming === 'number') {
+      return Math.max(base, incoming);
+    }
+    return incoming;
   }
 
-  function start() { /* floating button + modal retired 27 Oct 2026 — nav chip (auth-nav.js) owns identity;
-                         sign-in lives at /login; this file keeps auth check + progress sync only */ checkAuth(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  const isRecord = value => value && typeof value === 'object' && !Array.isArray(value);
+
+  function reconcile(remote) {
+    const keys = new Set(Object.keys(remote).filter(syncable));
+    for (let index = 0; index < localStorage.length; index++) {
+      const key = localStorage.key(index);
+      if (key && syncable(key)) keys.add(key);
+    }
+    for (const key of keys) {
+      const local = localStorage.getItem(key);
+      const account = remote[key];
+      if (typeof account !== 'string') {
+        if (local !== null) pending.set(key, local);
+        continue;
+      }
+
+      let resolved = account;
+      if (local !== null && local !== account) {
+        try {
+          const base = JSON.parse(account);
+          const incoming = JSON.parse(local);
+          if (isRecord(base) && isRecord(incoming)) {
+            resolved = JSON.stringify(merge(base, incoming));
+          } else if (pending.has(key)) {
+            resolved = local;
+          }
+        } catch {
+          if (pending.has(key)) resolved = local;
+        }
+      }
+      if (local !== resolved) setItem.call(localStorage, key, resolved);
+      if (resolved !== account) pending.set(key, resolved);
+      else pending.delete(key);
+    }
+    document.dispatchEvent(new CustomEvent('medcore:synced'));
+  }
+
+  MED.getSession = function () {
+    return MED.session ||= fetch('/api/me').then(response => response.json());
+  };
+
+  async function start() {
+    try {
+      const session = await MED.getSession();
+      if (!session?.ok || !session.user) return;
+      MED.user = session.user;
+
+      const response = await fetch('/api/progress');
+      if (response.ok) {
+        const result = await response.json();
+        if (result?.ok && isRecord(result.data)) reconcile(result.data);
+      }
+    } catch {
+      // Local progress remains available if the account service is unreachable.
+    } finally {
+      ready = !!MED.user;
+      schedule();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

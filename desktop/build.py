@@ -10,7 +10,8 @@ for name in ['index.html','404.html','about','account','assets','library','login
     src=root/name; dst=site/name
     if src.is_dir(): shutil.copytree(src,dst)
     else: shutil.copy2(src,dst)
-(site/'bank').mkdir(); shutil.copy2(root/'bank/complete.jsonl',site/'bank/complete.jsonl')
+(site/'bank').mkdir()
+shutil.copytree(root/'bank/practice', site/'bank/practice')
 # Keep the shipped website untouched; offline account controls explain the mode switch.
 help_page='''<!doctype html><meta charset="utf-8"><title>MedCORE Offline</title><style>body{background:#101417;color:#e9eee9;font:18px system-ui;max-width:640px;margin:100px auto;padding:24px}a{color:#b7e878}</style><h1>Your offline study library</h1><p>All bundled study resources are available without signing in. Your practice progress is saved on this Mac.</p><p>Choose <b>Online Site</b> in the app toolbar to sign in and use account progress syncing. Offline and online progress are separate.</p><a href="/library/">Open library</a> · <a href="/stats/">View offline statistics</a>'''
 for name in ['login','signup','account']:
