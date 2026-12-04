@@ -232,12 +232,16 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
 }
 
 /* Shared site navigation */
-body:has(> .nav-study){overflow-x:clip}
-body:has(> .nav-study):has(> footer.foot){
-  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column
+body.site-frame{
+  min-height:100vh;min-height:100dvh;margin:0;padding:0;
+  display:flex;flex-direction:column;overflow-x:clip
 }
-body:has(> .nav-study) > footer.foot{margin-top:auto}
-header.nav.nav-study{position:sticky;top:0;background:var(--surface);backdrop-filter:none}
+.site-frame > header.nav.nav-study,
+.site-frame > footer.foot{align-self:stretch;flex:none;margin-inline:0}
+.site-frame > footer.foot{margin-block:auto 0;background:var(--surface)}
+.site-frame > header.nav.nav-study{
+  position:sticky;top:0;margin-block:0;background:var(--surface);backdrop-filter:none
+}
 [data-auth-only][hidden]{display:none!important}
 .nav-study .links{min-width:0}
 

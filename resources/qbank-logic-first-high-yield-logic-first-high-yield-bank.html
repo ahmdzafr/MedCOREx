@@ -94,7 +94,7 @@ html[data-mode="light"]{
     min-height:100vh;min-height:100dvh;height:100dvh;min-height:100dvh;height:100dvh;
     -webkit-font-smoothing:antialiased;
   }
-  .shell{max-width:100%; margin:0 auto; padding:28px 22px 80px;}
+  .shell{max-width:100%; margin:0 auto; padding:28px 22px 0;}
 
   /* header */
   header{display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:6px;}
@@ -263,6 +263,12 @@ button:active{transform:translateY(0) scale(.96)}
 summary{cursor:pointer}
 @media print{button{transition:none!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important;transform:none!important}}
+</style>
+<style>
+@media screen {
+  .shell { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  .shell > footer { margin-top: auto; padding-block: 36px 22px; }
+}
 </style>
 </head>
 <body>

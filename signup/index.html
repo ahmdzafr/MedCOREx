@@ -10,7 +10,7 @@
 <title>Create account — MedCoreX</title>
 <meta name="description" content="Create your MedCoreX account — one minute.">
 <meta name="robots" content="index, follow">
-<link rel="stylesheet" href="/assets/studyverse.css?v=anchored-layout">
+<link rel="stylesheet" href="/assets/studyverse.css?v=edge-layout-2">
 <style>
 /* blobs */
 .blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -53,8 +53,6 @@
 /* toast + confetti */
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,calc(100% + 90px));background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:transform .5s var(--ease);box-shadow:4px 4px 0 var(--c1)}
 /* footer */
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-body > .foot{margin-top:auto}
 .foot{border-top:var(--bw) solid var(--ink);background:var(--surface);transition:background .8s}
 @media (max-width:900px){.links{order:3;width:100%}.catbar{top:110px}}
 @media print{.nav,.catbar,.blobs,.toast,.btn,.icon-btn{display:none!important}.portal{display:block!important;break-after:page}.card{box-shadow:none;break-inside:avoid}.portal .rv{animation:none!important}}
@@ -115,7 +113,7 @@ input.field{width:100%}
 </style>
 <script src="/assets/studyverse.js"></script>
 </head>
-<body>
+<body class="site-frame">
 
 <!--NAV-->
 <header class="nav nav-study">
