@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env }) {
   const code = String(body.code || '').trim();
   if (!validEmail(email)) return bad('Enter a valid email address.');
   if (password.length < 6) return bad('Password must be at least 6 characters.');
-  if (!code) return bad('A signup code is required.');
+  if (!code) return bad('A Passkey is required.');
   // Optional: let a reader propose their own seat name at signup.
   const wanted = (body.username || '').trim().toLowerCase();
   if (wanted && !validUsername(wanted)) return bad('Username must be 3–24 lowercase letters, numbers or dashes.');
@@ -61,8 +61,8 @@ export async function onRequestPost({ request, env }) {
 
   await ensureSignupCodes(env);
   const codeRow = await env.medcore_db.prepare('SELECT code, user_id FROM signup_codes WHERE code=?').bind(code).first();
-  if (!codeRow) return bad('Invalid signup code.', 403);
-  if (codeRow.user_id) return bad('This signup code is already linked to another account.', 403);
+  if (!codeRow) return bad('Invalid Passkey.', 403);
+  if (codeRow.user_id) return bad('This Passkey is already linked to another account.', 403);
 
   let username = wanted || null;
   if (username) {
@@ -106,7 +106,7 @@ export async function onRequestPost({ request, env }) {
   ).bind(id, Date.now(), code).run();
   if (!claim || !claim.meta || !claim.meta.changes) {
     await env.medcore_db.prepare('DELETE FROM users WHERE id=?').bind(id).run().catch(()=>{});
-    return bad('This signup code could not be claimed. Try another code.', 403);
+    return bad('This Passkey could not be claimed. Try another Passkey.', 403);
   }
 
   const token = await createSession(env, id);

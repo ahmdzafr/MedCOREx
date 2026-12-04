@@ -135,12 +135,12 @@ input.field{width:100%}
     <div class="card" id="card">
       <p class="eyebrow">◆ MedCoreX · Create account</p>
       <h1>Create account</h1>
-      <p class="sub">One minute. You need a valid signup code to create an account. Sign-in after that uses your email/username and password.</p>
+      <p class="sub">You need a Passkey to create an account. After signup, sign in with your email or username and password.</p>
       <div id="form-wrap">
         <div id="err" role="alert"></div>
         <form id="f" novalidate style="display:grid;gap:14px">
-          <div><label for="email">Email</label><input class="field" id="email" name="email" type="email" autocomplete="email" required></div>
-          <div><label for="code">Signup code</label><input class="field" id="code" name="code" type="text" autocomplete="off" required><p class="hint">Enter the signup code you were given. Codes are required for signup only.</p></div>
+          <div><label for="email">Email</label><input class="field" id="email" name="email" type="email" autocomplete="email" aria-describedby="email-hint" required><p class="hint" id="email-hint">Use an email address you can access.</p></div>
+          <div><label for="code">Passkey</label><input class="field" id="code" name="code" type="text" autocomplete="off" aria-describedby="passkey-hint" required><p class="hint" id="passkey-hint">Enter the Passkey you were given. You only need it to create your account.</p></div>
           <div><label for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="new-password" required><p class="hint">Six characters or more. Longer is stronger.</p></div>
           <button class="btn" id="go" type="submit">Create account</button>
         </form>
