@@ -4,7 +4,7 @@
 //                       or {"id":"...","repairs":{"options":[...],"answer_letter":"C","answer_index":2}}
 // - aborts on unknown id
 // - validates answer_index matches answer_letter position when both are present
-// - validates options array has exactly 4 non-empty strings when present
+// - validates that options contain two to five non-empty strings when present
 // - appends to fills/repairs.jsonl (append-only, never rewritten)
 // - recomputes missing/status/concept_echo for touched records, then rebuilds views
 import fs from 'node:fs';
@@ -23,25 +23,35 @@ const repairs = fs.readFileSync(repairsPath, 'utf8').trim().split('\n').filter(B
 
 // ---- validation: abort before touching anything ----
 const errors = [];
-const L = String.fromCharCode;
 for (const r of repairs) {
   if (!byId.has(r.id)) { errors.push(`unknown id: ${r.id}`); continue; }
   const rep = r.repairs || {};
-  const validFields = ['answer_letter', 'answer_index', 'options', 'stem', 'rule', 'concept', 'discriminator', 'trap', 'others'];
+  const validFields = ['answer_letter', 'answer_index', 'answer_text', 'options', 'group_id', 'group_name', 'subject_id', 'subject_name', 'system', 'stem', 'rule', 'concept', 'discriminator', 'trap', 'others'];
   const bad = Object.keys(rep).filter((k) => !validFields.includes(k));
   if (bad.length) errors.push(`${r.id}: unknown repair field(s) ${bad.join(',')}`);
   if (rep.options) {
-    if (!Array.isArray(rep.options) || rep.options.length !== 4) errors.push(`${r.id}: options must be an array of exactly 4`);
+    if (!Array.isArray(rep.options) || (rep.options.length < 2 || rep.options.length > 5)) errors.push(`${r.id}: options must contain two to five entries`);
     else if (!rep.options.every((o) => typeof o === 'string' && o.trim().length > 0)) errors.push(`${r.id}: all options must be non-empty strings`);
   }
-  if (rep.answer_letter !== undefined && !/^[A-D]$/.test(rep.answer_letter)) errors.push(`${r.id}: answer_letter must be A-D`);
-  if (rep.answer_index !== undefined && !Number.isInteger(rep.answer_index) && rep.answer_index < 0 && rep.answer_index > 3) errors.push(`${r.id}: answer_index must be 0-3`);
-  if (rep.answer_letter !== undefined && rep.answer_index !== undefined) {
-    const expectedIndex = rep.answer_letter.charCodeAt(0) - 65;
-    if (rep.answer_index !== expectedIndex) errors.push(`${r.id}: answer_index ${rep.answer_index} does not match answer_letter ${rep.answer_letter} (expected ${expectedIndex})`);
-  }
-  // field must actually differ from current canonical value (no no-op repairs)
   const cur = byId.get(r.id);
+  const updated = { ...cur, ...rep };
+  if (['options', 'answer_letter', 'answer_index'].some(key => key in rep) &&
+      (!Number.isInteger(updated.answer_index) || updated.answer_index < 0 ||
+        updated.answer_index >= updated.options?.length ||
+        updated.answer_letter !== 'ABCDE'[updated.answer_index])) {
+    errors.push(`${r.id}: answer index and letter must identify the same available option`);
+  }
+  if (rep.answer_text !== undefined && updated.options?.[updated.answer_index] !== rep.answer_text) {
+    errors.push(`${r.id}: answer_text must match the keyed option`);
+  }
+  if (['group_id', 'group_name', 'subject_id', 'subject_name'].some(key => key in rep) &&
+      !records.some(row => ['group_id', 'group_name', 'subject_id', 'subject_name'].every(key => row[key] === updated[key]))) {
+    errors.push(`${r.id}: unknown subject and group combination`);
+  }
+  if ('system' in rep && !records.some(row => row.system === updated.system)) {
+    errors.push(`${r.id}: unknown system code`);
+  }
+  // A repair must change each declared field.
   for (const [k, v] of Object.entries(rep)) {
     if (JSON.stringify(cur[k]) === JSON.stringify(v)) errors.push(`${r.id}: field "${k}" already has this value (no-op repair)`);
   }

@@ -74,8 +74,14 @@
     <a class="chip" href="#/">← Question Bank</a>
     <h1 id="quizTitle" tabindex="-1">Custom Quiz Builder</h1>
     <form class="card quiz-form" id="quizForm">
-      <label>Subject
-        <select class="field" id="quizSubject" required></select>
+      <label>Subject group <span class="muted">(optional)</span>
+        <select class="field" id="quizSubject"></select>
+      </label>
+      <label>Discipline <span class="muted">(optional)</span>
+        <select class="field" id="quizDiscipline"></select>
+      </label>
+      <label>System <span class="muted">(optional)</span>
+        <select class="field" id="quizSystem"></select>
       </label>
       <label>Number of MCQs
         <input class="field" id="quizCount" type="number" min="1" step="1" value="25" inputmode="numeric" aria-describedby="quizPool" required>
@@ -182,8 +188,8 @@
   <div class="dfoot"><button class="btn ghost" type="button" data-close>Review answers</button><a class="btn" href="#/build" id="quizBuildAgain">Quiz builder</a></div>
 </dialog>
 
-<script src="/resources/medcore-question-bank/data.js?v=bank-index"></script>
-<script src="/resources/medcore-question-bank/app.js?v=bank-index"></script>
+<script src="/resources/medcore-question-bank/data.js?v=exact-repeats"></script>
+<script src="/resources/medcore-question-bank/app.js?v=exact-repeats"></script>
 <script src="/medcore-sync.js?v=lightweight" defer></script>
 <script src="/auth-nav.js?v=lightweight" defer></script>
 <!--FOOTER-->

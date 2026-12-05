@@ -7,7 +7,7 @@ Live site: https://medcorex.pages.dev
 ## Features
 
 - 28 study resources across six categories: Core Books, Mocks & Drills, Past Papers & Answer Keys, Quick Reference, Frameworks & Interactive, and MedCORE Systems.
-- Custom quizzes with a subject and question count under Mocks & Drills.
+- Custom quizzes filtered by subject group, discipline, and system, with a live unique-question count.
 - Subject-based question practice with explanations, flags, timers, and statistics.
 - Five explanation layers: concept, discriminator, examiner trap, rule, and incorrect-option analysis. Hooks are optional bonus content.
 - Email/password authentication, signup codes, protected study resources, and progress synchronization.

@@ -40,39 +40,61 @@ const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>
 /* =========================================================
    ROUTER  #/  = subjects,  #/s/<id> = practice
    ========================================================= */
-let SUBJECTS=[],bankReady=false,S=null,st=null,streak=0;
+let SUBJECTS=[],QUESTION_BY_ID=new Map(),bankReady=false,S=null,st=null,streak=0;
 const quizForm = $('#quizForm');
 const quizSubject = $('#quizSubject');
+const quizDiscipline = $('#quizDiscipline');
+const quizSystem = $('#quizSystem');
 const quizCount = $('#quizCount');
 const quizSets = () => P.quizSets && typeof P.quizSets === 'object' ? P.quizSets : {};
 
 function resolveQuiz(id){
   const entry = quizSets()[id];
-  const subject = entry && SUBJECTS.find(item => item.id === entry.subjectId);
-  if(!subject || !Array.isArray(entry.questionIds))return null;
+  if(!entry || !Array.isArray(entry.questionIds))return null;
+  const legacySubject = SUBJECTS.find(item => item.id === entry.subjectId);
   const questions = [...new Set(entry.questionIds)]
-    .map(questionId => subject.questions[subject.indexById.get(questionId)])
+    .map(questionId => QUESTION_BY_ID.get(questionId))
     .filter(Boolean);
   if(!questions.length)return null;
   return {
-    id, name:`${subject.name} quiz`, questions, isQuiz:true,
+    id, name:entry.name || (legacySubject ? `${legacySubject.name} quiz` : 'Custom quiz'), questions, isQuiz:true,
     indexById:new Map(questions.map((question,index) => [question.id,index])),
     createdAt:entry.createdAt, originalCount:entry.questionIds.length
   };
 }
 
-function availableQuestions(subject){
+function eligibleQuestions(){
+  const groupId = quizSubject.value;
+  const discipline = quizDiscipline.value;
+  const system = quizSystem.value;
+  const questions = SUBJECTS
+    .filter(subject => !groupId || subject.id === groupId)
+    .flatMap(subject => subject.questions)
+    .filter(question => (!discipline || question.discipline === discipline) && (!system || question.system === system));
   const seen = new Set();
-  return subject.questions.filter(question => {
+  return questions.filter(question => {
     if(seen.has(question.family))return false;
     seen.add(question.family);
     return true;
   });
 }
 
+function updateQuizFacets(){
+  const groupId = quizSubject.value;
+  const questions = SUBJECTS.filter(subject => !groupId || subject.id === groupId).flatMap(subject => subject.questions);
+  const oldDiscipline = quizDiscipline.value;
+  const disciplineOptions = [...new Set(questions.map(question => question.discipline).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  quizDiscipline.replaceChildren(new Option('All disciplines', ''), ...disciplineOptions.map(name => new Option(name,name)));
+  if(disciplineOptions.includes(oldDiscipline))quizDiscipline.value=oldDiscipline;
+  const oldSystem = quizSystem.value;
+  const systemQuestions = questions.filter(question => !quizDiscipline.value || question.discipline === quizDiscipline.value);
+  const systemOptions = [...new Set(systemQuestions.map(question => question.system).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  quizSystem.replaceChildren(new Option('All systems', ''), ...systemOptions.map(name => new Option(name,name)));
+  if(systemOptions.includes(oldSystem))quizSystem.value=oldSystem;
+}
+
 function updateQuizPool(){
-  const subject = SUBJECTS.find(item => item.id === quizSubject.value);
-  const pool = subject ? availableQuestions(subject) : [];
+  const pool = eligibleQuestions();
   quizCount.max = pool.length;
   $('#quizPool').textContent = `${pool.length.toLocaleString()} unique MCQs available.`;
   quizForm.querySelector('button').disabled = pool.length === 0;
@@ -92,7 +114,9 @@ function renderSavedQuizzes(){
   }).join('');
 }
 
-quizSubject.addEventListener('change',updateQuizPool);
+quizSubject.addEventListener('change',()=>{updateQuizFacets();updateQuizPool()});
+quizDiscipline.addEventListener('change',()=>{updateQuizFacets();updateQuizPool()});
+quizSystem.addEventListener('change',updateQuizPool);
 quizForm.addEventListener('submit',event => {
   event.preventDefault();
   if(!bankReady)return;
@@ -106,13 +130,27 @@ quizForm.addEventListener('submit',event => {
     [pool[i],pool[j]] = [pool[j],pool[i]];
   }
   const id = `quiz-${crypto.randomUUID()}`;
+  const labels = [quizSubject.selectedOptions[0]?.textContent, quizDiscipline.value, quizSystem.value].filter((value,index)=>value && (index===0 ? quizSubject.value : true));
+  const name = labels.length ? `${labels.join(' · ')} quiz` : 'All subjects quiz';
   P.quizSets = {
     ...quizSets(),
-    [id]:{subjectId:quizSubject.value, questionIds:pool.slice(0,count).map(q => q.id), createdAt:Date.now()}
+    [id]:{subjectId:quizSubject.value || null, discipline:quizDiscipline.value || null, system:quizSystem.value || null, name, questionIds:pool.slice(0,count).map(q => q.id), createdAt:Date.now()}
   };
   save();
   location.hash = `#/s/${id}`;
 });
+
+function practiceSubject(subject, state) {
+  const flags = new Set(state.flags);
+  const questions = subject.questions.filter(question =>
+    !question.duplicateOf || question.id === state.curId ||
+    flags.has(question.id) || Object.hasOwn(state.ans, question.id)
+  );
+  return {
+    ...subject, questions,
+    indexById: new Map(questions.map((question, index) => [question.id,index]))
+  };
+}
 
 function route(){
   if(!bankReady)return;
@@ -127,6 +165,7 @@ function route(){
   $('#quizBuilder').hidden = !showBuilder;
   if(S){
     st = stOf(S.id);
+    if(!S.isQuiz)S=practiceSubject(S,st);
     showPractice();
   }else if(showBuilder){
     $('#home').hidden = true;
@@ -148,11 +187,12 @@ $('#tips').innerHTML=[...TIPS,...TIPS].map(t=>`<span>${t}</span>`).join('');
 function showHome(){
   $('#practice').hidden=true;$('#home').hidden=false;
   $('#bankRetry').hidden=true;
-  $('#bankMeta').textContent=`Loaded ${SUBJECTS.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} complete questions from the current question bank.${legacyProgressFound?' Earlier progress format was found locally and is kept separate; sign-in syncs your account progress.':''}`;
+  const subjects=SUBJECTS.map(s=>practiceSubject(s,stOf(s.id)));
+  $('#bankMeta').textContent=`${subjects.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} questions available. Exact repeats are skipped unless they are in your saved progress. ${legacyProgressFound?' Earlier progress format was found locally and is kept separate; sign-in syncs your account progress.':''}`;
   let g=0,r=0,time=0;
-  SUBJECTS.forEach(s=>{const t=tally(s,stOf(s.id));g+=t.g;r+=t.r;time+=stOf(s.id).time});
+  subjects.forEach(s=>{const t=tally(s,stOf(s.id));g+=t.g;r+=t.r;time+=stOf(s.id).time});
   SV.countUp($('#stAnswered'),g+r);SV.countUp($('#stAcc'),g+r?Math.round(g/(g+r)*100):0,'%');SV.countUp($('#stBest'),P.best);SV.countUp($('#stTime'),Math.round(time/60));
-  $('#subjGrid').innerHTML=SUBJECTS.map((s,i)=>{const t=tally(s,stOf(s.id));const done=t.g+t.r;
+  $('#subjGrid').innerHTML=subjects.map((s,i)=>{const t=tally(s,stOf(s.id));const done=t.g+t.r;
     return `<button class="card hov subj rv" data-go="${esc(s.id)}" style="--accent:var(--c${i%4+1})">
       <div class="top"><span class="no">${String(i+1).padStart(2,'0')}</span></div>
       <h3>${esc(s.name)}</h3>
@@ -336,10 +376,11 @@ async function runSearch(){
   if(!term || !subject)return;
   searchCount.textContent='Loading search…';
   try {
-    const rows=await loadSearchIndex(subject.questions[0].search);
+    const searchFiles = new Map(await Promise.all([...new Set(subject.questions.map(question=>question.search))]
+      .map(async filename=>[filename,await loadSearchIndex(filename)])));
     if(S!==subject || qsearch.value.trim().toLowerCase()!==term)return;
     subject.questions.forEach((q,i)=>{
-      if(rows[q.position]?.some(text=>text.toLowerCase().includes(term)))hits.push(i);
+      if(searchFiles.get(q.search)?.[q.position]?.some(text=>text.toLowerCase().includes(term)))hits.push(i);
     });
     searchCount.textContent=hits.length?`${hits.length} hit${hits.length>1?'s':''} · Enter ↕`:'no hits';
   }catch{
@@ -432,7 +473,9 @@ async function initializeQuestionBank(){
   try{
     const bank=await loadQuestionBank();
     SUBJECTS=bank.subjects;
-    quizSubject.replaceChildren(...SUBJECTS.map(subject => new Option(subject.name,subject.id)));
+    QUESTION_BY_ID=new Map(SUBJECTS.flatMap(subject=>subject.questions).map(question=>[question.id,question]));
+    quizSubject.replaceChildren(new Option('All subject groups',''), ...SUBJECTS.map(subject => new Option(subject.name,subject.id)));
+    updateQuizFacets();
     bankReady=true;
     document.querySelector('main').setAttribute('aria-busy','false');
     route();
@@ -458,6 +501,10 @@ document.addEventListener('medcore:synced',()=>{
     if(!P.subj||typeof P.subj!=='object'||Array.isArray(P.subj))P.subj={};
     if(S){
       st=stOf(S.id);
+      if(!S.isQuiz){
+        S=practiceSubject(SUBJECTS.find(subject=>subject.id===S.id),st);
+        runSearch();
+      }
       if(st.curId&&S.indexById.has(st.curId))st.cur=S.indexById.get(st.curId);
       st.cur=Math.max(0,Math.min(Math.floor(st.cur),S.questions.length-1));
       st.curId=S.questions[st.cur].id;

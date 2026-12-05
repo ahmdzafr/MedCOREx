@@ -17,8 +17,7 @@ const TIPS = [
 const PRACTICE_ROOT = "/bank/practice/";
 const questionChunks = new Map();
 const MAX_CACHED_CHUNKS = 8;
-let searchFile;
-let searchPromise;
+const searchFiles = new Map();
 
 async function practiceJSON(filename, cache = "default") {
   const response = await fetch(PRACTICE_ROOT + filename, { cache });
@@ -27,12 +26,15 @@ async function practiceJSON(filename, cache = "default") {
 }
 
 async function loadQuestionBank() {
-  const { subjects, chunkSize } = await practiceJSON("index.json", "no-cache");
+  const { subjects, chunkSize, disciplines = [], systems = [], duplicates = {} } = await practiceJSON("index.json", "no-cache");
   return {
+    disciplines, systems,
     subjects: subjects.map(({ id, name, index, chunks, search }) => {
-      const questions = index.map(([id, revision, answer, optionCount, family], position) => ({
+      const questions = index.map(([id, revision, answer, optionCount, family, discipline, system], position) => ({
         id, revision, answer, optionCount, position, family: family ?? position,
-        chunk: chunks[Math.floor(position / chunkSize)], search
+        discipline: disciplines[discipline] ?? "",
+        system: systems[system] ?? "",
+        duplicateOf: duplicates[id], chunk: chunks[Math.floor(position / chunkSize)], search
       }));
       return { id, name, questions, indexById: new Map(questions.map((q, i) => [q.id, i])) };
     })
@@ -60,12 +62,17 @@ async function loadQuestion(details) {
 }
 
 function loadSearchIndex(filename) {
-  if (searchFile !== filename) {
-    searchFile = filename;
-    searchPromise = practiceJSON(filename).catch(error => {
-      if (searchFile === filename) searchFile = undefined;
-      throw error;
-    });
+  let request = searchFiles.get(filename);
+  if (request) {
+    searchFiles.delete(filename);
+    searchFiles.set(filename, request);
+    return request;
   }
-  return searchPromise;
+  request = practiceJSON(filename).catch(error => {
+    if (searchFiles.get(filename) === request) searchFiles.delete(filename);
+    throw error;
+  });
+  searchFiles.set(filename, request);
+  if (searchFiles.size > 8) searchFiles.delete(searchFiles.keys().next().value);
+  return request;
 }

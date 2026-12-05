@@ -179,7 +179,7 @@
     index.subjects.forEach(function(subject){
       meta[subject.id]=subject.name;
       by[subject.id]=subject.index.map(function([id,revision,answer,optionCount]){
-        return {id,revision,answer,optionCount};
+        return {id,revision,answer,optionCount,duplicateOf:(index.duplicates||{})[id]};
       });
     });
     return {by:by,meta:meta};
@@ -210,8 +210,12 @@
     var order=['medicine','surgery','eye-ent','obgyn','paeds','basic'];
     var rows=[],solved=0,right=0,minutes=0,touched=0,bankTotal=0;
     order.forEach(function(id){
-      var qs=(bank.by[id]||[]), bankN=qs.length, name=bank.meta[id]||id; bankTotal+=bankN;
       var st=(stats.subj&&stats.subj[id])||{ans:{},time:0};
+      var flags=new Set(st.flags||[]);
+      var qs=(bank.by[id]||[]).filter(function(q){
+        return !q.duplicateOf||q.id===st.curId||flags.has(q.id)||Object.hasOwn(st.ans||{},q.id);
+      });
+      var bankN=qs.length, name=bank.meta[id]||id; bankTotal+=bankN;
       var gr=gradeV2(st,qs); var done=gr.g+gr.r;
       if(done>0)touched++; solved+=done; right+=gr.g; minutes+=gr.time;
       rows.push({id:id,name:name,bank:bankN,done:done,g:gr.g,r:gr.r,min:gr.time});

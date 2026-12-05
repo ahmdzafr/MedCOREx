@@ -20,6 +20,15 @@ function revision(row) {
 export function buildPracticeAssets(rows, output) {
   const groups = new Map();
   const ids = new Set();
+  const disciplines = [...new Set(rows.map(row => row.subject_name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const systems = [...new Set(rows.map(row => row.system).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const disciplineIds = new Map(disciplines.map((name, index) => [name, index]));
+  const systemIds = new Map(systems.map((name, index) => [name, index]));
+  const familyIds = new Map();
+  const exactQuestions = new Map();
+  const duplicateEntries = [];
+  const normalizeExact = text => text.normalize('NFC').trim().replace(/\s+/g, ' ');
+  let nextFamilyId = 0;
   const files = new Set(['index.json']);
   fs.mkdirSync(output, { recursive: true });
   function writeAsset(prefix, value) {
@@ -35,6 +44,16 @@ export function buildPracticeAssets(rows, output) {
   for (const row of rows) {
     if (ids.has(row.id)) throw new Error(`Duplicate question ID: ${row.id}`);
     ids.add(row.id);
+    const stem = row.stem.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (!familyIds.has(stem)) familyIds.set(stem, nextFamilyId++);
+    row.practiceFamilyId = familyIds.get(stem);
+    // Include the discipline, system and keyed text so alternate versions stay available.
+    const exactKey = JSON.stringify([
+      row.group_id, row.subject_id, row.system, normalizeExact(row.stem),
+      row.options.map(normalizeExact).sort(), normalizeExact(row.options[row.answer_index])
+    ]);
+    if (exactQuestions.has(exactKey)) duplicateEntries.push([row.id, exactQuestions.get(exactKey)]);
+    else exactQuestions.set(exactKey, row.id);
     if (!groups.has(row.group_id)) groups.set(row.group_id, []);
     groups.get(row.group_id).push(row);
   }
@@ -54,20 +73,14 @@ export function buildPracticeAssets(rows, output) {
       }))));
     }
     const search = writeAsset(`${id}-search`, questions.map(row => [row.stem, ...row.options]));
-    // A stem's first position identifies its family without carrying the stem in the index.
-    const stems = new Map();
-    const index = questions.map((row, position) => {
-      const stem = row.stem.trim().replace(/\s+/g, ' ').toLowerCase();
-      const family = stems.get(stem);
-      if (family === undefined) stems.set(stem, position);
-      const entry = [row.id, revision(row), row.answer_index, row.options.length];
-      if (family !== undefined) entry.push(family);
-      return entry;
-    });
+    const index = questions.map(row => [
+      row.id, revision(row), row.answer_index, row.options.length,
+      row.practiceFamilyId, disciplineIds.get(row.subject_name), systemIds.get(row.system)
+    ]);
     return { id, name: questions[0].group_name, index, chunks, search };
   });
   subjects.sort((a, b) => subjectOrder.indexOf(a.id) - subjectOrder.indexOf(b.id));
-  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, subjects }));
+  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, disciplines, systems, duplicates: Object.fromEntries(duplicateEntries), subjects }));
   for (const filename of fs.readdirSync(output)) {
     if (filename.endsWith('.json') && !files.has(filename)) fs.unlinkSync(path.join(output, filename));
   }
