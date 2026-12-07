@@ -151,6 +151,34 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
 .foot-links a:hover{text-decoration:underline}
 .foot-legal{width:100%;border-top:2px solid var(--line);margin-top:16px;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
 
+/* ═══ MCQ Stack — hero right rail ═══ */
+.mcq-stack{display:flex;flex-direction:column;gap:14px}
+.mcq-stack-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mcq-stack-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:var(--bw) solid var(--line);border-radius:var(--pill);background:var(--surface);color:var(--muted);font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.mcq-stack-title{font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,1.4rem);font-weight:var(--dw);text-transform:var(--case);letter-spacing:var(--track);margin:0;color:var(--ink)}
+.mcq-stack-list{display:flex;flex-direction:column;gap:12px}
+.mcq-card{position:relative;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;opacity:0;transform:translateY(12px);animation:mcqRise .5s var(--ease) both;animation-delay:calc(var(--i,0)*70ms)}
+.mcq-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-hover);border-color:var(--ink)}
+.mcq-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mcq-card-qno{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:color-mix(in srgb,var(--ink) 45%,transparent);letter-spacing:-.02em}
+.mcq-card-system{font:600 10px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--c1) 85%,transparent);border:1px solid color-mix(in srgb,var(--c1) 35%,transparent);padding:2px 8px;border-radius:6px}
+.mcq-card-stem{font-family:var(--font-body);font-size:.94rem;line-height:1.5;color:var(--ink);margin:0 0 12px 0}
+.mcq-card-opts{display:grid;gap:6px}
+.mcq-card-opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border:var(--bw) solid var(--line);border-radius:calc(var(--radius)*.6);background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:.88rem;cursor:pointer;transition:all .18s var(--ease)}
+.mcq-card-opt:hover{border-color:var(--ink);background:color-mix(in srgb,var(--c2) 12%,var(--surface));transform:translateX(2px)}
+.mcq-card-opt .let{flex:0 0 auto;width:24px;height:24px;display:grid;place-items:center;border:var(--bw) solid var(--ink);border-radius:50%;font-family:var(--font-mono);font-weight:700;font-size:.75rem;color:var(--ink);background:var(--surface)}
+.mcq-card-opt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.mcq-card-opt.correct .let{border-color:var(--ok);color:var(--on-accent);background:var(--ok)}
+.mcq-card-opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.mcq-card-opt.wrong .let{border-color:var(--bad);color:var(--bad)}
+.mcq-stack-foot{margin-top:8px}
+.mcq-stack-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:var(--bw) solid var(--ink);border-radius:var(--pill);background:var(--ink);color:var(--bg);font:700 12px/1 var(--font-display);text-transform:var(--case);letter-spacing:var(--track);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease);box-shadow:4px 4px 0 var(--ink)}
+.mcq-stack-cta:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.mcq-stack-cta .mcq-stack-arrow{font-family:var(--font-mono);font-weight:700}
+
+@keyframes mcqRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+
 .dialog{border:var(--bw) solid var(--ink);border-radius:var(--radius);background:var(--surface);color:var(--ink);box-shadow:8px 8px 0 var(--ink);padding:0;width:min(980px,calc(100vw - 24px));max-width:none;max-height:90vh}
 
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,calc(100% + 90px));background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:transform .5s var(--ease);box-shadow:4px 4px 0 var(--c1)}
