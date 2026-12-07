@@ -243,6 +243,7 @@ body.site-frame{
 .site-frame > header.nav.nav-study,
 .site-frame > footer.foot{align-self:stretch;flex:none;margin-inline:0}
 .site-frame > footer.foot{margin-block:auto 0;background:var(--surface)}
+.site-frame > main.wrap{padding-bottom:80px}
 .site-frame > header.nav.nav-study{
   position:sticky;top:0;margin-block:0;background:var(--surface);backdrop-filter:none
 }
