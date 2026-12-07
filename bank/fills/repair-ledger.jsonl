@@ -1367,3 +1367,11 @@
 {"id":"SRGGIT93","fields":["stem","answer_letter","answer_index","answer_text"],"applied_at":"2026-12-05T00:44:18.221Z"}
 {"id":"SRGREN04","fields":["stem"],"applied_at":"2026-12-05T00:44:18.221Z"}
 {"id":"SRGREN05","fields":["stem"],"applied_at":"2026-12-05T00:44:18.221Z"}
+{"id":"BCHGIT0K","fields":["options","answer_text","discriminator","rule","trap"],"applied_at":"2026-12-06T22:15:18.179Z"}
+{"id":"PHMTOX2H","fields":["answer_letter","answer_index","answer_text","discriminator","rule","trap","others"],"applied_at":"2026-12-06T22:15:18.188Z"}
+{"id":"PSYPSY2K","fields":["stem","answer_letter","answer_index","answer_text","discriminator","rule","trap","others"],"applied_at":"2026-12-06T22:15:18.188Z"}
+{"id":"DRMSKN3P","fields":["stem","answer_letter","answer_index","answer_text","discriminator","rule","trap","others"],"applied_at":"2026-12-06T22:15:18.188Z"}
+{"id":"DRMSKN3Z","fields":["answer_letter","answer_index","answer_text","discriminator","rule","trap","others"],"applied_at":"2026-12-06T22:15:18.188Z"}
+{"id":"DRMSKN42","fields":["answer_letter","answer_index","answer_text","discriminator","rule","trap","others"],"applied_at":"2026-12-06T22:15:18.188Z"}
+{"id":"SRGEND1I","fields":["stem","concept","rule","discriminator","trap","others"],"applied_at":"2026-12-07T11:20:22.588Z"}
+{"id":"SRGEND1Q","fields":["stem","options","answer_index","answer_letter","answer_text","concept","trap","rule","discriminator","others"],"applied_at":"2026-12-07T11:20:22.595Z"}

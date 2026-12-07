@@ -3,9 +3,9 @@
 - Canonical: `bank/questions.jsonl` — **7232 records**
 - Source sha256: `f9eaa39bdadd09cb7fc0075b99935d53…` (frozen import, byte-faithful)
 - Completeness standard: live-render five — concept, discriminator, trap, rule, others (hook is bonus content, not counted)
-- Status: **complete 5297** · partial 1158 · bare 777
-- concept_echo (concept === answer text): **2319** of 7232 — authored-concept rule applies to all future fills
-- Live-vintage discriminators imported: **5649 of 7232 records** (from 2787 unique authored stems in the live bank — repeated stems each inherit their copy)
+- Status: **complete 5988** · partial 669 · bare 575
+- concept_echo (concept === answer text): **653** of 7232 — authored-concept rule applies to all future fills
+- Records with a discriminator: **5988 of 7232** (live-bank import map covers 2787 unique stems)
 
 Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 
@@ -13,7 +13,6 @@ Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
 
 | queue | Basic Sciences | Eye & ENT | Medicine & Allied | Obstetrics & Gynaecology | Paediatrics | Surgery & Allied | total |
 |---|---|---|---|---|---|---|---|
-| `bare.jsonl` | 128 | 66 | 457 | 72 | 54 | 0 | **777** |
-| `missing-discriminator+trap+rule+others.jsonl` | 24 | 125 | 417 | 163 | 77 | 0 | **806** |
-| `missing-trap+rule+others.jsonl` | 0 | 0 | 352 | 0 | 0 | 0 | **352** |
-| `complete.jsonl` | 1470 | 312 | 1828 | 363 | 353 | 971 | **5297** |
+| `bare.jsonl` | 19 | 57 | 383 | 66 | 50 | 0 | **575** |
+| `missing-discriminator+trap+rule+others.jsonl` | 0 | 117 | 324 | 154 | 74 | 0 | **669** |
+| `complete.jsonl` | 1603 | 329 | 2347 | 378 | 360 | 971 | **5988** |

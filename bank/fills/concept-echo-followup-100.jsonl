@@ -1,0 +1,100 @@
+{"id":"MSKMSK48","layers":{"concept":"A depressed skull fragment becomes an operative concern when it compresses brain tissue or accompanies a dural tear or significant haematoma."}}
+{"id":"HEMHEM4A","layers":{"concept":"Ischaemic symptoms with troponin elevation and ST depression indicate myocardial injury without the ECG pattern used to select fibrinolysis."}}
+{"id":"HEMHEM4E","layers":{"concept":"Warfarin reversal depends on the INR and bleeding severity. A markedly elevated INR with minor bleeding can often be managed without rapid factor replacement."}}
+{"id":"MSKMSK4E","layers":{"concept":"Pyrazinamide can reduce renal urate clearance, explaining the combination of joint pain and raised uric acid during tuberculosis treatment."}}
+{"id":"RENREN4E","layers":{"concept":"A sine-wave ECG indicates dangerous electrical effects of hyperkalaemia. Calcium stabilises the myocardium while separate treatments lower potassium."}}
+{"id":"MSKMSK4F","layers":{"concept":"A negative first crystal examination can reflect sampling or microscopy limitations. Persistent suspicion warrants reassessment, especially for weakly birefringent CPP crystals."}}
+{"id":"HEMHEM4G","layers":{"concept":"Myocardial iron shortens the T2* relaxation time on MRI, allowing direct assessment of cardiac iron burden."}}
+{"id":"RENREN4H","layers":{"concept":"After urinary obstruction is relieved, retained salt and water can produce brisk diuresis. Follow output, volume status and electrolytes."}}
+{"id":"MEDCVS0H","layers":{"concept":"A slow escape rhythm in complete heart block can impair cerebral perfusion. Hypotension and drowsiness make rapid pacing support a priority."}}
+{"id":"MEDCVS0I","layers":{"concept":"A ventricular rate near the flutter circuit rate is possible when every atrial impulse conducts. Look for atrial activity to distinguish this from other regular tachycardias."}}
+{"id":"MSKMSK4L","layers":{"concept":"A tense limb with disproportionate pain and pain on passive stretch signals threatened compartment perfusion. A classic presentation needs urgent surgical assessment."}}
+{"id":"HEMHEM4T","layers":{"concept":"Granulocytes spanning many maturation stages point to a chronic myeloid proliferation. The BCR::ABL1 fusion establishes its molecular identity."}}
+{"id":"RENREN4T","layers":{"concept":"The acute creatinine rise and active urine sediment show kidney injury accompanying extreme blood pressure, changing the urgency of management."}}
+{"id":"MSKMSK4U","layers":{"concept":"Anti-dsDNA antibodies and falling complement support immune-complex activity when interpreted with the systemic features of lupus."}}
+{"id":"RENREN4W","layers":{"concept":"Persistently elevated carbon dioxide prompts renal bicarbonate retention. The resulting rise in bicarbonate can bring pH closer to normal."}}
+{"id":"HEMHEM51","layers":{"concept":"Impaired consciousness with falciparum parasitaemia can reflect cerebral malaria once other causes of encephalopathy are considered."}}
+{"id":"MEDCVS15","layers":{"concept":"Polymorphic ventricular beats twisting around the baseline in a patient with a long QT interval identify torsades. Magnesium suppresses recurrence even with a normal magnesium level."}}
+{"id":"MSKMSK5B","layers":{"concept":"Delayed union describes a fracture progressing toward healing more slowly than expected. Serial imaging helps distinguish it from arrested healing."}}
+{"id":"HEMHEM5C","layers":{"concept":"A proximal venous clot has meaningful embolic risk. Anticoagulation limits clot extension while endogenous mechanisms resolve the thrombus."}}
+{"id":"HEMHEM5E","layers":{"concept":"Promyelocytes with bundled Auer rods plus coagulopathy suggest APL, where early differentiation therapy addresses a time-critical haemorrhagic risk."}}
+{"id":"RENREN5G","layers":{"concept":"Peaked T waves can be the first electrical sign of potassium toxicity. Membrane stabilisation and potassium removal address different problems."}}
+{"id":"MSKMSK5H","layers":{"concept":"Normal strength and sensation can persist early in compartment syndrome. Stretch-provoked pain in a tense limb can precede neurological loss."}}
+{"id":"MSKMSK5I","layers":{"concept":"A shortened externally rotated limb and inability to bear weight keep hip fracture high on the differential despite unrevealing initial radiographs."}}
+{"id":"MEDCVS1I","layers":{"concept":"Bilateral effusions in a convincing heart failure presentation can arise from hydrostatic pressure. Atypical symptoms or failure to improve justify further investigation."}}
+{"id":"RENREN5J","layers":{"concept":"Focal means only some glomeruli are involved, and segmental means only part of an affected tuft is scarred. That distribution defines the biopsy pattern."}}
+{"id":"MEDCVS1K","layers":{"concept":"Progressive ECG changes in hyperkalaemia reflect altered myocardial excitability. Calcium buys time while potassium is shifted intracellularly or removed."}}
+{"id":"MSKMSK5M","layers":{"concept":"A pale pulseless hand after a supracondylar fracture indicates compromised distal perfusion and requires urgent reduction and vascular assessment."}}
+{"id":"MEDCVS1O","layers":{"concept":"Hypertensive encephalopathy calls for controlled reduction with a titratable IV agent. Excessively rapid lowering can compromise cerebral perfusion."}}
+{"id":"RENREN5P","layers":{"concept":"Autonomous adrenal cortisol production suppresses pituitary ACTH through negative feedback. ACTH helps localise the source after cortisol excess is confirmed."}}
+{"id":"HEMHEM5Q","layers":{"concept":"Cold agglutinins arise from cross-reactive antibodies and can accompany atypical pneumonia due to Mycoplasma."}}
+{"id":"MEDCVS1V","layers":{"concept":"A severe aortic regurgitant jet can interfere with mitral inflow and create an apical diastolic rumble without an opening snap."}}
+{"id":"RENREN5W","layers":{"concept":"With eclampsia and HELLP, maternal stabilisation precedes delivery. A full course of antenatal steroids should not delay indicated delivery."}}
+{"id":"MSKMSK5Y","layers":{"concept":"Early use of a conventional disease-modifying agent limits inflammatory joint damage. Methotrexate is a common initial choice when suitable."}}
+{"id":"RENREN62","layers":{"concept":"Alpha blockade blunts the vasoconstrictor response to standing. The first dose can therefore cause a sudden fall in blood pressure."}}
+{"id":"MSKMSK63","layers":{"concept":"In a comminuted fracture the bone is split into multiple pieces, which can make reduction and stable fixation harder."}}
+{"id":"MEDCVS23","layers":{"concept":"Marked afterload elevation can rapidly drive fluid into the alveoli. Vasodilation and relief of congestion address the haemodynamic problem."}}
+{"id":"RENREN66","layers":{"concept":"Crushed muscle releases myoglobin and potassium. Dark urine and a marked CK rise identify muscle breakdown as a cause of acute kidney injury."}}
+{"id":"MSKMSK67","layers":{"concept":"Starting urate-lowering therapy can mobilise existing deposits and trigger flares. A low starting dose and anti-inflammatory prophylaxis reduce this risk."}}
+{"id":"RENREN69","layers":{"concept":"Persistent nephrotic proteinuria despite an adequate steroid trial calls for reassessment of the underlying lesion and whether biopsy is indicated."}}
+{"id":"MSKMSK6A","layers":{"concept":"Chronic restriction and honeycombing in longstanding rheumatoid arthritis favour fibrotic interstitial disease. Drug pneumonitis more often presents acutely or subacutely."}}
+{"id":"MSKMSK6B","layers":{"concept":"Passive stretch increases tension within an already pressurised compartment, producing pain that helps distinguish it from venous thrombosis."}}
+{"id":"RENREN6H","layers":{"concept":"Restoring circulation to ischaemic muscle can release myoglobin into the bloodstream, linking reperfusion to pigment-associated kidney injury."}}
+{"id":"HEMHEM6O","layers":{"concept":"Fever plus altered consciousness after malaria exposure warrants urgent parasite testing because falciparum disease can deteriorate quickly."}}
+{"id":"MSKMSK6P","layers":{"concept":"Rhomboid, weakly positively birefringent crystals point to calcium pyrophosphate deposition. Shape and birefringence are more informative than drug response."}}
+{"id":"HEMHEM6Q","layers":{"concept":"An erythropoiesis-stimulating agent cannot compensate for depleted iron stores. Low transferrin saturation and ferritin help explain the poor response."}}
+{"id":"HEMHEM6T","layers":{"concept":"Warfarin takes several days to produce therapeutic anticoagulation. When used for acute DVT, a rapidly acting anticoagulant covers that interval."}}
+{"id":"MSKMSK6U","layers":{"concept":"Displacement inside the hip capsule can disrupt blood supply to the femoral head, making fixation less reliable in an older patient."}}
+{"id":"MEDCVS2W","layers":{"concept":"In acute heart failure, decide whether to hold an existing beta blocker based on perfusion and stability. Shock or severe hypotension changes the balance."}}
+{"id":"MEDCVS2X","layers":{"concept":"An incidental pre-excitation pattern calls for risk assessment of the accessory pathway. Symptoms and high-risk pathway features can change the need for ablation."}}
+{"id":"HEMHEM6Z","layers":{"concept":"Blast-phase CML behaves like acute leukaemia. Achieving disease control can allow eligible patients to proceed to allogeneic transplantation."}}
+{"id":"MEDCVS30","layers":{"concept":"Transthoracic imaging can miss vegetations, particularly when prosthetic material obscures the valve. Persistent suspicion warrants a more sensitive oesophageal study."}}
+{"id":"HEMHEM73","layers":{"concept":"Perforation requires urgent source control. Assess bleeding risk and correct clinically important haemostatic deficits in parallel, since INR alone poorly predicts bleeding in cirrhosis."}}
+{"id":"MSKMSK79","layers":{"concept":"Homogentisic acid oxidises after urine is exposed to air and accumulates in connective tissue, linking dark urine to ochronosis and arthritis."}}
+{"id":"MSKMSK7A","layers":{"concept":"Ligamentous laxity in Down syndrome can allow excessive movement at C1–C2. Neck pain, gait change or neurological findings warrant assessment for cord compromise."}}
+{"id":"RENREN7C","layers":{"concept":"A small distal ureteric stone often passes spontaneously when pain is controlled and there is no infection or threat to renal function."}}
+{"id":"MEDCVS3H","layers":{"concept":"In HFpEF, treatment addresses congestion and associated conditions. SGLT2 inhibitors can also reduce heart failure events in eligible patients."}}
+{"id":"RENREN7P","layers":{"concept":"Early isotonic fluids can support renal perfusion in rhabdomyolysis. Titrate to volume status because excessive fluids can cause overload."}}
+{"id":"RENREN7S","layers":{"concept":"Haemoptysis together with red-cell casts localises disease to alveolar and glomerular capillaries. Anti-GBM testing helps identify the shared mechanism."}}
+{"id":"RENREN7U","layers":{"concept":"Neurological symptoms and impaired clearance are central to assessing lithium toxicity. Dialysis decisions consider clinical severity and expected elimination as well as the level."}}
+{"id":"HEMHEM7V","layers":{"concept":"Jaundice with marked transaminase elevation during tuberculosis therapy raises concern for drug-induced liver injury. Identify and interrupt hepatotoxic agents before supervised reintroduction."}}
+{"id":"RENREN7V","layers":{"concept":"Ground-glass change with haemoptysis can reflect alveolar haemorrhage. Concurrent nephritic urine findings make a pulmonary–renal syndrome likely."}}
+{"id":"RENREN7X","layers":{"concept":"Widening of the QRS in hyperkalaemia signals impaired conduction. Volume overload does not remove the need to address the immediate electrical risk."}}
+{"id":"HEMHEM80","layers":{"concept":"Haemodynamic stability supports initial anticoagulation in pulmonary embolism. Right ventricular findings and biomarkers help determine monitoring needs."}}
+{"id":"HEMHEM87","layers":{"concept":"CD138 and bright CD38 identify plasma cell differentiation. Light-chain restriction helps establish whether the population is clonal."}}
+{"id":"HEMHEM88","layers":{"concept":"Ferritin can appear normal despite iron deficiency when inflammation is present. Persistent unexplained microcytosis can justify haemoglobin analysis alongside iron studies."}}
+{"id":"HEMHEM89","layers":{"concept":"Anticoagulant-related bleeding can increase pressure within a closed compartment. Reversal and surgical decompression address separate urgent problems."}}
+{"id":"MEDCVS4D","layers":{"concept":"Tremor and warm extremities accompanying atrial fibrillation suggest thyroid hormone excess. Rate control addresses the adrenergic effects while the underlying cause is treated."}}
+{"id":"HEMHEM8I","layers":{"concept":"Periprocedural bridging adds bleeding risk. Whether it is warranted depends on thromboembolic risk and the reason for anticoagulation."}}
+{"id":"MEDCVS4H","layers":{"concept":"Autonomic involvement in Guillain–Barré syndrome can destabilise blood pressure and rhythm even before vital capacity becomes severely reduced."}}
+{"id":"RENREN8L","layers":{"concept":"Early gallbladder removal during the presenting admission treats the source of acute cholecystitis and avoids recurrent events while waiting."}}
+{"id":"MEDCVS4L","layers":{"concept":"Ventricular fibrillation and pulseless VT are shockable rhythms. Defibrillation and CPR take priority over adjunct drugs."}}
+{"id":"HEMHEM8O","layers":{"concept":"Trisomy 21 predisposes to both lymphoid and myeloid leukaemias. Age and blast lineage help distinguish the associated disorders."}}
+{"id":"RENREN8O","layers":{"concept":"Cephalosporins do not cover Listeria. Add specific coverage to empiric meningitis treatment when age or immunosuppression raises the risk."}}
+{"id":"HEMHEM8Q","layers":{"concept":"Inspiration brings the inflamed gallbladder down against the examining hand. Pain abruptly halting inspiration is a positive Murphy sign."}}
+{"id":"HEMHEM8S","layers":{"concept":"Splenomegaly and extreme leucocytosis suggest CML. Confirming BCR::ABL1 identifies a kinase that can be inhibited therapeutically."}}
+{"id":"RENREN8S","layers":{"concept":"Granular casts reflect tubular injury and add context to increased urinary sodium. Diuretics and other factors can limit interpretation of FeNa alone."}}
+{"id":"HEMHEM8Y","layers":{"concept":"A slowly enlarging subdural collection can cause delayed confusion after minor trauma in an older adult. Chronic blood often appears hypodense on CT."}}
+{"id":"HEMHEM90","layers":{"concept":"A standard pulse oximeter can misread carboxyhaemoglobin as oxyhaemoglobin. Co-oximetry measures the haemoglobin species separately."}}
+{"id":"HEMHEM95","layers":{"concept":"Subdural blood spreads along the brain surface and can cross sutures. Epidural blood is usually confined by dural attachments at sutures."}}
+{"id":"RENREN9A","layers":{"concept":"Review medications, kidney function and potassium trend together. A quiet ECG does not exclude dangerous hyperkalaemia or remove the need for timely assessment."}}
+{"id":"HEMHEM9E","layers":{"concept":"CD20 expression on malignant large B cells provides a target for rituximab as part of combination therapy."}}
+{"id":"MEDCVS5D","layers":{"concept":"An infarcted right ventricle may depend on filling pressure to maintain output. Nitrates can sharply lower blood pressure by reducing preload."}}
+{"id":"HEMHEM9H","layers":{"concept":"In dengue, platelet count alone is a poor trigger for transfusion. Assess active bleeding, haemodynamics and the broader coagulation picture."}}
+{"id":"MEDCVS5G","layers":{"concept":"A wide escape rhythm in complete heart block suggests a distal backup pacemaker that may be unreliable, even when the patient currently feels well."}}
+{"id":"RENREN9L","layers":{"concept":"Tubular damage impairs both sodium reabsorption and urine concentration. Muddy brown casts provide direct sediment support for this interpretation."}}
+{"id":"RENREN9Q","layers":{"concept":"A normal ECG cannot reliably exclude clinically important hyperkalaemia. A potassium of 6.2 warrants prompt assessment of the measured level, trend and clinical setting."}}
+{"id":"RENREN9V","layers":{"concept":"Advanced kidney disease can reduce erythropoietin production, leading to normocytic anaemia after iron deficiency and other reversible causes have been assessed."}}
+{"id":"RENRENA6","layers":{"concept":"Anti-GBM autoantibodies explain concurrent glomerular injury and pulmonary haemorrhage by targeting basement membranes in both organs."}}
+{"id":"HEMHEMA8","layers":{"concept":"Match treatment regimens to lymphoma lineage and subtype. ABVD is associated with classical Hodgkin lymphoma, while CD20-positive large B-cell disease uses anti-CD20-based therapy."}}
+{"id":"RENRENA9","layers":{"concept":"Sodium retention and reduced filtration commonly raise blood pressure in acute nephritic syndrome. Hypertension can also occur in nephrotic disease and is not an absolute separator."}}
+{"id":"RENRENAA","layers":{"concept":"With equivocal ultrasound, hepatobiliary scintigraphy assesses cystic duct patency. Failure of the gallbladder to fill supports acute obstruction in context."}}
+{"id":"RENRENAB","layers":{"concept":"Plasma exchange in ANCA vasculitis is selective. Severe renal involvement can prompt consideration, but the decision depends on expected benefit and treatment risk."}}
+{"id":"RENRENAF","layers":{"concept":"Renin–angiotensin blockade lowers intraglomerular pressure and proteinuria in IgA nephropathy. Persistent risk after supportive therapy guides further treatment."}}
+{"id":"MEDCVS6J","layers":{"concept":"Oral viridans streptococci can seed a damaged native valve in subacute endocarditis. Presentation and exposure history guide suspicion while cultures establish the organism."}}
+{"id":"RENRENAK","layers":{"concept":"Obstruction in a solitary functioning kidney threatens total renal output. Suspected infection alongside obstruction makes drainage assessment urgent."}}
+{"id":"RENRENAU","layers":{"concept":"Diffuse podocyte foot-process effacement explains heavy protein loss despite near-normal light microscopy. Typical childhood minimal change disease is often steroid responsive."}}
+{"id":"RENRENB0","layers":{"concept":"An action or postural tremor without rigidity or bradykinesia supports essential tremor over a parkinsonian syndrome."}}
+{"id":"RENRENB6","layers":{"concept":"Focal neurological signs or papilloedema raise concern for a pressure gradient within the skull. Assess safety before removing CSF."}}
+{"id":"RENRENB7","layers":{"concept":"Plasma exchange removes circulating anti-GBM antibodies, while immunosuppression limits new antibody production and inflammation."}}
+{"id":"MEDCVS77","layers":{"concept":"A dynamic troponin rise supports acute myocardial injury. With ischaemic symptoms and no persistent ST elevation, it supports NSTEMI."}}

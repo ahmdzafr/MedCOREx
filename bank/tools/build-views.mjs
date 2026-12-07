@@ -48,7 +48,7 @@ for (const [sig, recs] of queues) {
 }
 const groups = [...new Set(records.map((r) => r.group_name))].sort();
 const echoCount = records.filter((r) => r.concept_echo).length;
-const discImported = records.filter((r) => filled(r.discriminator)).length;
+const discriminatorCount = records.filter((r) => filled(r.discriminator)).length;
 const LIVE_DISC_UNIQUE = Object.keys(JSON.parse(fs.readFileSync(PATHS.discMap, 'utf8'))).length;
 const sum = (recs) => recs.length;
 
@@ -58,7 +58,7 @@ md += `- Source sha256: \`${shasum.slice(0, 32)}…\` (frozen import, byte-faith
 md += `- Completeness standard: live-render five — ${LIVE_FIVE.join(', ')} (hook is bonus content, not counted)\n`;
 md += `- Status: **complete ${complete.length}** · partial ${sum(records.filter((r) => r.status === 'partial'))} · bare ${sum(records.filter((r) => r.status === 'bare'))}\n`;
 md += `- concept_echo (concept === answer text): **${echoCount}** of ${records.length} — authored-concept rule applies to all future fills\n`;
-md += `- Live-vintage discriminators imported: **${discImported} of ${records.length} records** (from ${LIVE_DISC_UNIQUE} unique authored stems in the live bank — repeated stems each inherit their copy)\n\n`;
+md += `- Records with a discriminator: **${discriminatorCount} of ${records.length}** (live-bank import map covers ${LIVE_DISC_UNIQUE} unique stems)\n\n`;
 md += `Regenerate: \`node bank/tools/build-views.mjs && node bank/tools/verify.mjs all\`\n\n`;
 md += `## Queues (miss-signature × group)\n\n| queue | ${groups.join(' | ')} | total |\n|---|${groups.map(() => '---').join('|')}|---|\n`;
 for (const [sig, { row, total }] of [...crossTab.entries()].sort(([a], [b]) => b.total - a.total || a.localeCompare(b))) {
