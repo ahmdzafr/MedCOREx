@@ -84,8 +84,8 @@
         <span class="mcq-stack-tag">Practice</span>
         <h3 class="mcq-stack-title">Drill a question</h3>
       </div>
-      <div class="mcq-stack-list">
-        <article class="mcq-card rv" style="--i:0">
+      <div class="mcq-deck" aria-live="polite">
+        <article class="mcq-card active" data-index="0">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q1</span>
             <span class="mcq-card-system">MED · RESP</span>
@@ -98,7 +98,7 @@
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Bronchiectasis</span></button>
           </div>
         </article>
-        <article class="mcq-card rv" style="--i:1">
+        <article class="mcq-card" data-index="1">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q2</span>
             <span class="mcq-card-system">SURG · GEN</span>
@@ -111,7 +111,7 @@
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Mesenteric adenitis</span></button>
           </div>
         </article>
-        <article class="mcq-card rv" style="--i:2">
+        <article class="mcq-card" data-index="2">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q3</span>
             <span class="mcq-card-system">MED · CVS</span>
@@ -124,7 +124,7 @@
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Arrange outpatient angiogram</span></button>
           </div>
         </article>
-        <article class="mcq-card rv" style="--i:3">
+        <article class="mcq-card" data-index="3">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q4</span>
             <span class="mcq-card-system">MED · END</span>
@@ -137,7 +137,7 @@
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Steroid-induced diabetes</span></button>
           </div>
         </article>
-        <article class="mcq-card rv" style="--i:4">
+        <article class="mcq-card" data-index="4">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q5</span>
             <span class="mcq-card-system">MED · RSP</span>
@@ -150,7 +150,7 @@
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Heart rate 100/min</span></button>
           </div>
         </article>
-        <article class="mcq-card rv" style="--i:5">
+        <article class="mcq-card" data-index="5">
           <div class="mcq-card-head">
             <span class="mcq-card-qno">Q6</span>
             <span class="mcq-card-system">MED · CNS</span>
@@ -164,10 +164,79 @@
           </div>
         </article>
       </div>
+      <div class="mcq-stack-nav">
+        <button class="mcq-nav-btn mcq-nav-prev" aria-label="Previous question">←</button>
+        <div class="mcq-dots">
+          <button class="mcq-dot active" data-index="0"></button>
+          <button class="mcq-dot" data-index="1"></button>
+          <button class="mcq-dot" data-index="2"></button>
+          <button class="mcq-dot" data-index="3"></button>
+          <button class="mcq-dot" data-index="4"></button>
+          <button class="mcq-dot" data-index="5"></button>
+        </div>
+        <button class="mcq-nav-btn mcq-nav-next" aria-label="Next question">→</button>
+      </div>
       <div class="mcq-stack-foot">
         <button class="mcq-stack-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
       </div>
     </div>
+
+    <script>
+(function(){
+  var cards = [].slice.call(document.querySelectorAll('.mcq-card'));
+  var dots  = [].slice.call(document.querySelectorAll('.mcq-dot'));
+  var prev  = document.querySelector('.mcq-nav-prev');
+  var next  = document.querySelector('.mcq-nav-next');
+  var deck  = document.querySelector('.mcq-deck');
+  var n     = cards.length;
+  var cur   = 0;
+
+  function show(i){
+    i = ((i % n) + n) % n;
+    cur = i;
+    cards.forEach(function(c, k){
+      c.classList.toggle('active', k === i);
+      c.classList.toggle('stack-under', k === (i + 1) % n);
+    });
+    dots.forEach(function(d, k){ d.classList.toggle('active', k === i); });
+    // keep the deck tall enough for the active card
+    if(deck && cards[i]) deck.style.minHeight = cards[i].offsetHeight + 'px';
+  }
+
+  function answer(btn){
+    var card = btn.closest('.mcq-card');
+    var key = parseInt(card.dataset.key || '1');
+    var chosen = parseInt(btn.getAttribute('data-a'));
+    cards.forEach(function(c){
+      [].slice.call(c.querySelectorAll('.mcq-card-opt')).forEach(function(o){
+        o.disabled = true;
+        var a = parseInt(o.getAttribute('data-a'));
+        if(a === key){ o.classList.add('correct'); }
+        else if(a === chosen && a !== key){ o.classList.add('wrong'); }
+      });
+    });
+  }
+
+  // wire up options: read the intended key from a data attribute on the card
+  cards.forEach(function(card){
+    [].slice.call(card.querySelectorAll('.mcq-card-opt')).forEach(function(btn){
+      btn.addEventListener('click', function(){ answer(btn); });
+    });
+  });
+
+  prev.addEventListener('click', function(){ show(cur - 1); });
+  next.addEventListener('click', function(){ show(cur + 1); });
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ show(parseInt(d.getAttribute('data-index'))); });
+  });
+
+  // answer keys: index of correct option per card (0-based)
+  var KEYS = [1, 0, 2, 1, 2, 2];
+  cards.forEach(function(c, k){ c.dataset.key = KEYS[k]; });
+
+  show(0);
+})();
+</script>
   </section>
 
   <div class="marquee rv"><div class="track" id="tips"></div></div>
