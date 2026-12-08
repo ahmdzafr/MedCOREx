@@ -149,6 +149,11 @@ body{line-height:1.7;min-height:100dvh;-webkit-font-smoothing:antialiased}
 .card-body{padding:1rem 1.15rem}
 .card-body .note{font-size:.82rem;color:var(--text-dim);line-height:1.7}
 
+/* Card grids — cards sit side by side within a section */
+.card-grid{display:grid;gap:1.1rem;margin-bottom:1.1rem}
+.card-grid > .card{margin-bottom:0}
+@media(min-width:700px){.card-grid{grid-template-columns:repeat(2,1fr)}}
+
 /* ══════════ SELF-TEST RECALL ══════════ */
 td.rc{transition:filter .15s,opacity .15s}
 body.self-test td.rc,.card.local-recall td.rc{filter:blur(6px);opacity:.45;user-select:none}
@@ -1517,6 +1522,23 @@ summary{cursor:pointer}
     return tile;
   });
   tiles.forEach((t) => $("#homeTiles").appendChild(t));
+
+  /* ── card grids: wrap consecutive cards inside each section ── */
+  $$(".section").forEach((sec) => {
+    const kids = Array.from(sec.children);
+    let i = 0;
+    while (i < kids.length) {
+      if (!kids[i].classList.contains("card")) { i++; continue; }
+      const group = [kids[i]];
+      let j = i + 1;
+      while (j < kids.length && kids[j].classList.contains("card")) group.push(kids[j++]);
+      const wrap = document.createElement("div");
+      wrap.className = "card-grid";
+      kids[i].parentNode.insertBefore(wrap, kids[i]);
+      group.forEach((c) => wrap.appendChild(c));
+      i = j;
+    }
+  });
 
   /* keep tile accents in sync with section hues across theme switches (they're
      snapshotted at build time, but --accent is CSS-driven and theme-responsive) */
