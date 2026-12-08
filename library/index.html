@@ -105,14 +105,14 @@ main.wrap{flex:1}
 /* category icons: inline SVG line art, no emoji (House Rules) */
 const ico=p=>'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const EMOJI={
-  'Core Books':ico('<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/>'),
+  'Forge Cards':ico('<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/>'),
   'Mocks & Drills':ico('<circle cx="12" cy="14" r="7"/><path d="M12 14v-3.5M9.5 2.5h5M12 2.5V7"/>'),
   'Past Papers & Answer Keys':ico('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   'Quick Reference':ico('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
   'Frameworks & Interactive':ico('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),
   'MedCORE Systems':ico('<path d="M3 12h4l2-5 4 10 2-5h6"/>')
 };
-const BLURB={'Core Books':'The heavy volumes — systems, architecture, memory.','Mocks & Drills':'Timed practice the way the real sitting feels.','Past Papers & Answer Keys':'Recalled sessions with their verified keys.','Quick Reference':'Last-night sheets, thresholds, clusters.','Frameworks & Interactive':'Case practice that behaves like a clinic.','MedCORE Systems':'Ten complete system books, cover to cover.'};
+const BLURB={'Forge Cards':'The heavy volumes — systems, architecture, memory.','Mocks & Drills':'Timed practice the way the real sitting feels.','Past Papers & Answer Keys':'Recalled sessions with their verified keys.','Quick Reference':'Last-night sheets, thresholds, clusters.','Frameworks & Interactive':'Case practice that behaves like a clinic.','MedCORE Systems':'Ten complete system books, cover to cover.'};
 function slug(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}
 function href(it){return it.href || '/resources/'+encodeURIComponent(it.f.replace(/\.html$/i,''))}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})}

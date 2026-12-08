@@ -5,14 +5,11 @@
    Load in <head> right after /assets/studyverse.js.
    t = title · d = description · c = category · f = file · k = size (KB, never shown)
    ============================================================ */
-const CATS=["Core Books","Mocks & Drills","Past Papers & Answer Keys","Quick Reference","Frameworks & Interactive","MedCORE Systems"]
-const HUES={'Core Books':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Quick Reference':'var(--c1)','Frameworks & Interactive':'var(--c3)','MedCORE Systems':'var(--c2)'}
+const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","Quick Reference","Frameworks & Interactive","MedCORE Systems"]
+const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Quick Reference':'var(--c1)','Frameworks & Interactive':'var(--c3)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
-{t:"MCQ Architecture",d:"How the exam actually sets questions",c:"Core Books",f:"standalone-htmls-800-plus-mcq-architecture.html",k:525.9},
-{t:"Forge Cards",d:"100 high-yield cards",c:"Core Books",f:"standalone-htmls-forge-master.html",k:1181.4},
-{t:"Memory Master",d:"Recall-first core file",c:"Core Books",f:"medcore-memory-master-core.html",k:510},
-{t:"Logic-First Bank",d:"Clinical reasoning, high-yield only",c:"Core Books",f:"qbank-logic-first-high-yield-logic-first-high-yield-bank.html",k:46.3},
+{t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"standalone-htmls-forge-master.html",k:1181.4},
 {t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"Mocks & Drills",f:"medcore-question-bank.html",k:5301.1},
 {t:"Custom Quiz Builder",d:"Filter by subject, discipline, or system and build a randomized set",c:"Mocks & Drills",f:"custom-quiz-builder.html",href:"/resources/medcore-question-bank?view=build"},
 {t:"Fresh Mock Bank",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Mocks & Drills",f:"medcore-fresh-mock-bank.html",k:531.2},
