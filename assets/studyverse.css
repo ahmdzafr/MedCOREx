@@ -332,8 +332,20 @@ body.site-frame{
 
 /* Keep study content close on narrow screens without shrinking answer text. */
 @media screen and (max-width: 700px) {
-  .site-frame > main.wrap,.site-frame .foot-in{width:min(1180px,100% - 28px)}
+  .site-frame > main.wrap,.site-frame > header.nav-study > .wrap,
+  .site-frame .foot-in,.site-frame .crumbline,.site-frame .screen > .wrap{
+    width:min(1180px,calc(100% - 32px))
+  }
   .site-frame > header.nav-study{padding-block:7px}
+  .site-frame > header.nav-study > .wrap:has(> .burger){padding-inline:0;gap:6px}
+  .site-frame > header.nav-study .logo{min-width:0;font-size:1.05rem}
+  .site-frame > header.nav-study .logo-mark{width:30px;height:30px;flex:none}
+  .site-frame > header.nav-study .nav-actions{gap:4px;min-width:0}
+  .site-frame > header.nav-study .burger,.site-frame .navme-btn{min-height:44px}
+  .site-frame > header.nav-study .burger{min-width:44px;flex:none}
+  .site-frame .navme-btn{max-width:30vw;padding-inline:8px}
+  .site-frame .navme-btn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .site-frame > main.wrap{padding-bottom:48px}
   .site-frame .hero{gap:12px;padding:22px 0 16px}
   .site-frame .hero-art,.site-frame .marquee{display:none}
   .site-frame .mega{font-size:clamp(2rem,8vw,3.35rem);margin:8px 0 12px}
@@ -350,6 +362,7 @@ body.site-frame{
   .site-frame .tabs{gap:6px;margin-bottom:10px}
   .site-frame .faqitem{margin-bottom:9px}
   .site-frame .faqitem summary{min-height:44px;padding:9px 12px}
+  .site-frame .faqitem .t,.site-frame .faqitem .d{white-space:normal;overflow-wrap:anywhere}
   .site-frame .authcol{margin-top:18px}
   .site-frame .statgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .site-frame .statgrid .card{padding:12px}
@@ -364,6 +377,29 @@ body.site-frame{
   .site-frame .qcard{min-height:0;gap:12px;padding:12px;scroll-margin-top:76px}
   .site-frame .opts{gap:7px}
   .site-frame .opt{min-height:44px;padding:8px 10px}
+  .site-frame .opts .opt .ot,.site-frame .opt .ot{display:block;overflow:visible;-webkit-line-clamp:none}
+}
+
+/* The Systems books retain their print sheets; phone readers get fluid pages. */
+@media screen and (max-width:800px){
+  .site-frame:has(> .sidebar#sidebar) > .page{
+    width:calc(100% - 32px);margin:12px auto;padding-inline:16px
+  }
+  .site-frame:has(> .sidebar#sidebar) .two-col{grid-template-columns:minmax(0,1fr)}
+  .site-frame:has(> .sidebar#sidebar) .buzzword{flex-wrap:wrap}
+  .site-frame:has(> .sidebar#sidebar) .buzzword .phrase{min-width:0}
+  .site-frame:has(> .sidebar#sidebar) table{table-layout:fixed;overflow-wrap:anywhere}
+  .site-frame:has(> .sidebar#sidebar) table.kill td.opt{width:28%}
+}
+@media screen and (max-width:1100px){
+  .site-frame > .sb-toggle[aria-controls="sidebar"]{
+    position:relative;inset:auto;align-self:flex-start;margin:12px 16px 0;
+    width:auto;min-height:44px;padding-inline:12px;display:flex;gap:8px;
+    background:var(--surface);color:var(--ink);border:var(--bw) solid var(--ink);
+    border-radius:var(--pill);box-shadow:var(--shadow)
+  }
+  .site-frame > .sb-toggle[aria-controls="sidebar"]::after{content:"Chapters"}
+  .site-frame.sb-open > .sb-toggle[aria-controls="sidebar"]{left:auto}
 }
 
 /* Decorative elements stay still while reading. */

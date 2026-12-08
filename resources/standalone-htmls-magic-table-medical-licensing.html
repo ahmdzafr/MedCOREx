@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Magic Table — Medical Licensing Quick Reference</title>
 <!-- House system: kit tokens + theme engine own ground, surface, ink, type, radius, shadow -->
-<link rel="stylesheet" href="/assets/studyverse.css?v=lightweight">
+<link rel="stylesheet" href="/assets/studyverse.css?v=mobile-reference">
 <style>
 /* ══════════ RESET & TOKENS ══════════
    Kit-owned: ground, surface, ink, line, shadow, radius and type all come from
@@ -81,7 +81,8 @@ body{line-height:1.7;min-height:100dvh;-webkit-font-smoothing:antialiased}
 .hero .hint .hint-k{display:inline-block;background:var(--c2);color:var(--on-accent);font-weight:700;padding:0 .4em;border-radius:var(--pill)}
 
 /* ══════════ NAV ══════════ */
-.nav-wrap{position:sticky;top:var(--chassis);z-index:100;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+/* Keep the table toolbar below the site header and its open menus. */
+.nav-wrap{position:sticky;top:var(--chassis);z-index:35;background:var(--nav-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
 .nav-inner{display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem;max-width:100%;margin:0 auto;transition:margin .3s}
 .search-box{position:relative;flex:0 0 180px}
 .search-box svg{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--text-muted);pointer-events:none}
@@ -212,7 +213,6 @@ tbody tr:hover td{background:var(--accent-tint)}
 .back-to-top svg{width:16px;height:16px}
 
 /* ══════════ RESPONSIVE ══════════ */
-@media(max-width:900px){:root{--chassis:140px}}   /* house nav wraps to two rows (JS corrects live) */
 @media(max-width:600px){
   .hero{padding:4.2rem 1.2rem 2.2rem}
   .hero h1{font-size:2.4rem}
@@ -255,7 +255,7 @@ summary{cursor:pointer}
 @media print{button{transition:none!important;transform:none!important}}
 @media(prefers-reduced-motion:reduce){button{transition:none!important;transform:none!important}}
 </style>
-<script src="/assets/studyverse.js"></script>
+<script src="/assets/studyverse.js?v=mobile-reference"></script>
 </head>
 <body class="site-frame">
 <!--NAV-->
@@ -282,7 +282,7 @@ summary{cursor:pointer}
   <div class="nav-inner">
     <div class="search-box">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input type="text" id="searchInput" placeholder="Search tables…" autocomplete="off">
+      <input type="search" id="searchInput" aria-label="Search tables" placeholder="Search tables…" autocomplete="off">
     </div>
     <div class="nav-pills" id="navLinks">
       <a href="#endocrine">Endocrine</a><a href="#parathyroid">Thyroid</a><a href="#adrenal">Adrenal</a><a href="#pituitary">Pituitary</a><a href="#men">MEN</a><a href="#heart-murmurs">Murmurs</a><a href="#jvp">JVP</a><a href="#drugs">Drugs</a><a href="#anemia">Anemia</a><a href="#translocations">Translocations</a><a href="#aiha">AIHA</a><a href="#anticoag">Anticoagulants</a><a href="#oxy-hb">O₂-Hb</a><a href="#surgical">Surgical</a><a href="#urine-casts">Casts</a><a href="#tubular">Tubular</a><a href="#diuretics">Diuretics</a><a href="#nerves">Nerves</a><a href="#cranial">Cranial</a><a href="#biostats">Biostats</a><a href="#forensic">Forensic</a><a href="#pediatrics">Pediatrics</a><a href="#tumor-markers">Tumor Markers</a><a href="#appendicitis">Appendicitis</a><a href="#antidotes">Antidotes</a><a href="#wounds">Wounds</a><a href="#git">GIT</a><a href="#resp">Respiratory</a><a href="#infectious">ID/Micro</a><a href="#obgyn">OB/GYN</a><a href="#immuno">Immunology</a><a href="#embryo">Embryology</a><a href="#psych">Psychiatry</a><a href="#msk">MSK</a><a href="#neuro">Neurology</a><a href="#biochem">Biochem</a><a href="#community">Community</a><a href="#cardio">Cardiology</a><a href="#acid-base">Acid-Base</a><a href="#shock">Shock</a>
@@ -293,6 +293,7 @@ summary{cursor:pointer}
   <div class="kicker">Medical Licensing · Quick Reference</div>
   <h1>Magic Table</h1>
   <p class="tagline">High-yield tables for rapid recall — endocrinology, cardiology, pharmacology, hematology, surgery, anatomy, forensics & beyond.</p>
+  <p class="phone-tagline">High-yield tables for rapid recall.</p>
   <div class="rule"></div>
   <div class="hint"><span class="hint-k">click a section</span> to open it · <span class="hint-k">/</span> to search · <span class="hint-k">[ ]</span> to browse · <span class="hint-k">eye</span> hides answers · click a row to reveal</div>
 </header>
@@ -1416,43 +1417,35 @@ summary{cursor:pointer}
 .home-grid.searching .home-tile{display:none}
 .home-grid.searching .home-tile.match{display:flex}
 
-/* header.nav — fully responsive, adaptive to any screen size */
-@media(max-width:900px){
-  .nav .wrap{
-    flex-direction:column;
-    align-items:stretch;
-    gap:8px;
-    padding:8px 4px;
+.phone-tagline{display:none}
+@media screen and (max-width:700px){
+  .site-frame > header.nav-study > .wrap:has(> .burger){
+    display:flex;flex-direction:row;align-items:center;gap:6px
   }
-  .nav .logo{
-    justify-content:center;
-    font-size:1.15rem;
-    padding:4px 0;
-  }
-  .nav .logo-mark{
-    width:30px;
-    height:30px;
-    font-size:.7rem;
-  }
-  .nav .links{
-    justify-content:center;
-    width:100%;
-    gap:6px;
-    flex-wrap:wrap;
-  }
-  .nav .links a{
-    display:block;
-    text-align:center;
-    padding:.55rem .85rem;
-    border:2px solid var(--ink);
-    margin:2px 0;
-  }
-  .nav .engine{
-    justify-content:center;
-    width:100%;
-    margin-top:6px;
-    padding:3px 6px 3px 6px;
-  }
+  .site-frame > header.nav-study .logo{font-size:1rem;gap:6px;white-space:nowrap}
+  .site-frame > header.nav-study .nav-actions{margin-inline-start:auto}
+  .site-frame > header.nav-study .navme-btn{max-width:26vw}
+  .site-frame > header.nav-study .navme-btn b{min-width:0}
+  .nav-wrap{background:var(--surface)}
+  .nav-inner{padding:8px 16px}
+  .search-box{flex:1;min-width:0}
+  .search-box input{min-height:44px;font:inherit}
+  .nav-pills{display:none}
+  .site-frame .hero{text-align:left;padding:16px 16px 12px;border-bottom:0}
+  .hero .kicker{margin-bottom:8px;letter-spacing:.14em}
+  .hero h1{font-size:clamp(2rem,9vw,2.6rem);margin-bottom:8px}
+  .hero .tagline,.hero .hint,.hero .rule{display:none}
+  .hero .phone-tagline{display:block;color:var(--muted);line-height:1.4}
+  .main-wrap{width:100%;padding:0 16px 32px}
+  .home-grid{padding:0 0 24px}
+  .home-grid-head{align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .home-grid-title{font-size:1.15rem}
+  .home-mini-btn{min-height:44px;padding:0 8px;letter-spacing:.05em}
+  .home-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .home-tile{min-height:84px;padding:12px;gap:6px;border-radius:max(8px,var(--radius))}
+  .home-tile-num{font:600 .75rem/1 var(--font-mono);color:var(--muted);opacity:1}
+  .home-tile-title{font-size:.875rem;line-height:1.3;overflow-wrap:anywhere}
+  .home-tile-kicker{display:none}
 }
 </style>
 
