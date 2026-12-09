@@ -300,9 +300,9 @@ body.site-frame{
 }
 .nav-study #navAuth{background:var(--ink);color:var(--bg)}
 .nav-study .appearance{position:relative}
-.nav-study .appearance summary{width:44px;padding:0;cursor:pointer;list-style:none;border-color:transparent}
+.nav-study .appearance summary{width:44px;padding:0;cursor:pointer;list-style:none;border:var(--bw) solid var(--ink);background:var(--surface)}
 .nav-study .appearance summary::-webkit-details-marker{display:none}
-.nav-study .appearance summary:hover,.nav-study .appearance[open] summary{border-color:var(--ink)}
+.nav-study .appearance summary:hover,.nav-study .appearance[open] summary{box-shadow:var(--shadow)}
 .nav-study .appearance .engine{
   position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:190px;
   display:grid;gap:3px;padding:6px;border-radius:var(--radius);box-shadow:var(--shadow)
@@ -341,10 +341,8 @@ body.site-frame{
   .site-frame > header.nav-study .logo{min-width:0;font-size:1.05rem}
   .site-frame > header.nav-study .logo-mark{width:30px;height:30px;flex:none}
   .site-frame > header.nav-study .nav-actions{gap:4px;min-width:0}
-  .site-frame > header.nav-study .burger,.site-frame .navme-btn{min-height:44px}
+  .site-frame > header.nav-study .burger{min-height:44px}
   .site-frame > header.nav-study .burger{min-width:44px;flex:none}
-  .site-frame .navme-btn{max-width:30vw;padding-inline:8px}
-  .site-frame .navme-btn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .site-frame > main.wrap{padding-bottom:48px}
   .site-frame .hero{gap:12px;padding:22px 0 16px}
   .site-frame .hero-art,.site-frame .marquee{display:none}

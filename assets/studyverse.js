@@ -290,6 +290,9 @@ function buildBurger(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
 }
 function boot(){
+  const account=document.querySelector('.nav-actions > .nav-account');
+  const appearance=account?.parentElement.querySelector(':scope > .appearance');
+  if(appearance)appearance.before(account);
   if(!document.querySelector('.blobs')){
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="blobs" aria-hidden="true"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>');

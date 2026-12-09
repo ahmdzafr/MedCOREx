@@ -1,7 +1,7 @@
 /* ============================================================
    MedCoreX · auth-nav — the signed-in menu
    Loaded by every shell + stats. Swaps the nav "Sign in"
-   anchor (#navAuth) for the member chip (hover / tap menu:
+   anchor (#navAuth) for the account icon (hover / tap menu:
    Progress · Account · Sign out) and the footer anchor
    (#footAuth) for "Account" — only when /api/me says a
    session exists. Self-styled; the kit owns nothing here.
@@ -15,10 +15,8 @@
 
   var CSS = [
     '.navme{position:relative;display:inline-flex}',
-    '.navme-btn{display:flex;align-items:center;gap:8px;cursor:pointer;border:2px solid var(--ink);border-radius:999px;background:var(--surface);padding:.45em .95em;font-weight:800;font-size:.9rem;color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}',
+    '.navme-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;border:var(--bw) solid var(--ink);border-radius:var(--pill);background:var(--surface);color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}',
     '.navme-btn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}',
-    '.navme-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);border:2px solid var(--ink);flex:0 0 auto}',
-    '.navme-btn i{font-style:normal;font-size:.65em;opacity:.75}',
     '.navme-menu{position:absolute;right:0;top:calc(100% + 9px);min-width:190px;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;z-index:70;display:none;flex-direction:column;text-transform:none;letter-spacing:normal}',
     '.navme:hover .navme-menu,.navme:focus-within .navme-menu,.navme.open .navme-menu{display:flex}',
     '.navme-menu a,.navme-menu button{margin:0;padding:12px 16px;text-align:left;text-decoration:none;font-weight:700;font-size:.92rem;font-family:inherit;background:none;border:0;border-bottom:var(--bw) solid var(--line);color:var(--ink);cursor:pointer;line-height:1.3}',
@@ -44,10 +42,10 @@
       wrap.className = 'navme';
       wrap.tabIndex = 0;
       wrap.innerHTML =
-        '<button class="navme-btn" aria-haspopup="true" aria-expanded="false">' +
-        '<span class="navme-dot"></span><b>' + esc(user.username || 'member') + '</b><i>&#9662;</i></button>' +
+        '<button type="button" class="navme-btn" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">' +
+        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></button>' +
         '<div class="navme-menu" role="menu">' +
-        '<span class="meta">Signed in</span>' +
+        '<span class="meta">Signed in as ' + esc(user.username || 'member') + '</span>' +
         '<a href="/stats" role="menuitem">Progress</a>' +
         '<a href="/account" role="menuitem">Account</a>' +
         '<a href="/library" role="menuitem">Library</a>' +
