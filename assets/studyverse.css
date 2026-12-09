@@ -77,7 +77,7 @@ h3{font-size:1.25rem}
 /* burger button — injected by the kit; phones only, desktop keeps the thirds grid */
 .burger{display:none;position:relative;width:44px;height:44px;padding:0;cursor:pointer;place-items:center;
   border:var(--bw) solid var(--ink);border-radius:var(--pill);background:var(--surface);color:var(--ink);
-  box-shadow:3px 3px 0 var(--ink);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
 .burger:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
 .burger:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
 .burger[aria-expanded=true]{box-shadow:var(--shadow)}
