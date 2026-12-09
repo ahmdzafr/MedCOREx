@@ -16,7 +16,7 @@
   var CSS = [
     '.navme{position:relative;display:inline-flex}',
     '.navme-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;border:var(--bw) solid var(--ink);border-radius:var(--pill);background:var(--surface);color:var(--ink);transition:transform .18s ease,box-shadow .18s ease}',
-    '.navme-btn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--ink)}',
+    '.navme-btn:hover{box-shadow:var(--shadow);transform:translateY(-2px)}',
     '.navme-menu{position:absolute;right:0;top:calc(100% + 9px);min-width:190px;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;z-index:70;display:none;flex-direction:column;text-transform:none;letter-spacing:normal}',
     '.navme:hover .navme-menu,.navme:focus-within .navme-menu,.navme.open .navme-menu{display:flex}',
     '.navme-menu a,.navme-menu button{margin:0;padding:12px 16px;text-align:left;text-decoration:none;font-weight:700;font-size:.92rem;font-family:inherit;background:none;border:0;border-bottom:var(--bw) solid var(--line);color:var(--ink);cursor:pointer;line-height:1.3}',
