@@ -5,8 +5,8 @@
    Load in <head> right after /assets/studyverse.js.
    t = title · d = description · c = category · f = file · k = size (KB, never shown)
    ============================================================ */
-const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","Quick Reference","Frameworks & Interactive","MedCORE Systems"]
-const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Quick Reference':'var(--c1)','Frameworks & Interactive':'var(--c3)','MedCORE Systems':'var(--c2)'}
+const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","Quick Reference","Magic Tables","MedCORE Systems"]
+const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Quick Reference':'var(--c1)','Magic Tables':'var(--c3)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
 {t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"standalone-htmls-forge-master.html",k:1181.4},
@@ -20,7 +20,7 @@ const Items=[
 {t:"May 2026",d:"Full paper · 200 MCQs · explained",c:"Past Papers & Answer Keys",f:"standalone-htmls-may-2026-mcq-breakdown.html",k:207.9},
 {t:"Prediction Exam 2026",d:"Full sitting · 14 subjects · key + explanations",c:"Past Papers & Answer Keys",f:"medcore-prediction-exam.html",k:135.2},
 {t:"Magic Table",d:"Licensing thresholds · memorise once",c:"Quick Reference",f:"standalone-htmls-magic-table-medical-licensing.html",k:207.2},
-{t:"Case Ladder",d:"Interactive clinical case practice",c:"Frameworks & Interactive",f:"standalone-htmls-case-ladder-interactive.html",k:119.1},
+{t:"Case Ladder",d:"Interactive clinical case practice",c:"Magic Tables",f:"standalone-htmls-case-ladder-interactive.html",k:119.1},
 {t:"Cardiology",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-cardiology-cardiology-medcore.html",k:408.9},
 {t:"Neurology",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-neurology-neurology-medcore.html",k:725.5},
 {t:"Respiratory",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-respiratory-respiratory-medcore.html",k:710.1},
