@@ -273,7 +273,7 @@ function buildBurger(){
   const wrap=document.querySelector('.nav .wrap');
   if(!wrap||wrap.querySelector('.burger'))return;
   wrap.insertAdjacentHTML('beforeend','<button class="burger" type="button" aria-label="Menu" aria-expanded="false">'+
-    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>');
+    '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 18h16"/></svg></button>');
   const nav=wrap.closest('.nav'), btn=wrap.querySelector('.burger'), links=wrap.querySelector('.links');
   if(links){
     if(!links.id)links.id='siteNavLinks';

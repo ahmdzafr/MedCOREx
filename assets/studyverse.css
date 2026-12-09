@@ -317,6 +317,44 @@ body.site-frame{
 .nav-study .appearance button[aria-pressed=true]::after{content:"✓"}
 .nav-study .appearance .nav-tog{border-top:1px solid var(--line)}
 .nav-study .appearance .nav-tog::after{content:none}
+
+/* Unified header icon sizing - all header nav icons share one look at all screen sizes */
+.site-frame > header.nav-study .nav-icon{
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--ink);
+}
+.site-frame > header.nav-study .nav-icon *{
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Appearance palette icon matches other header icons */
+.site-frame > header.nav-study .appearance summary svg{
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--ink);
+}
+.site-frame > header.nav-study .appearance summary svg *{
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (max-width:900px){
   .nav-study .nav-actions{margin-left:auto}
 }
@@ -342,7 +380,9 @@ body.site-frame{
   .site-frame > header.nav-study .logo-mark{width:30px;height:30px;flex:none}
   .site-frame > header.nav-study .nav-actions{gap:4px;min-width:0}
   .site-frame > header.nav-study .burger{min-height:44px}
+  .site-frame > header.nav-study .burger{min-height:44px}
   .site-frame > header.nav-study .burger{min-width:44px;flex:none}
+
   .site-frame > main.wrap{padding-bottom:48px}
   .site-frame .hero{gap:12px;padding:22px 0 16px}
   .site-frame .hero-art,.site-frame .marquee{display:none}

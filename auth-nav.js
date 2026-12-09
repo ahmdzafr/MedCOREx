@@ -43,7 +43,7 @@
       wrap.tabIndex = 0;
       wrap.innerHTML =
         '<button type="button" class="navme-btn" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">' +
-        '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></button>' +
+        '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></button>' +
         '<div class="navme-menu" role="menu">' +
         '<span class="meta">Signed in as ' + esc(user.username || 'member') + '</span>' +
         '<a href="/stats" role="menuitem">Progress</a>' +
