@@ -31,3 +31,6 @@ export const PATHS = {
   complete: path.join(BANK, 'complete.jsonl'),
   manifest: path.join(BANK, 'MANIFEST.md'),
 };
+
+export const idAliases = JSON.parse(fs.readFileSync(new URL('../id-aliases.json', import.meta.url), 'utf8'));
+export const resolveQuestionId = id => Object.hasOwn(idAliases, id) ? idAliases[id] : id;

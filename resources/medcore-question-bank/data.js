@@ -26,9 +26,9 @@ async function practiceJSON(filename, cache = "default") {
 }
 
 async function loadQuestionBank() {
-  const { subjects, chunkSize, disciplines = [], systems = [], systemNames = {}, topics = [], duplicates = {} } = await practiceJSON("index.json", "no-cache");
+  const { subjects, chunkSize, disciplines = [], systems = [], systemNames = {}, topics = [], duplicates = {}, aliases = {} } = await practiceJSON("index.json", "no-cache");
   return {
-    disciplines, systems, systemNames,
+    disciplines, systems, systemNames, aliases,
     subjects: subjects.map(({ id, name, index, chunks, search }) => {
       const questions = index.map(([id, revision, answer, optionCount, family, discipline, system, topic, additionalDisciplines = []], position) => ({
         id, revision, answer, optionCount, position, family: family ?? position,

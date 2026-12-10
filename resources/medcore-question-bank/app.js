@@ -47,6 +47,24 @@ const quizDiscipline = $('#quizDiscipline');
 const quizSystem = $('#quizSystem');
 const quizTopic = $('#quizTopic');
 let quizSystemNames = {};
+let questionAliases = {};
+const currentQuestionId = id => Object.hasOwn(questionAliases, id) ? questionAliases[id] : id;
+
+function resolveSavedQuestionIds(){
+  for(const state of Object.values(P.subj)){
+    if(!state || typeof state!=='object')continue;
+    if(state.ans && typeof state.ans==='object'){
+      for(const [id,answer] of Object.entries(state.ans)){
+        const current=currentQuestionId(id);
+        if(current===id)continue;
+        if(!Object.hasOwn(state.ans,current))state.ans[current]=answer;
+        delete state.ans[id];
+      }
+    }
+    if(Array.isArray(state.flags))state.flags=[...new Set(state.flags.map(currentQuestionId))];
+    if(typeof state.curId==='string')state.curId=currentQuestionId(state.curId);
+  }
+}
 const quizCount = $('#quizCount');
 const quizSets = () => P.quizSets && typeof P.quizSets === 'object' ? P.quizSets : {};
 
@@ -54,7 +72,7 @@ function resolveQuiz(id){
   const entry = quizSets()[id];
   if(!entry || !Array.isArray(entry.questionIds))return null;
   const legacySubject = SUBJECTS.find(item => item.id === entry.subjectId);
-  const questions = [...new Set(entry.questionIds)]
+  const questions = [...new Set(entry.questionIds.map(currentQuestionId))]
     .map(questionId => QUESTION_BY_ID.get(questionId))
     .filter(Boolean);
   if(!questions.length)return null;
@@ -477,6 +495,8 @@ async function initializeQuestionBank(){
   document.querySelector('main').setAttribute('aria-busy','true');
   try{
     const bank=await loadQuestionBank();
+    questionAliases=bank.aliases;
+    resolveSavedQuestionIds();
     SUBJECTS=bank.subjects;
     quizSystemNames=bank.systemNames;
     QUESTION_BY_ID=new Map(SUBJECTS.flatMap(subject=>subject.questions).map(question=>[question.id,question]));
@@ -505,6 +525,7 @@ document.addEventListener('medcore:synced',()=>{
     if(!saved||typeof saved!=='object')return;
     P=Object.assign({fs:1,best:0,subj:{}},saved);
     if(!P.subj||typeof P.subj!=='object'||Array.isArray(P.subj))P.subj={};
+    resolveSavedQuestionIds();
     if(S){
       st=stOf(S.id);
       if(!S.isQuiz){

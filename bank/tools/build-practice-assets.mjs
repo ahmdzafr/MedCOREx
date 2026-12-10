@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { PATHS } from './lib.mjs';
+import { PATHS, idAliases } from './lib.mjs';
 import { disciplinesFor, systemNames } from './taxonomy.mjs';
 
 const chunkSize = 24;
@@ -84,7 +84,8 @@ export function buildPracticeAssets(rows, output) {
     return { id, name: questions[0].group_name, index, chunks, search };
   });
   subjects.sort((a, b) => subjectOrder.indexOf(a.id) - subjectOrder.indexOf(b.id));
-  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, disciplines, systems, systemNames, topics, duplicates: Object.fromEntries(duplicateEntries), subjects }));
+  const aliases = Object.fromEntries(Object.entries(idAliases).filter(([, id]) => ids.has(id)));
+  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, disciplines, systems, systemNames, topics, aliases, duplicates: Object.fromEntries(duplicateEntries), subjects }));
   for (const filename of fs.readdirSync(output)) {
     if (filename.endsWith('.json') && !files.has(filename)) fs.unlinkSync(path.join(output, filename));
   }
