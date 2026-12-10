@@ -1,4 +1,4 @@
-{"id": "MEDGEN9V", "layers": {"concept": "HCC: AFP markedly raised, HBV/cirrhosis background, lung is the commonest metastatic site"}}
+{"id": "MEDGIT9V", "layers": {"concept": "HCC: AFP markedly raised, HBV/cirrhosis background, lung is the commonest metastatic site"}}
 {"id": "MEDGIT2B", "layers": {"concept": "Ultrasound: thickened wall (>3 mm), pericholecystic fluid, stones - first-line; CT is second-line; endoscopy/barium are irrelevant"}}
 {"id": "MEDGIT2S", "layers": {"concept": "Medullary carcinoma arises from parafollicular C-cells that secrete calcitonin. Diarrhea is a paraneoplastic effect of calcitonin."}}
 {"id": "MEDGIT3S", "layers": {"concept": "Variceal band ligation (VBL) is the endoscopic treatment of choice for acute esophageal variceal hemorrhage. It has lower rebleeding rates, fewer complications, and better survival than sclerotherapy."}}
@@ -22,8 +22,8 @@
 {"id": "ONGREP94", "layers": {"concept": "Placenta previa presents with painless, bright red APH. Prior cesarean sections increase risk. Transabdominal ultrasound is the safest initial approach. Digital vaginal exam is CONTRAINDICATED until placenta previa is excluded."}}
 {"id": "ONGREPAK", "layers": {"concept": "Incomplete abortion: retained products after an induced or spontaneous abortion"}}
 {"id": "ONGREPDQ", "layers": {"concept": "Complete hydatidiform mole presents with uterine size larger than gestational age, painless bleeding, absent fetal parts, and characteristic 'snowstorm' or 'vesicular' pattern on ultrasound with markedly elevated beta-hCG."}}
-{"id": "PEDGEN3M", "layers": {"concept": "Breast milk has low vitamin D content (approximately 25 IU/L). Exclusively breastfed infants, especially those with dark skin or limited sun exposure, are at high risk for rickets and require 400 IU/day vitamin D supplementation starting from birth."}}
-{"id": "PEDGEN4H", "layers": {"concept": "In pregnancy and infants under 2 months, permethrin and ivermectin are avoided; sulfur 5-10% ointment is the scabicide of choice."}}
+{"id": "PEDMSK3M", "layers": {"concept": "Breast milk has low vitamin D content (approximately 25 IU/L). Exclusively breastfed infants, especially those with dark skin or limited sun exposure, are at high risk for rickets and require 400 IU/day vitamin D supplementation starting from birth."}}
+{"id": "PEDSKN4H", "layers": {"concept": "In pregnancy and infants under 2 months, permethrin and ivermectin are avoided; sulfur 5-10% ointment is the scabicide of choice."}}
 {"id": "PEDGIT16", "layers": {"concept": "Lethargy/unconsciousness, very sunken eyes, very slow skin pinch, prolonged cap refill, and oliguria (>6 hours no urine) are WHO IMCI criteria for severe dehydration."}}
 {"id": "SRGCVS0H", "layers": {"concept": "Myocardial contusion is the most common associated injury with sternal fractures. It presents with substernal pain, ECG changes (ST elevation, arrhythmias), and elevated cardiac enzymes. The sternal step indicates the fracture is displaced."}}
 {"id": "SRGEND0B", "layers": {"concept": "When the probe-to-bone test is positive in a diabetic foot ulcer, the first step is a plain X-ray of the foot to look for osteomyelitis (periosteal reaction, lytic lesions, sequestrum). MRI is more sensitive but X-ray is the initial screening tool and is widely available."}}

@@ -1,4 +1,5 @@
 // bank/tools/lib.mjs — shared constants + primitives for the bank workspace
+import fs from 'node:fs';
 import path from 'node:path';
 
 export const LIVE_FIVE = ['concept', 'discriminator', 'trap', 'rule', 'others'];

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { PATHS } from './lib.mjs';
+import { disciplinesFor, systemNames } from './taxonomy.mjs';
 
 const chunkSize = 24;
 const subjectOrder = ['medicine', 'surgery', 'eye-ent', 'obgyn', 'paeds', 'basic'];
@@ -20,9 +21,11 @@ function revision(row) {
 export function buildPracticeAssets(rows, output) {
   const groups = new Map();
   const ids = new Set();
-  const disciplines = [...new Set(rows.map(row => row.subject_name).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const disciplines = [...new Set(rows.flatMap(disciplinesFor).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const systems = [...new Set(rows.map(row => row.system).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   const disciplineIds = new Map(disciplines.map((name, index) => [name, index]));
+  const topics = [...new Set(rows.map(row => row.topic).filter(Boolean))];
+  const topicIds = new Map(topics.map((name, index) => [name, index]));
   const systemIds = new Map(systems.map((name, index) => [name, index]));
   const familyIds = new Map();
   const exactQuestions = new Map();
@@ -75,12 +78,13 @@ export function buildPracticeAssets(rows, output) {
     const search = writeAsset(`${id}-search`, questions.map(row => [row.stem, ...row.options]));
     const index = questions.map(row => [
       row.id, revision(row), row.answer_index, row.options.length,
-      row.practiceFamilyId, disciplineIds.get(row.subject_name), systemIds.get(row.system)
+      row.practiceFamilyId, disciplineIds.get(disciplinesFor(row)[0]), systemIds.get(row.system), topicIds.get(row.topic) ?? null,
+      disciplinesFor(row).slice(1).map(name => disciplineIds.get(name))
     ]);
     return { id, name: questions[0].group_name, index, chunks, search };
   });
   subjects.sort((a, b) => subjectOrder.indexOf(a.id) - subjectOrder.indexOf(b.id));
-  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, disciplines, systems, duplicates: Object.fromEntries(duplicateEntries), subjects }));
+  fs.writeFileSync(path.join(output, 'index.json'), JSON.stringify({ chunkSize, disciplines, systems, systemNames, topics, duplicates: Object.fromEntries(duplicateEntries), subjects }));
   for (const filename of fs.readdirSync(output)) {
     if (filename.endsWith('.json') && !files.has(filename)) fs.unlinkSync(path.join(output, filename));
   }

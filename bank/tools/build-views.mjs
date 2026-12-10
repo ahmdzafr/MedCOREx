@@ -54,7 +54,7 @@ const sum = (recs) => recs.length;
 
 let md = `# Bank Work Queues — Manifest\n\n`;
 md += `- Canonical: \`bank/questions.jsonl\` — **${records.length} records**\n`;
-md += `- Source sha256: \`${shasum.slice(0, 32)}…\` (frozen import, byte-faithful)\n`;
+md += `- Source sha256: \`${shasum.slice(0, 32)}…\` (source baseline with current question IDs)\n`;
 md += `- Completeness standard: live-render five — ${LIVE_FIVE.join(', ')} (hook is bonus content, not counted)\n`;
 md += `- Status: **complete ${complete.length}** · partial ${sum(records.filter((r) => r.status === 'partial'))} · bare ${sum(records.filter((r) => r.status === 'bare'))}\n`;
 md += `- concept_echo (concept === answer text): **${echoCount}** of ${records.length} — authored-concept rule applies to all future fills\n`;

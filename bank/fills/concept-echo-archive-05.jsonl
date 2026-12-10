@@ -1,7 +1,7 @@
 {"id": "SRGEND1M", "layers": {"concept": "The proliferative phase involves fibroblast proliferation, collagen synthesis, and granulation tissue formation. Impaired fibroblast function (e.g., due to diabetes, ischemia, or malnutrition) leads to poor wound healing."}}
-{"id": "SRGGEN0O", "layers": {"concept": "CT: site, cause, contained collections - the IOC for perforation"}}
-{"id": "SRGGEN0P", "layers": {"concept": "Ultrasound: dynamic, shows the contents and the defect - first-line for hernia doubt"}}
-{"id": "SRGGENAE", "layers": {"concept": "Mohs micrographic surgery is preferred for BCC in cosmetically sensitive areas such as the face, where tissue-sparing margin control matters; excisional surgery elsewhere cures &gt;95%."}}
+{"id": "SRGGIT9L", "layers": {"concept": "CT: site, cause, contained collections - the IOC for perforation"}}
+{"id": "SRGGIT9M", "layers": {"concept": "Ultrasound: dynamic, shows the contents and the defect - first-line for hernia doubt"}}
+{"id": "SRGSKNAE", "layers": {"concept": "Mohs micrographic surgery is preferred for BCC in cosmetically sensitive areas such as the face, where tissue-sparing margin control matters; excisional surgery elsewhere cures &gt;95%."}}
 {"id": "SRGGIT3U", "layers": {"concept": "UC: continuous from rectum, mucosal ulcers, crypt abscesses, bloody diarrhea. Crohn: skip lesions, transmural, fistulae, granulomas. The discriminator: continuous rectal involvement + crypt abscesses = UC. Cancer surveillance colonoscopy begins 8-10 years after diagnosis in UC."}}
 {"id": "SRGGIT3X", "layers": {"concept": "Lipase: the most sensitive and specific test for acute pancreatitis"}}
 {"id": "SRGGIT65", "layers": {"concept": "Endoscopy is first-line for upper GI bleeding - biopsy and haemostasis in one"}}

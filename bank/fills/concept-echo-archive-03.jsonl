@@ -25,6 +25,6 @@
 {"id": "MEDEND1D", "layers": {"concept": "If vomiting with hyperglycaemia and ketones, patient cannot maintain hydration orally. Requires ED for IV fluids."}}
 {"id": "MEDEND1P", "layers": {"concept": "Hyperfunctioning (hot) nodules are almost always benign. Malignancy risk in hot nodules is <5%. Cold nodules have ~10-15% malignancy risk."}}
 {"id": "MEDEND2W", "layers": {"concept": "First step in DKA is IV fluid resuscitation (0.9% NS 1 L over 1h). Rehydration restores intravascular volume before insulin."}}
-{"id": "MEDGEN1N", "layers": {"concept": "Postpartum IDA: oral iron first-line; IV iron only for intolerance/malabsorption"}}
-{"id": "MEDGEN30", "layers": {"concept": "De Quervain tenosynovitis is tenosynovitis of the first dorsal compartment (APL and EPB tendons). It is common in postpartum women due to repetitive lifting. Finkelstein test (ulnar deviation of wrist with thumb in palm) reproduces the pain."}}
-{"id": "MEDGEN3J", "layers": {"concept": "Thyroglossal cyst: midline, moves with swallowing AND tongue protrusion"}}
+{"id": "MEDHEM1N", "layers": {"concept": "Postpartum IDA: oral iron first-line; IV iron only for intolerance/malabsorption"}}
+{"id": "MEDMSK30", "layers": {"concept": "De Quervain tenosynovitis is tenosynovitis of the first dorsal compartment (APL and EPB tendons). It is common in postpartum women due to repetitive lifting. Finkelstein test (ulnar deviation of wrist with thumb in palm) reproduces the pain."}}
+{"id": "MEDEND51", "layers": {"concept": "Thyroglossal cyst: midline, moves with swallowing AND tongue protrusion"}}

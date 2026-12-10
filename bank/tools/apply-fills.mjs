@@ -16,7 +16,7 @@ if (!fillsPath) { console.error('usage: apply-fills.mjs <fills.jsonl> [--overwri
 const records = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const byId = new Map(records.map((r) => [r.id, r]));
 
-const fills = fs.readFileSync(fillsPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const fills = fs.readFileSync(fillsPath, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
 // ---- validation: abort before touching anything ----
 const errors = [];

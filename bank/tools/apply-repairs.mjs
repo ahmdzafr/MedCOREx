@@ -12,6 +12,8 @@ import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { PATHS, LIVE_FIVE, filled, norm } from './lib.mjs';
 
+import { systemNames } from './taxonomy.mjs';
+
 const args = process.argv.slice(2);
 const repairsPath = args.find((a) => !a.startsWith('--'));
 if (!repairsPath) { console.error('usage: node apply-repairs.mjs <repairs.jsonl>'); process.exit(2); }
@@ -19,16 +21,17 @@ if (!repairsPath) { console.error('usage: node apply-repairs.mjs <repairs.jsonl>
 const records = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 const byId = new Map(records.map((r) => [r.id, r]));
 
-const repairs = fs.readFileSync(repairsPath, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const repairs = fs.readFileSync(repairsPath, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
 // ---- validation: abort before touching anything ----
 const errors = [];
 for (const r of repairs) {
   if (!byId.has(r.id)) { errors.push(`unknown id: ${r.id}`); continue; }
   const rep = r.repairs || {};
-  const validFields = ['answer_letter', 'answer_index', 'answer_text', 'options', 'group_id', 'group_name', 'subject_id', 'subject_name', 'system', 'stem', 'rule', 'concept', 'discriminator', 'trap', 'others'];
+  const validFields = ['answer_letter', 'answer_index', 'answer_text', 'options', 'group_id', 'group_name', 'subject_id', 'subject_name', 'system', 'stem', 'rule', 'concept', 'discriminator', 'trap', 'others', 'hook', 'key_conflict'];
   const bad = Object.keys(rep).filter((k) => !validFields.includes(k));
   if (bad.length) errors.push(`${r.id}: unknown repair field(s) ${bad.join(',')}`);
+  if ('key_conflict' in rep && rep.key_conflict !== 0) errors.push(`${r.id}: repairs can only clear key_conflict`);
   if (rep.options) {
     if (!Array.isArray(rep.options) || (rep.options.length < 2 || rep.options.length > 5)) errors.push(`${r.id}: options must contain two to five entries`);
     else if (!rep.options.every((o) => typeof o === 'string' && o.trim().length > 0)) errors.push(`${r.id}: all options must be non-empty strings`);
@@ -48,7 +51,7 @@ for (const r of repairs) {
       !records.some(row => ['group_id', 'group_name', 'subject_id', 'subject_name'].every(key => row[key] === updated[key]))) {
     errors.push(`${r.id}: unknown subject and group combination`);
   }
-  if ('system' in rep && !records.some(row => row.system === updated.system)) {
+  if ('system' in rep && !Object.hasOwn(systemNames, updated.system) && !records.some(row => row.system === updated.system)) {
     errors.push(`${r.id}: unknown system code`);
   }
   // A repair must change each declared field.

@@ -45,6 +45,8 @@ const quizForm = $('#quizForm');
 const quizSubject = $('#quizSubject');
 const quizDiscipline = $('#quizDiscipline');
 const quizSystem = $('#quizSystem');
+const quizTopic = $('#quizTopic');
+let quizSystemNames = {};
 const quizCount = $('#quizCount');
 const quizSets = () => P.quizSets && typeof P.quizSets === 'object' ? P.quizSets : {};
 
@@ -67,10 +69,12 @@ function eligibleQuestions(){
   const groupId = quizSubject.value;
   const discipline = quizDiscipline.value;
   const system = quizSystem.value;
+  const topic = quizTopic.value.trim().toLowerCase();
   const questions = SUBJECTS
     .filter(subject => !groupId || subject.id === groupId)
     .flatMap(subject => subject.questions)
-    .filter(question => (!discipline || question.discipline === discipline) && (!system || question.system === system));
+    .filter(question => (!discipline || question.disciplines.includes(discipline)) && (!system || question.system === system)
+      && (!topic || question.topic.toLowerCase().includes(topic)));
   const seen = new Set();
   return questions.filter(question => {
     if(seen.has(question.family))return false;
@@ -83,13 +87,13 @@ function updateQuizFacets(){
   const groupId = quizSubject.value;
   const questions = SUBJECTS.filter(subject => !groupId || subject.id === groupId).flatMap(subject => subject.questions);
   const oldDiscipline = quizDiscipline.value;
-  const disciplineOptions = [...new Set(questions.map(question => question.discipline).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+  const disciplineOptions = [...new Set(questions.flatMap(question => question.disciplines).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   quizDiscipline.replaceChildren(new Option('All disciplines', ''), ...disciplineOptions.map(name => new Option(name,name)));
   if(disciplineOptions.includes(oldDiscipline))quizDiscipline.value=oldDiscipline;
   const oldSystem = quizSystem.value;
-  const systemQuestions = questions.filter(question => !quizDiscipline.value || question.discipline === quizDiscipline.value);
+  const systemQuestions = questions.filter(question => !quizDiscipline.value || question.disciplines.includes(quizDiscipline.value));
   const systemOptions = [...new Set(systemQuestions.map(question => question.system).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-  quizSystem.replaceChildren(new Option('All systems', ''), ...systemOptions.map(name => new Option(name,name)));
+  quizSystem.replaceChildren(new Option('All systems', ''), ...systemOptions.map(code => new Option(quizSystemNames[code] || code, code)));
   if(systemOptions.includes(oldSystem))quizSystem.value=oldSystem;
 }
 
@@ -117,6 +121,7 @@ function renderSavedQuizzes(){
 quizSubject.addEventListener('change',()=>{updateQuizFacets();updateQuizPool()});
 quizDiscipline.addEventListener('change',()=>{updateQuizFacets();updateQuizPool()});
 quizSystem.addEventListener('change',updateQuizPool);
+quizTopic.addEventListener('input',updateQuizPool);
 quizForm.addEventListener('submit',event => {
   event.preventDefault();
   if(!bankReady)return;
@@ -130,11 +135,11 @@ quizForm.addEventListener('submit',event => {
     [pool[i],pool[j]] = [pool[j],pool[i]];
   }
   const id = `quiz-${crypto.randomUUID()}`;
-  const labels = [quizSubject.selectedOptions[0]?.textContent, quizDiscipline.value, quizSystem.value].filter((value,index)=>value && (index===0 ? quizSubject.value : true));
-  const name = labels.length ? `${labels.join(' · ')} quiz` : 'All subjects quiz';
+  const labels = [quizSubject.selectedOptions[0]?.textContent, quizDiscipline.value, quizSystem.selectedOptions[0]?.textContent && quizSystem.value ? quizSystem.selectedOptions[0].textContent : "", quizTopic.value.trim()].filter((value,index)=>value && (index===0 ? quizSubject.value : true));
+  const name = labels.length ? `${labels.join(' · ')} quiz` : 'All exam groups quiz';
   P.quizSets = {
     ...quizSets(),
-    [id]:{subjectId:quizSubject.value || null, discipline:quizDiscipline.value || null, system:quizSystem.value || null, name, questionIds:pool.slice(0,count).map(q => q.id), createdAt:Date.now()}
+    [id]:{subjectId:quizSubject.value || null, discipline:quizDiscipline.value || null, system:quizSystem.value || null, topic:quizTopic.value.trim() || null, name, questionIds:pool.slice(0,count).map(q => q.id), createdAt:Date.now()}
   };
   save();
   location.hash = `#/s/${id}`;
@@ -473,8 +478,9 @@ async function initializeQuestionBank(){
   try{
     const bank=await loadQuestionBank();
     SUBJECTS=bank.subjects;
+    quizSystemNames=bank.systemNames;
     QUESTION_BY_ID=new Map(SUBJECTS.flatMap(subject=>subject.questions).map(question=>[question.id,question]));
-    quizSubject.replaceChildren(new Option('All subject groups',''), ...SUBJECTS.map(subject => new Option(subject.name,subject.id)));
+    quizSubject.replaceChildren(new Option('All exam groups',''), ...SUBJECTS.map(subject => new Option(subject.name,subject.id)));
     updateQuizFacets();
     bankReady=true;
     document.querySelector('main').setAttribute('aria-busy','false');

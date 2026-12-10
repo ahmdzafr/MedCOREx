@@ -1,14 +1,14 @@
-{"id": "MEDGEN4P", "layers": {"concept": "Sympathetic denervation weakens the pupillary dilator and Müller muscle and interrupts sweating, explaining the Horner triad."}}
-{"id": "MEDGEN50", "layers": {"concept": "Meningococcus: gram-negative diplococci in CSF; pneumococcus is gram-POSITIVE diplococci - the classic swap"}}
-{"id": "MEDGEN6E", "layers": {"concept": "The thyroglossal tract runs from the tongue base and passes near the hyoid. A remnant cyst can rise when those structures move."}}
-{"id": "MEDGEN6W", "layers": {"concept": "Cerebellar tremor is intention-type; resting tremor is basal-ganglia"}}
-{"id": "MEDGEN73", "layers": {"concept": "Pyridoxine counters isoniazid-related disruption of vitamin B6 metabolism and can reduce neuropathy risk."}}
-{"id": "MEDGEN81", "layers": {"concept": "Antibodies persist after clearance - the PCR confirms active viraemia"}}
-{"id": "MEDGEN83", "layers": {"concept": "Lactase deficiency: undigested lactose fermented by colonic bacteria -> gas, bloating, osmotic diarrhoea"}}
-{"id": "MEDGEN8B", "layers": {"concept": "Arrange the 7 numbers in ascending order: 2, 9, 10, 14, 15, 18, 72. Median = middle value = 4th number = 14. The extreme value (72) is an outlier that shifts the mean but does not affect the median."}}
-{"id": "MEDGEN8Z", "layers": {"concept": "Albumin: the most abundant plasma protein with the greatest oncotic contribution"}}
-{"id": "MEDGENAC", "layers": {"concept": "Stress incontinence occurs when a sudden rise in abdominal pressure overcomes urethral closure, as during coughing or lifting."}}
-{"id": "MEDGENBC", "layers": {"concept": "Dysdiadochokinesia: inability to perform rapid alternating movements - a cerebellar sign"}}
+{"id": "MEDEYE4P", "layers": {"concept": "Sympathetic denervation weakens the pupillary dilator and Müller muscle and interrupts sweating, explaining the Horner triad."}}
+{"id": "MEDCNS50", "layers": {"concept": "Meningococcus: gram-negative diplococci in CSF; pneumococcus is gram-POSITIVE diplococci - the classic swap"}}
+{"id": "MEDEND6E", "layers": {"concept": "The thyroglossal tract runs from the tongue base and passes near the hyoid. A remnant cyst can rise when those structures move."}}
+{"id": "MEDCNS6W", "layers": {"concept": "Cerebellar tremor is intention-type; resting tremor is basal-ganglia"}}
+{"id": "MEDINF73", "layers": {"concept": "Pyridoxine counters isoniazid-related disruption of vitamin B6 metabolism and can reduce neuropathy risk."}}
+{"id": "MEDINF81", "layers": {"concept": "Antibodies persist after clearance - the PCR confirms active viraemia"}}
+{"id": "MEDGIT83", "layers": {"concept": "Lactase deficiency: undigested lactose fermented by colonic bacteria -> gas, bloating, osmotic diarrhoea"}}
+{"id": "MEDBST8B", "layers": {"concept": "Arrange the 7 numbers in ascending order: 2, 9, 10, 14, 15, 18, 72. Median = middle value = 4th number = 14. The extreme value (72) is an outlier that shifts the mean but does not affect the median."}}
+{"id": "MEDHEM8Z", "layers": {"concept": "Albumin: the most abundant plasma protein with the greatest oncotic contribution"}}
+{"id": "MEDRENAC", "layers": {"concept": "Stress incontinence occurs when a sudden rise in abdominal pressure overcomes urethral closure, as during coughing or lifting."}}
+{"id": "MEDCNSBC", "layers": {"concept": "Dysdiadochokinesia: inability to perform rapid alternating movements - a cerebellar sign"}}
 {"id": "MEDGIT07", "layers": {"concept": "IBS is a disorder of gut–brain interaction. Recurrent abdominal pain linked to defecation and altered stool form or frequency is its clinical pattern."}}
 {"id": "MEDGIT0N", "layers": {"concept": "Achalasia: LOS fails to relax + absent peristalsis - bird-beak on barium"}}
 {"id": "MEDGIT0Q", "layers": {"concept": "Carcinoma: irregular stricture with shouldering; achalasia is smooth bird-beak; spasm is corkscrew"}}

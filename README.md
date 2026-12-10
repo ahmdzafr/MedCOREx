@@ -41,6 +41,8 @@ npx wrangler login
 npx wrangler pages dev .
 ```
 
+For the question bank, solver, quiz builder, mock apps, and how to carry them into the next site, see [`NEXT-SITE-RESOURCES.md`](NEXT-SITE-RESOURCES.md).
+
 The configured Pages output directory is the repository root. Authenticated routes require suitable local D1 schemas and bindings; production schemas and data are not automatically copied into local development. Keep credentials and session cookies out of source control.
 
 ## Question-bank maintenance

@@ -1,0 +1,56 @@
+name: Review MCQ concept echoes
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcq-concept-echo-review
+  cancel-in-progress: false
+
+jobs:
+  review-concepts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the bank
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install reviewed concept replacements
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download mcq-concept-reviews --repo "${GITHUB_REPOSITORY}" --pattern "concepts-reviewed.jsonl" --dir /tmp/concept-reviews
+          mkdir -p bank/fills
+          cp /tmp/concept-reviews/concepts-reviewed.jsonl bank/fills/concept-echoes-reviewed.jsonl
+
+      - name: Replace exact answer echoes
+        run: node bank/tools/replace-concept-echoes.mjs
+
+      - name: Rebuild bank views
+        run: node bank/tools/build-views.mjs
+
+      - name: Verify the bank
+        run: node bank/tools/verify.mjs all
+
+      - name: Commit reviewed concepts
+        run: |
+          if git diff --quiet -- bank/questions.jsonl bank/complete.jsonl bank/practice bank/MANIFEST.md; then
+            echo "No concept echoes from the reviewed replacement set remain."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bank/questions.jsonl bank/complete.jsonl bank/practice bank/MANIFEST.md
+          git commit -m "fix(bank): replace reviewed answer-echo concepts"
+          git push origin HEAD:main

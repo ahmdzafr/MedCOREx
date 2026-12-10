@@ -1,4 +1,4 @@
-// bank/tools/build-canonical.mjs — frozen source + discriminator map -> bank/questions.jsonl
+// bank/tools/build-canonical.mjs — source baseline + discriminator map -> bank/questions.jsonl
 // Reads each source record verbatim, adds exactly four derived fields, writes JSONL.
 import fs from 'node:fs';
 import { PATHS, LIVE_FIVE, filled, norm } from './lib.mjs';

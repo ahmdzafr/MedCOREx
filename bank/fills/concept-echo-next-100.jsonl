@@ -1,100 +1,100 @@
-{"id": "PTHGEN0S", "layers": {"concept": "Marjolin ulcer is squamous cell carcinoma arising in a chronic wound or burn scar, often decades after injury."}}
-{"id": "CMMGEN1R", "layers": {"concept": "Random allocation, a placebo control, and blinding of participants and investigators describe a double-blind randomized controlled trial."}}
+{"id": "PTHSKN0S", "layers": {"concept": "Marjolin ulcer is squamous cell carcinoma arising in a chronic wound or burn scar, often decades after injury."}}
+{"id": "CMMBST1R", "layers": {"concept": "Random allocation, a placebo control, and blinding of participants and investigators describe a double-blind randomized controlled trial."}}
 {"id": "PHMCNS1R", "layers": {"concept": "Haloperidol blocks dopamine D2 receptors in the nigrostriatal pathway, causing drug-induced parkinsonism."}}
-{"id": "PTHGEN0U", "layers": {"concept": "Breast triple assessment uses clinical examination, imaging, and tissue diagnosis; the third component establishes histology."}}
-{"id": "ANTGEN0A", "layers": {"concept": "Sicca symptoms with parotid enlargement and anti-Ro/SSA or anti-La/SSB antibodies support primary Sjögren syndrome."}}
+{"id": "PTHBRST0U", "layers": {"concept": "Breast triple assessment uses clinical examination, imaging, and tissue diagnosis; the third component establishes histology."}}
+{"id": "ANTMSK1W", "layers": {"concept": "Sicca symptoms with parotid enlargement and anti-Ro/SSA or anti-La/SSB antibodies support primary Sjögren syndrome."}}
 {"id": "PHMCNS1S", "layers": {"concept": "Enteral nimodipine after aneurysmal subarachnoid hemorrhage lowers the risk of delayed cerebral ischemia."}}
 {"id": "PHYEND0O", "layers": {"concept": "Fasting and hypoglycemia stimulate growth hormone secretion through hypothalamic GHRH and reduced somatostatin restraint."}}
-{"id": "ANTGEN0B", "layers": {"concept": "The femoral triangle contains the nerve, artery, vein, femoral canal, and lymphatics from lateral to medial."}}
-{"id": "CMMGEN1T", "layers": {"concept": "Rejecting a true null hypothesis is a Type I error, also called an alpha error."}}
-{"id": "PHYGEN01", "layers": {"concept": "Winter’s formula estimates expected PaCO₂ in metabolic acidosis: 1.5 × bicarbonate + 8, with a margin of about 2 mmHg."}}
-{"id": "PTHGEN0W", "layers": {"concept": "Granulomatous inflammation may be caseating, as in tuberculosis, or noncaseating, as in sarcoidosis; clinical context distinguishes causes."}}
-{"id": "ANTGEN0C", "layers": {"concept": "A lower-trunk C8–T1 plexus injury can produce hand weakness with Horner syndrome if nearby sympathetic fibers are involved."}}
-{"id": "PTHGEN0X", "layers": {"concept": "Acute inflammation is rapid and neutrophil-rich; chronic inflammation features mononuclear cells, tissue destruction, and repair."}}
-{"id": "PTHGEN0Y", "layers": {"concept": "For early breast cancer with a clinically negative axilla, sentinel node biopsy stages nodal spread while limiting morbidity."}}
-{"id": "CMMGEN1W", "layers": {"concept": "A cohort follows exposed and unexposed groups forward to compare incidence; relative risk is the usual association measure."}}
-{"id": "ANTGEN0F", "layers": {"concept": "The axillary nerve supplies deltoid and teres minor and sensation over the upper lateral arm."}}
-{"id": "PTHGEN10", "layers": {"concept": "Type II hypersensitivity is antibody-mediated injury to cell-surface or matrix targets, as in Goodpasture disease and myasthenia gravis."}}
-{"id": "ANTGEN0G", "layers": {"concept": "The femoral sheath encloses the femoral artery, vein, and canal; the femoral nerve lies outside it."}}
-{"id": "CMMGEN1Y", "layers": {"concept": "Lowering a screening threshold catches more true cases but also more false positives, increasing sensitivity and reducing specificity."}}
-{"id": "PTHGEN11", "layers": {"concept": "An HSIL cervical cytology result warrants prompt colposcopy with directed biopsy to assess the underlying lesion."}}
-{"id": "PHYGEN07", "layers": {"concept": "After splenectomy, reduced platelet sequestration can produce reactive thrombocytosis."}}
-{"id": "PTHGEN12", "layers": {"concept": "Full-thickness epithelial dysplasia without basement-membrane invasion is carcinoma in situ."}}
-{"id": "ANTGEN0I", "layers": {"concept": "The parotid gland contains facial nerve branches, the external carotid artery, and the retromandibular vein."}}
+{"id": "ANTMSK1X", "layers": {"concept": "The femoral triangle contains the nerve, artery, vein, femoral canal, and lymphatics from lateral to medial."}}
+{"id": "CMMBST1T", "layers": {"concept": "Rejecting a true null hypothesis is a Type I error, also called an alpha error."}}
+{"id": "PHYEND0Q", "layers": {"concept": "Winter’s formula estimates expected PaCO₂ in metabolic acidosis: 1.5 × bicarbonate + 8, with a margin of about 2 mmHg."}}
+{"id": "PTHRSP0W", "layers": {"concept": "Granulomatous inflammation may be caseating, as in tuberculosis, or noncaseating, as in sarcoidosis; clinical context distinguishes causes."}}
+{"id": "ANTCNS0T", "layers": {"concept": "A lower-trunk C8–T1 plexus injury can produce hand weakness with Horner syndrome if nearby sympathetic fibers are involved."}}
+{"id": "PTHHEM0X", "layers": {"concept": "Acute inflammation is rapid and neutrophil-rich; chronic inflammation features mononuclear cells, tissue destruction, and repair."}}
+{"id": "PTHBRST0Y", "layers": {"concept": "For early breast cancer with a clinically negative axilla, sentinel node biopsy stages nodal spread while limiting morbidity."}}
+{"id": "CMMBST1W", "layers": {"concept": "A cohort follows exposed and unexposed groups forward to compare incidence; relative risk is the usual association measure."}}
+{"id": "ANTMSK22", "layers": {"concept": "The axillary nerve supplies deltoid and teres minor and sensation over the upper lateral arm."}}
+{"id": "PTHIMM10", "layers": {"concept": "Type II hypersensitivity is antibody-mediated injury to cell-surface or matrix targets, as in Goodpasture disease and myasthenia gravis."}}
+{"id": "ANTMSK25", "layers": {"concept": "The femoral sheath encloses the femoral artery, vein, and canal; the femoral nerve lies outside it."}}
+{"id": "CMMBST1Y", "layers": {"concept": "Lowering a screening threshold catches more true cases but also more false positives, increasing sensitivity and reducing specificity."}}
+{"id": "PTHREP11", "layers": {"concept": "An HSIL cervical cytology result warrants prompt colposcopy with directed biopsy to assess the underlying lesion."}}
+{"id": "PHYHEM07", "layers": {"concept": "After splenectomy, reduced platelet sequestration can produce reactive thrombocytosis."}}
+{"id": "PTHGIT1F", "layers": {"concept": "Full-thickness epithelial dysplasia without basement-membrane invasion is carcinoma in situ."}}
+{"id": "ANTENT0I", "layers": {"concept": "The parotid gland contains facial nerve branches, the external carotid artery, and the retromandibular vein."}}
 {"id": "PHMCVS04", "layers": {"concept": "Number needed to harm is the reciprocal of absolute risk increase: 1/(0.035 − 0.015) = 50."}}
 {"id": "PHMCVS05", "layers": {"concept": "Metformin is contraindicated when eGFR is below 30 mL/min/1.73 m² because accumulation increases lactic-acidosis risk."}}
-{"id": "PTHGEN14", "layers": {"concept": "Noncaseating granulomas with bilateral hilar lymphadenopathy and Schaumann bodies support sarcoidosis."}}
-{"id": "PTHGEN15", "layers": {"concept": "Invasive carcinoma of no special type, historically called invasive ductal carcinoma, is the most common breast cancer subtype."}}
-{"id": "ANTGEN0L", "layers": {"concept": "A distal median nerve lesion can spare thenar eminence sensation because the palmar cutaneous branch leaves proximal to the carpal tunnel."}}
-{"id": "ANTGEN0M", "layers": {"concept": "After wrist-level median nerve repair, axonal regrowth near 1 mm daily makes thenar motor recovery a months-long process."}}
+{"id": "PTHHEM14", "layers": {"concept": "Noncaseating granulomas with bilateral hilar lymphadenopathy and Schaumann bodies support sarcoidosis."}}
+{"id": "PTHBRST15", "layers": {"concept": "Invasive carcinoma of no special type, historically called invasive ductal carcinoma, is the most common breast cancer subtype."}}
+{"id": "ANTMSK27", "layers": {"concept": "A distal median nerve lesion can spare thenar eminence sensation because the palmar cutaneous branch leaves proximal to the carpal tunnel."}}
+{"id": "ANTMSK28", "layers": {"concept": "After wrist-level median nerve repair, axonal regrowth near 1 mm daily makes thenar motor recovery a months-long process."}}
 {"id": "PHMCVS08", "layers": {"concept": "Naloxone reverses opioid-mediated respiratory depression; support ventilation while titrating it to adequate breathing."}}
-{"id": "PHYGEN0C", "layers": {"concept": "Regular aerobic activity lowers venous stasis and helps reduce DVT risk."}}
-{"id": "PTHGEN17", "layers": {"concept": "Benign tumors are usually well differentiated and remain localized; malignant tumors can invade and metastasize."}}
-{"id": "ANTGEN0N", "layers": {"concept": "Right face-arm weakness with nonfluent aphasia and left gaze preference localizes to the dominant left middle cerebral artery territory."}}
+{"id": "PHYCVS10", "layers": {"concept": "Regular aerobic activity lowers venous stasis and helps reduce DVT risk."}}
+{"id": "PTHGIT1G", "layers": {"concept": "Benign tumors are usually well differentiated and remain localized; malignant tumors can invade and metastasize."}}
+{"id": "ANTCNS10", "layers": {"concept": "Right face-arm weakness with nonfluent aphasia and left gaze preference localizes to the dominant left middle cerebral artery territory."}}
 {"id": "BCHGIT0G", "layers": {"concept": "Strangulated bowel becomes ischemic, forcing anaerobic metabolism and lactate production that contributes to metabolic acidosis."}}
-{"id": "PTHGEN19", "layers": {"concept": "Neutrophils predominate early in acute inflammation, including a wound sampled around 24 hours after injury."}}
+{"id": "PTHHEM19", "layers": {"concept": "Neutrophils predominate early in acute inflammation, including a wound sampled around 24 hours after injury."}}
 {"id": "BCHGIT0H", "layers": {"concept": "Metronidazole may cause a disulfiram-like reaction after alcohol exposure, with flushing, nausea, vomiting, and palpitations."}}
 {"id": "PHMCVS0B", "layers": {"concept": "ACE inhibitors reduce efferent arteriolar tone and intraglomerular pressure, lowering proteinuria and slowing diabetic kidney disease."}}
-{"id": "PTHGEN1A", "layers": {"concept": "A rapidly enlarging, lobulated, mobile breast mass with leaf-like stromal architecture suggests a phyllodes tumor."}}
+{"id": "PTHBRST1A", "layers": {"concept": "A rapidly enlarging, lobulated, mobile breast mass with leaf-like stromal architecture suggests a phyllodes tumor."}}
 {"id": "BCHGIT0I", "layers": {"concept": "Edema, hypoalbuminemia, flaky skin, hair changes, and preserved subcutaneous fat are characteristic of kwashiorkor."}}
-{"id": "PTHGEN1B", "layers": {"concept": "Healing skin has only about 10% of normal tensile strength after one week, so early wounds remain mechanically weak."}}
-{"id": "ANTGEN0R", "layers": {"concept": "Loss of dorsiflexion and eversion with preserved inversion after compression localizes to the common peroneal nerve."}}
+{"id": "PTHSKN1B", "layers": {"concept": "Healing skin has only about 10% of normal tensile strength after one week, so early wounds remain mechanically weak."}}
+{"id": "ANTMSK2B", "layers": {"concept": "Loss of dorsiflexion and eversion with preserved inversion after compression localizes to the common peroneal nerve."}}
 {"id": "PHMCVS0E", "layers": {"concept": "Tricyclic toxicity widens QRS through cardiac sodium-channel blockade; IV sodium bicarbonate is the immediate treatment."}}
-{"id": "PTHGEN1D", "layers": {"concept": "A Marjolin ulcer is an aggressive squamous carcinoma in a chronic scar and requires wide oncologic excision with clear margins."}}
-{"id": "ANTGEN0T", "layers": {"concept": "Difficulty initiating shoulder abduction with preserved lateral-shoulder sensation points to supraspinatus or suprascapular nerve dysfunction."}}
+{"id": "PTHSKN1D", "layers": {"concept": "A Marjolin ulcer is an aggressive squamous carcinoma in a chronic scar and requires wide oncologic excision with clear margins."}}
+{"id": "ANTMSK2C", "layers": {"concept": "Difficulty initiating shoulder abduction with preserved lateral-shoulder sensation points to supraspinatus or suprascapular nerve dysfunction."}}
 {"id": "BCHHEM02", "layers": {"concept": "Macrocytosis, hypersegmented neutrophils, glossitis, and developmental regression in a young child suggest vitamin B12 deficiency."}}
-{"id": "PHYGEN0J", "layers": {"concept": "Rebound tenderness reflects abrupt movement of inflamed parietal peritoneum when pressure is suddenly released."}}
-{"id": "ANTGEN0U", "layers": {"concept": "A lumbar puncture needle passes through skin, supraspinous and interspinous ligaments, ligamentum flavum, then dura and arachnoid."}}
-{"id": "CMMGEN2C", "layers": {"concept": "Household contacts who develop cases after exposure to an index case contribute to the secondary attack rate."}}
-{"id": "PHYGEN0K", "layers": {"concept": "Chronic exertional compartment syndrome causes predictable exercise-related pain that settles with rest, unlike acute compartment syndrome."}}
-{"id": "ANTGEN0V", "layers": {"concept": "Compression of the radial nerve in the spiral groove causes wrist drop; neurapraxia often improves over days to weeks."}}
+{"id": "PHYGIT0J", "layers": {"concept": "Rebound tenderness reflects abrupt movement of inflamed parietal peritoneum when pressure is suddenly released."}}
+{"id": "ANTMSK2D", "layers": {"concept": "A lumbar puncture needle passes through skin, supraspinous and interspinous ligaments, ligamentum flavum, then dura and arachnoid."}}
+{"id": "CMMBST2C", "layers": {"concept": "Household contacts who develop cases after exposure to an index case contribute to the secondary attack rate."}}
+{"id": "PHYMSK0K", "layers": {"concept": "Chronic exertional compartment syndrome causes predictable exercise-related pain that settles with rest, unlike acute compartment syndrome."}}
+{"id": "ANTCNS0V", "layers": {"concept": "Compression of the radial nerve in the spiral groove causes wrist drop; neurapraxia often improves over days to weeks."}}
 {"id": "PHMCVS0H", "layers": {"concept": "Stable angina without high-risk features is initially managed with guideline-directed medical therapy and risk-factor control."}}
-{"id": "ANTGEN0W", "layers": {"concept": "Waiter’s-tip posture after shoulder dystocia indicates an upper-trunk C5–C6 injury, or Erb palsy."}}
+{"id": "ANTCNS0W", "layers": {"concept": "Waiter’s-tip posture after shoulder dystocia indicates an upper-trunk C5–C6 injury, or Erb palsy."}}
 {"id": "PHMCVS0I", "layers": {"concept": "Anterior STEMI requires immediate reperfusion, preferably primary PCI when it can be delivered promptly."}}
 {"id": "BCHHEM06", "layers": {"concept": "Late vitamin K deficiency bleeding can cause intracranial hemorrhage in an exclusively breastfed infant without birth prophylaxis."}}
-{"id": "ANTGEN0Z", "layers": {"concept": "Early appendiceal visceral pain is diffuse; parietal peritoneal irritation later makes it sharp and localized to the right lower quadrant."}}
+{"id": "ANTGIT0Z", "layers": {"concept": "Early appendiceal visceral pain is diffuse; parietal peritoneal irritation later makes it sharp and localized to the right lower quadrant."}}
 {"id": "PHMCVS0L", "layers": {"concept": "Propranolol controls adrenergic symptoms and ventricular rate in atrial fibrillation due to thyrotoxicosis."}}
 {"id": "PHMCVS0M", "layers": {"concept": "Drug adverse effects can be addressed by switching ACE inhibitor to an ARB, reducing sulfonylurea and beta-blocker doses, and preserving indicated therapies."}}
-{"id": "CMMGEN2J", "layers": {"concept": "When prevalence is low, even a fairly specific screening test can yield many more false than true positives, lowering positive predictive value."}}
-{"id": "ANTGEN12", "layers": {"concept": "The parotid bed contains the facial nerve branching within the gland, the external carotid artery, and the retromandibular vein."}}
-{"id": "CMMGEN2K", "layers": {"concept": "Selecting participants by outcome and then reviewing prior exposures is a case-control design."}}
+{"id": "CMMBST2J", "layers": {"concept": "When prevalence is low, even a fairly specific screening test can yield many more false than true positives, lowering positive predictive value."}}
+{"id": "ANTENT12", "layers": {"concept": "The parotid bed contains the facial nerve branching within the gland, the external carotid artery, and the retromandibular vein."}}
+{"id": "CMMBST2K", "layers": {"concept": "Selecting participants by outcome and then reviewing prior exposures is a case-control design."}}
 {"id": "PHMCVS0O", "layers": {"concept": "In acute aortic dissection, give an IV beta-blocker first to reduce heart rate and aortic shear before adding a vasodilator."}}
-{"id": "ANTGEN14", "layers": {"concept": "Cholesteatoma can erode the lateral semicircular canal and facial canal, causing vertigo and ipsilateral facial weakness."}}
-{"id": "CMMGEN2M", "layers": {"concept": "D-dimer is a fibrin-degradation product used with clinical probability to help rule out venous thromboembolism."}}
+{"id": "ANTENT14", "layers": {"concept": "Cholesteatoma can erode the lateral semicircular canal and facial canal, causing vertigo and ipsilateral facial weakness."}}
+{"id": "CMMCVS2M", "layers": {"concept": "D-dimer is a fibrin-degradation product used with clinical probability to help rule out venous thromboembolism."}}
 {"id": "PHMCVS0Q", "layers": {"concept": "Amlodipine is an effective first-line antihypertensive and is less likely to worsen fatigue or depressive symptoms."}}
 {"id": "PHMCVS0R", "layers": {"concept": "An initial creatinine rise up to about 30% after starting an ACE inhibitor can be acceptable if it stabilizes and potassium remains safe."}}
-{"id": "PTHGEN1Q", "layers": {"concept": "Metastatic prostate adenocarcinoma is treated initially with androgen deprivation, often combined with additional systemic therapy."}}
+{"id": "PTHREN1Q", "layers": {"concept": "Metastatic prostate adenocarcinoma is treated initially with androgen deprivation, often combined with additional systemic therapy."}}
 {"id": "PHMCVS0S", "layers": {"concept": "QRS widening after amitriptyline overdose signals sodium-channel blockade and calls for IV sodium bicarbonate."}}
-{"id": "CMMGEN2P", "layers": {"concept": "Sensitivity is true positives divided by all people with disease: 80/(80+10) = 88.9%."}}
-{"id": "PHYGEN0X", "layers": {"concept": "The thick ascending limb reabsorbs sodium, potassium, and chloride through the NKCC2 cotransporter, blocked by loop diuretics."}}
+{"id": "CMMBST2P", "layers": {"concept": "Sensitivity is true positives divided by all people with disease: 80/(80+10) = 88.9%."}}
+{"id": "PHYREN0X", "layers": {"concept": "The thick ascending limb reabsorbs sodium, potassium, and chloride through the NKCC2 cotransporter, blocked by loop diuretics."}}
 {"id": "PHMCVS0U", "layers": {"concept": "Bupivacaine is more lipid-soluble and dissociates slowly from cardiac sodium channels, prolonging conduction blockade and cardiotoxicity."}}
-{"id": "PTHGEN1T", "layers": {"concept": "Granular mesangial IgA deposition on immunofluorescence is characteristic of IgA nephropathy."}}
-{"id": "PTHGEN1U", "layers": {"concept": "Myofibroblasts contract the wound and draw its edges together during secondary-intention healing."}}
-{"id": "PHYGEN10", "layers": {"concept": "Pulmonary embolism creates ventilated but underperfused alveoli, increasing dead space; a true shunt is perfused but unventilated tissue."}}
-{"id": "PTHGEN1W", "layers": {"concept": "Medullary breast carcinoma often has a pushing border and dense lymphocytic infiltrate, despite a triple-negative phenotype."}}
+{"id": "PTHREN1T", "layers": {"concept": "Granular mesangial IgA deposition on immunofluorescence is characteristic of IgA nephropathy."}}
+{"id": "PTHPTH1U", "layers": {"concept": "Myofibroblasts contract the wound and draw its edges together during secondary-intention healing."}}
+{"id": "PHYRSP10", "layers": {"concept": "Pulmonary embolism creates ventilated but underperfused alveoli, increasing dead space; a true shunt is perfused but unventilated tissue."}}
+{"id": "PTHBRST1W", "layers": {"concept": "Medullary breast carcinoma often has a pushing border and dense lymphocytic infiltrate, despite a triple-negative phenotype."}}
 {"id": "PHMCVS0Y", "layers": {"concept": "Start foundational HFrEF therapy, including an ACE inhibitor or ARNI, evidence-based beta-blocker, MRA, and SGLT2 inhibitor as tolerated."}}
-{"id": "PTHGEN1X", "layers": {"concept": "Postmenopausal bleeding with an endometrial stripe above the usual threshold requires endometrial sampling to exclude malignancy."}}
-{"id": "ANTGEN1D", "layers": {"concept": "Cheek and upper-lip numbness maps to maxillary nerve V2; diplopia suggests extension toward the orbit or skull base."}}
-{"id": "CMMGEN2W", "layers": {"concept": "After securing the airway in epiglottitis, continue close monitoring and IV antibiotics such as ceftriaxone."}}
+{"id": "PTHREP1X", "layers": {"concept": "Postmenopausal bleeding with an endometrial stripe above the usual threshold requires endometrial sampling to exclude malignancy."}}
+{"id": "ANTEYE1D", "layers": {"concept": "Cheek and upper-lip numbness maps to maxillary nerve V2; diplopia suggests extension toward the orbit or skull base."}}
+{"id": "CMMENT2W", "layers": {"concept": "After securing the airway in epiglottitis, continue close monitoring and IV antibiotics such as ceftriaxone."}}
 {"id": "PHMCVS10", "layers": {"concept": "Beta-blockade should precede vasodilation in aortic dissection to reduce heart rate, contractility, and aortic wall shear."}}
-{"id": "PTHGEN20", "layers": {"concept": "Microscopic polyangiitis typically lacks destructive upper-airway disease, which is a prominent clue for granulomatosis with polyangiitis."}}
-{"id": "PTHGEN21", "layers": {"concept": "Burkitt lymphoma commonly has a t(8;14) rearrangement that places MYC under immunoglobulin heavy-chain regulatory control."}}
+{"id": "PTHENT20", "layers": {"concept": "Microscopic polyangiitis typically lacks destructive upper-airway disease, which is a prominent clue for granulomatosis with polyangiitis."}}
+{"id": "PTHHEM21", "layers": {"concept": "Burkitt lymphoma commonly has a t(8;14) rearrangement that places MYC under immunoglobulin heavy-chain regulatory control."}}
 {"id": "PHMCVS13", "layers": {"concept": "IVIG plus aspirin in acute Kawasaki disease reduces the risk of coronary artery aneurysms."}}
-{"id": "ANTGEN1I", "layers": {"concept": "The radial nerve, rather than the ulnar nerve, is the usual nerve lying in the cubital fossa."}}
-{"id": "PTHGEN23", "layers": {"concept": "Apoptosis is programmed cell death with membrane integrity maintained early and little surrounding inflammation."}}
-{"id": "ANTGEN1K", "layers": {"concept": "A C8–T1 root avulsion can cause claw hand and Horner syndrome and has a poor prognosis for spontaneous recovery."}}
-{"id": "ANTGEN1M", "layers": {"concept": "The diaphragm’s major openings are T8 for the IVC, T10 for the esophagus, and T12 for the aorta."}}
+{"id": "ANTMSK2W", "layers": {"concept": "The radial nerve, rather than the ulnar nerve, is the usual nerve lying in the cubital fossa."}}
+{"id": "PTHGIT23", "layers": {"concept": "Apoptosis is programmed cell death with membrane integrity maintained early and little surrounding inflammation."}}
+{"id": "ANTCNS1K", "layers": {"concept": "A C8–T1 root avulsion can cause claw hand and Horner syndrome and has a poor prognosis for spontaneous recovery."}}
+{"id": "ANTRSP1M", "layers": {"concept": "The diaphragm’s major openings are T8 for the IVC, T10 for the esophagus, and T12 for the aorta."}}
 {"id": "PHMCVS18", "layers": {"concept": "Exercise stress testing is contraindicated in symptomatic severe aortic stenosis because fixed outflow obstruction risks syncope or sudden decompensation."}}
 {"id": "PHYGIT0C", "layers": {"concept": "Acidic gastric contents in the peritoneum inflame somatically innervated parietal peritoneum, producing severe localized pain and guarding."}}
 {"id": "PHMCVS19", "layers": {"concept": "HF with mildly reduced EF after MI is treated with evidence-based HFrEF therapies, including ACE inhibition and beta-blockade when tolerated."}}
 {"id": "PHMCVS1C", "layers": {"concept": "Adding an ACE inhibitor or ARNI and an MRA to an evidence-based beta-blocker provides established mortality benefit in HFrEF."}}
-{"id": "PTHGEN2B", "layers": {"concept": "DCIS consists of malignant ductal epithelial cells confined within an intact basement membrane, often forming cribriform structures."}}
+{"id": "PTHBRST2B", "layers": {"concept": "DCIS consists of malignant ductal epithelial cells confined within an intact basement membrane, often forming cribriform structures."}}
 {"id": "PHMCVS1E", "layers": {"concept": "Continue pregnancy-compatible labetalol; avoid ACE inhibitors, ARBs, and atenolol because of fetal risks."}}
-{"id": "PTHGEN2D", "layers": {"concept": "Koilocytosis is a cytopathic change caused by human papillomavirus infection in squamous epithelium."}}
-{"id": "ANTGEN1T", "layers": {"concept": "Waiter’s-tip posture reflects injury to the upper brachial plexus roots C5–C6."}}
-{"id": "ANTGEN1V", "layers": {"concept": "The long thoracic nerve supplies serratus anterior; injury causes medial scapular winging, especially on pushing against a wall."}}
+{"id": "PTHREP2D", "layers": {"concept": "Koilocytosis is a cytopathic change caused by human papillomavirus infection in squamous epithelium."}}
+{"id": "ANTCNS1T", "layers": {"concept": "Waiter’s-tip posture reflects injury to the upper brachial plexus roots C5–C6."}}
+{"id": "ANTMSK1V", "layers": {"concept": "The long thoracic nerve supplies serratus anterior; injury causes medial scapular winging, especially on pushing against a wall."}}
 {"id": "PHMCVS1H", "layers": {"concept": "HFpEF management includes diuresis for congestion, blood-pressure and comorbidity control, and an SGLT2 inhibitor when appropriate."}}
 {"id": "PHYREN05", "layers": {"concept": "Filtration fraction is GFR divided by renal plasma flow; typical values of 125/625 yield 20%."}}
-{"id": "ANTGEN1X", "layers": {"concept": "Erb palsy is an upper-trunk C5–C6 injury producing waiter’s-tip posture, usually without Horner syndrome."}}
+{"id": "ANTCNS1X", "layers": {"concept": "Erb palsy is an upper-trunk C5–C6 injury producing waiter’s-tip posture, usually without Horner syndrome."}}
 {"id": "PHMCVS1K", "layers": {"concept": "ACE inhibition reduces bradykinin breakdown, allowing it to accumulate and contribute to cough and angioedema."}}
 {"id": "PHYREN08", "layers": {"concept": "Raising glomerular capillary hydrostatic pressure increases the filtration force and can increase GFR."}}

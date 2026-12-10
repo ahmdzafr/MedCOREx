@@ -1,4 +1,4 @@
-{"id": "CMMGEN01", "layers": {"concept": "Attributable risk is the incidence difference between exposed and unexposed groups: 28 − 8 = 20 cases per 1,000 person-years."}}
+{"id": "CMMBST01", "layers": {"concept": "Attributable risk is the incidence difference between exposed and unexposed groups: 28 − 8 = 20 cases per 1,000 person-years."}}
 {"id": "PHMCNS01", "layers": {"concept": "Aneurysms near the optic chiasm can compress crossing nasal retinal fibers, causing loss of temporal visual fields in both eyes."}}
 {"id": "PHMCNS02", "layers": {"concept": "Guillain–Barré syndrome is treated with IV immunoglobulin or plasma exchange. Corticosteroids have not shown functional benefit."}}
 {"id": "ANTCNS03", "layers": {"concept": "A painful third-nerve palsy with a fixed dilated pupil suggests external compression of superficial parasympathetic fibers, often from a posterior communicating artery aneurysm."}}
@@ -8,33 +8,33 @@
 {"id": "BCHCVS03", "layers": {"concept": "Protein deficiency with edema, hypoalbuminemia, hair changes, and flaky-paint skin is the kwashiorkor pattern."}}
 {"id": "ANTCNS07", "layers": {"concept": "Muscle contraction begins with ATP hydrolysis cocking myosin, then calcium exposes actin sites before cross-bridge formation and the power stroke."}}
 {"id": "PHMCNS07", "layers": {"concept": "A convulsive seizure lasting over five minutes requires a benzodiazepine. Buccal midazolam works when IV access is unavailable."}}
-{"id": "CMMGEN09", "layers": {"concept": "Earlier diagnosis lengthens measured survival from diagnosis without delaying death, producing lead-time bias."}}
+{"id": "CMMBST09", "layers": {"concept": "Earlier diagnosis lengthens measured survival from diagnosis without delaying death, producing lead-time bias."}}
 {"id": "ANTCNS0B", "layers": {"concept": "The anterior communicating artery complex is the most common site of berry aneurysms in the circle of Willis."}}
 {"id": "PTHCVS01", "layers": {"concept": "Ischemic injury in myocardium causes coagulative necrosis, with cell outlines preserved despite loss of nuclei."}}
 {"id": "BCHEND07", "layers": {"concept": "Metformin lowers hepatic glucose production and improves insulin sensitivity without directly stimulating insulin release."}}
-{"id": "CMMGEN0E", "layers": {"concept": "Positive predictive value is true positives divided by all positive tests: 80/(80+100) = 44.4%."}}
-{"id": "FRMGEN0E", "layers": {"concept": "Freshwater aspiration can be absorbed into the circulation, diluting serum sodium and chloride."}}
-{"id": "CMMGEN0G", "layers": {"concept": "For a stable population with an uncommon disease, prevalence is approximately incidence multiplied by average disease duration."}}
+{"id": "CMMBST0E", "layers": {"concept": "Positive predictive value is true positives divided by all positive tests: 80/(80+100) = 44.4%."}}
+{"id": "FRMFOR0E", "layers": {"concept": "Freshwater aspiration can be absorbed into the circulation, diluting serum sodium and chloride."}}
+{"id": "CMMBST0G", "layers": {"concept": "For a stable population with an uncommon disease, prevalence is approximately incidence multiplied by average disease duration."}}
 {"id": "PTHEND04", "layers": {"concept": "Small-cell lung carcinoma is a neuroendocrine tumor that can produce ectopic hormones, especially ADH causing SIADH."}}
-{"id": "BCHGEN01", "layers": {"concept": "Rickets reflects defective mineralization of growing bone, producing deformity and elevated alkaline phosphatase."}}
+{"id": "BCHMSK02", "layers": {"concept": "Rickets reflects defective mineralization of growing bone, producing deformity and elevated alkaline phosphatase."}}
 {"id": "ANTCNS0J", "layers": {"concept": "The optic chiasm lies close to the anterior communicating artery and can be compressed by an aneurysm at that junction."}}
 {"id": "PHMCNS0J", "layers": {"concept": "When onset is unknown and last-known-well is beyond the usual thrombolysis window, exclude hemorrhage, give aspirin if eligible, and admit for stroke care."}}
-{"id": "CMMGEN0K", "layers": {"concept": "When an outcome is rare, the odds ratio approximates relative risk because odds and probabilities are similar."}}
+{"id": "CMMBST0K", "layers": {"concept": "When an outcome is rare, the odds ratio approximates relative risk because odds and probabilities are similar."}}
 {"id": "PTHEND07", "layers": {"concept": "Proliferating fibroblasts and granulation tissue indicate the proliferative phase of wound healing."}}
 {"id": "ANTCNS0L", "layers": {"concept": "A spinal cord hemisection interrupts ipsilateral corticospinal and dorsal-column pathways while affecting contralateral pain and temperature fibers."}}
-{"id": "CMMGEN0L", "layers": {"concept": "Severe cholera causes rapid fluid loss. Immediate oral or IV rehydration is the priority, with an appropriate antibiotic as adjunctive care."}}
-{"id": "FRMGEN0L", "layers": {"concept": "A minor's consent should be obtained from the legally authorized guardian, with the discussion and signature documented."}}
+{"id": "CMMGIT0L", "layers": {"concept": "Severe cholera causes rapid fluid loss. Immediate oral or IV rehydration is the priority, with an appropriate antibiotic as adjunctive care."}}
+{"id": "FRMFOR0L", "layers": {"concept": "A minor's consent should be obtained from the legally authorized guardian, with the discussion and signature documented."}}
 {"id": "PHMCNS0M", "layers": {"concept": "A resolved focal deficit can represent a high-risk TIA. Arrange urgent specialist assessment and antiplatelet therapy after hemorrhage is excluded."}}
 {"id": "PHYCVS0F", "layers": {"concept": "Cold clammy skin, raised JVP, pulmonary crackles, and hypotension after MI indicate pump failure requiring urgent reperfusion and carefully selected hemodynamic support."}}
 {"id": "PHMCNS0N", "layers": {"concept": "Missed antiseizure medication or abrupt withdrawal is a common precipitant of breakthrough seizures and status epilepticus."}}
-{"id": "BCHGEN07", "layers": {"concept": "Vitamin C is required for collagen hydroxylation. Deficiency impairs wound healing and causes gingival bleeding and perifollicular hemorrhage."}}
+{"id": "BCHNUT07", "layers": {"concept": "Vitamin C is required for collagen hydroxylation. Deficiency impairs wound healing and causes gingival bleeding and perifollicular hemorrhage."}}
 {"id": "PTHEND0B", "layers": {"concept": "Medullary thyroid carcinoma arises from calcitonin-producing parafollicular C cells and is associated with MEN2."}}
-{"id": "BCHGEN08", "layers": {"concept": "Edema with severe hypoalbuminemia, flaky skin, hair flagging, and no urinary protein loss indicates protein-deficiency kwashiorkor."}}
+{"id": "BCHNUT08", "layers": {"concept": "Edema with severe hypoalbuminemia, flaky skin, hair flagging, and no urinary protein loss indicates protein-deficiency kwashiorkor."}}
 {"id": "PTHEND0C", "layers": {"concept": "Complex atypical endometrial hyperplasia carries substantial concurrent and future cancer risk; hysterectomy is definitive when fertility is not desired."}}
 {"id": "ANTCVS03", "layers": {"concept": "Catheter-associated arterial injury can cause intimal damage and thrombosis, producing acute limb ischemia at the access site."}}
-{"id": "BCHGEN09", "layers": {"concept": "Maple syrup urine disease impairs breakdown of leucine, isoleucine, and valine through branched-chain ketoacid dehydrogenase deficiency."}}
+{"id": "BCHREN09", "layers": {"concept": "Maple syrup urine disease impairs breakdown of leucine, isoleucine, and valine through branched-chain ketoacid dehydrogenase deficiency."}}
 {"id": "PHMCNS0Q", "layers": {"concept": "Close household contacts of meningococcal disease need prompt chemoprophylaxis with rifampin, ciprofloxacin, or ceftriaxone according to age and pregnancy."}}
-{"id": "BCHGEN0A", "layers": {"concept": "Severe calorie deficiency causes marasmus, with marked loss of fat and muscle but typically no edema."}}
+{"id": "BCHNUT0A", "layers": {"concept": "Severe calorie deficiency causes marasmus, with marked loss of fat and muscle but typically no edema."}}
 {"id": "PHMCNS0R", "layers": {"concept": "Frequent disabling migraine attacks justify preventive therapy. Propranolol is an established option when no contraindication is present."}}
 {"id": "PHYCVS0K", "layers": {"concept": "A soft systolic flow murmur with normal activity, physiologic S2 splitting, and no symptoms is consistent with an innocent murmur and needs reassurance."}}
 {"id": "ANTCVS05", "layers": {"concept": "Longstanding hypertension increases left-ventricular afterload, leading to concentric hypertrophy and a heaving apex beat."}}
@@ -42,8 +42,8 @@
 {"id": "ANTCVS06", "layers": {"concept": "Late saphenous vein graft atherosclerosis can occlude a graft supplying the inferior territory and cause recurrent STEMI after CABG."}}
 {"id": "ANTCVS07", "layers": {"concept": "The anterior cerebral artery supplies medial frontal and parietal regions, including leg motor areas, and can affect behavior and continence."}}
 {"id": "PTHEND0H", "layers": {"concept": "Bethesda IV cytology suggests a follicular neoplasm. Capsular or vascular invasion requires histology, so diagnostic lobectomy is used."}}
-{"id": "BCHGEN0E", "layers": {"concept": "Restrict leucine, isoleucine, and valine in maple syrup urine disease because the branched-chain ketoacid dehydrogenase pathway is impaired."}}
+{"id": "BCHREN0E", "layers": {"concept": "Restrict leucine, isoleucine, and valine in maple syrup urine disease because the branched-chain ketoacid dehydrogenase pathway is impaired."}}
 {"id": "PTHENT01", "layers": {"concept": "Granulomatosis with polyangiitis combines destructive upper-airway disease, pulmonary nodules or hemorrhage, glomerulonephritis, and PR3-ANCA."}}
 {"id": "PTHENT02", "layers": {"concept": "PR3-ANCA with sinonasal inflammation, cavitating lung nodules, and glomerulonephritis strongly supports granulomatosis with polyangiitis."}}
-{"id": "CMMGEN0X", "layers": {"concept": "Screening criteria require an important health problem, an accepted treatment, and suitable facilities; they do not require perfect test sensitivity and specificity."}}
+{"id": "CMMBST0X", "layers": {"concept": "Screening criteria require an important health problem, an accepted treatment, and suitable facilities; they do not require perfect test sensitivity and specificity."}}
 {"id": "PHMCNS0X", "layers": {"concept": "ONTT supported high-dose IV methylprednisolone for acute optic neuritis, which speeds recovery but does not improve the long-term visual outcome."}}

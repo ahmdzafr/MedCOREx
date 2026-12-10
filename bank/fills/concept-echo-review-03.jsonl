@@ -23,8 +23,8 @@
 {"id": "MEDCVS78", "layers": {"concept": "Pheo: the catecholamine triad (headache, palpitations, sweating) with hypertension and raised metabolites"}}
 {"id": "MEDEND02", "layers": {"concept": "Calcium gluconate stabilises cardiac membrane. It does not lower K+ but protects the heart while other measures are initiated."}}
 {"id": "MEDEND2R", "layers": {"concept": "Absolute insulin deficiency promotes lipolysis and hepatic ketone production, making ketoacidosis more frequent in type 1 diabetes."}}
-{"id": "MEDGEN04", "layers": {"concept": "The submandibular duct is the most common site of salivary stones. Its long ascending course and relatively viscous saliva favor stasis."}}
-{"id": "MEDGEN0F", "layers": {"concept": "Prevention levels: primary = prevent onset; secondary = early detection/treatment; tertiary = limit disability"}}
-{"id": "MEDGEN0S", "layers": {"concept": "CN VI: lateral rectus (abduction); SO4 = superior oblique (CN IV); the rest by CN III"}}
-{"id": "MEDGEN1C", "layers": {"concept": "Dermatofibroma (fibrous histiocytoma) is a common benign skin tumor presenting as a firm, dermal/subcutaneous nodule, often on extremities. It has a dimple sign on lateral compression and is usually asymptomatic."}}
-{"id": "MEDGEN4N", "layers": {"concept": "TCAs: amitriptyline, imipramine, nortriptyline; mirtazapine/trazodone/bupropion are newer classes"}}
+{"id": "MEDENT04", "layers": {"concept": "The submandibular duct is the most common site of salivary stones. Its long ascending course and relatively viscous saliva favor stasis."}}
+{"id": "MEDBST0F", "layers": {"concept": "Prevention levels: primary = prevent onset; secondary = early detection/treatment; tertiary = limit disability"}}
+{"id": "MEDEYE0S", "layers": {"concept": "CN VI: lateral rectus (abduction); SO4 = superior oblique (CN IV); the rest by CN III"}}
+{"id": "MEDSKN1C", "layers": {"concept": "Dermatofibroma (fibrous histiocytoma) is a common benign skin tumor presenting as a firm, dermal/subcutaneous nodule, often on extremities. It has a dimple sign on lateral compression and is usually asymptomatic."}}
+{"id": "MEDPSY4N", "layers": {"concept": "TCAs: amitriptyline, imipramine, nortriptyline; mirtazapine/trazodone/bupropion are newer classes"}}
