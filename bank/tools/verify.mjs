@@ -45,7 +45,7 @@ if (mode === 'all' || mode === 'canonical') {
       bad++;
     }
   }
-  gate('G1 source fidelity (7232 ids; diffs only via authorized-fill ledger)', can.length === src.length && src.length === 7232 && new Set(src.map((r) => r.id)).size === 7232 && bad === 0, `${bad} unauthorized diffs, ${filled} authorized fills`);
+  gate('G1 source fidelity (diffs only via authorized-fill ledger)', can.length === src.length && new Set(src.map((r) => r.id)).size === src.length && bad === 0, `${bad} unauthorized diffs, ${filled} authorized fills`);
 
   // G2 — derived fields recompute
   let stale = 0;

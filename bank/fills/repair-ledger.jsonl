@@ -3058,3 +3058,9 @@
 {"id":"FRMFOR1N","fields":["system"],"applied_at":"2026-12-09T22:32:33.619Z"}
 {"id":"FRMFOR1O","fields":["system"],"applied_at":"2026-12-09T22:32:33.619Z"}
 {"id":"FRMFOR1P","fields":["system"],"applied_at":"2026-12-09T22:32:33.619Z"}
+{"id":"MEDCVSAI","fields":["answer_text"],"applied_at":"2026-12-10T03:59:16.510Z"}
+{"id":"SRGGIT5G","fields":["answer_text"],"applied_at":"2026-12-10T03:59:16.511Z"}
+{"id":"SRGGIT61","fields":["answer_text","concept"],"applied_at":"2026-12-10T03:59:16.511Z"}
+{"id":"SRGINF02","fields":["answer_text"],"applied_at":"2026-12-10T03:59:16.511Z"}
+{"id":"SRGINF0E","fields":["answer_text"],"applied_at":"2026-12-10T03:59:16.511Z"}
+{"id":"MEDIMM0A","fields":["others"],"applied_at":"2026-12-10T03:59:16.511Z"}

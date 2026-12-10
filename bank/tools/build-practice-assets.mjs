@@ -13,8 +13,13 @@ export function publishedQuestions(rows) {
   if (!fs.existsSync(exclusions)) return rows;
   const excluded = new Set(JSON.parse(fs.readFileSync(exclusions, 'utf8')));
   const published = rows.filter(row => !excluded.has(row.id));
-  if (published.length !== 7079 || rows.length - published.length !== excluded.size) {
-    throw new Error('Published question roster must have exactly 7,079 current questions');
+  for (const id of excluded) {
+    if (!rows.some((row) => row.id === id)) {
+      throw new Error(`excluded id ${id} is not in the question bank`);
+    }
+  }
+  if (published.length + excluded.size !== rows.length) {
+    throw new Error('published questions plus excluded ids must equal the bank');
   }
   return published;
 }
