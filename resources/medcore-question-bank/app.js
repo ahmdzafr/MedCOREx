@@ -88,17 +88,11 @@ function eligibleQuestions(){
   const discipline = quizDiscipline.value;
   const system = quizSystem.value;
   const topic = quizTopic.value.trim().toLowerCase();
-  const questions = SUBJECTS
+  return SUBJECTS
     .filter(subject => !groupId || subject.id === groupId)
     .flatMap(subject => subject.questions)
     .filter(question => (!discipline || question.disciplines.includes(discipline)) && (!system || question.system === system)
       && (!topic || question.topic.toLowerCase().includes(topic)));
-  const seen = new Set();
-  return questions.filter(question => {
-    if(seen.has(question.family))return false;
-    seen.add(question.family);
-    return true;
-  });
 }
 
 function updateQuizFacets(){
@@ -163,18 +157,6 @@ quizForm.addEventListener('submit',event => {
   location.hash = `#/s/${id}`;
 });
 
-function practiceSubject(subject, state) {
-  const flags = new Set(state.flags);
-  const questions = subject.questions.filter(question =>
-    !question.duplicateOf || question.id === state.curId ||
-    flags.has(question.id) || Object.hasOwn(state.ans, question.id)
-  );
-  return {
-    ...subject, questions,
-    indexById: new Map(questions.map((question, index) => [question.id,index]))
-  };
-}
-
 function route(){
   if(!bankReady)return;
   const match = location.hash.match(/^#\/s\/([\w-]+)$/);
@@ -188,7 +170,6 @@ function route(){
   $('#quizBuilder').hidden = !showBuilder;
   if(S){
     st = stOf(S.id);
-    if(!S.isQuiz)S=practiceSubject(S,st);
     showPractice();
   }else if(showBuilder){
     $('#home').hidden = true;
@@ -210,7 +191,7 @@ $('#tips').innerHTML=[...TIPS,...TIPS].map(t=>`<span>${t}</span>`).join('');
 function showHome(){
   $('#practice').hidden=true;$('#home').hidden=false;
   $('#bankRetry').hidden=true;
-  const subjects=SUBJECTS.map(s=>practiceSubject(s,stOf(s.id)));
+  const subjects=SUBJECTS;
   $('#bankMeta').textContent=`${subjects.reduce((n,s)=>n+s.questions.length,0).toLocaleString()} questions available. Exact repeats are skipped unless they are in your saved progress. ${legacyProgressFound?' Earlier progress format was found locally and is kept separate; sign-in syncs your account progress.':''}`;
   let g=0,r=0,time=0;
   subjects.forEach(s=>{const t=tally(s,stOf(s.id));g+=t.g;r+=t.r;time+=stOf(s.id).time});
@@ -250,7 +231,9 @@ function showPractice(){
 const LAYERS=[['concept','Concept'],['discriminator','Discriminator'],['trap','Trap'],['rule','Rule'],['others','Why every other option dies'],['hook','Hook']];
 function breakdown(q){
   const Ly=q.layers||{};let n=0;
-  return `<div class="bd">${LAYERS.filter(([k])=>Ly[k]).map(([k,label])=>{n++;
+  const available=LAYERS.filter(([k])=>k==='others'?Object.keys(Ly.others||{}).length:Ly[k]?.trim());
+  if(!available.length)return '<p class="bd">No explanation is available for this question yet.</p>';
+  return `<div class="bd">${available.map(([k,label])=>{n++;
     const body=k==='others'?`<ul>${Object.entries(Ly.others).map(([l,t])=>`<li><b>${esc(l)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:`<p>${esc(Ly[k])}</p>`;
     return `<div class="layer${k==='others'?' wide':''}" style="--accent:var(--c${(n-1)%4+1});--i:${n}"><h4><span>${n}</span>${label}</h4>${body}</div>`}).join('')}</div>`;
 }
@@ -529,7 +512,6 @@ document.addEventListener('medcore:synced',()=>{
     if(S){
       st=stOf(S.id);
       if(!S.isQuiz){
-        S=practiceSubject(SUBJECTS.find(subject=>subject.id===S.id),st);
         runSearch();
       }
       if(st.curId&&S.indexById.has(st.curId))st.cur=S.indexById.get(st.curId);

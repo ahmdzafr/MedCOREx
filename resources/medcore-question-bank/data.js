@@ -1,4 +1,4 @@
-/* MedCORE Question Bank · loads the generated complete view from the canonical bank */
+/* MedCORE Question Bank · loads the published practice roster */
 const TIPS = [
   "Syllabus is the spine",
   "MCQs are the bloodstream",

@@ -1,4 +1,4 @@
-// Generate the browser index and on-demand question files from the complete view.
+// Generate the browser index and question files for the published question roster.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -7,6 +7,17 @@ import { disciplinesFor, systemNames } from './taxonomy.mjs';
 
 const chunkSize = 24;
 const subjectOrder = ['medicine', 'surgery', 'eye-ent', 'obgyn', 'paeds', 'basic'];
+
+export function publishedQuestions(rows) {
+  const exclusions = path.join(PATHS.bankDir, 'practice-excluded-ids.json');
+  if (!fs.existsSync(exclusions)) return rows;
+  const excluded = new Set(JSON.parse(fs.readFileSync(exclusions, 'utf8')));
+  const published = rows.filter(row => !excluded.has(row.id));
+  if (published.length !== 7079 || rows.length - published.length !== excluded.size) {
+    throw new Error('Published question roster must have exactly 7,079 current questions');
+  }
+  return published;
+}
 
 function revision(row) {
   const source = JSON.stringify([row.stem, row.options, row.answer_index]);
@@ -92,6 +103,10 @@ export function buildPracticeAssets(rows, output) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === import.meta.filename) {
-  const rows = fs.readFileSync(PATHS.complete, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
-  buildPracticeAssets(rows, path.join(path.dirname(PATHS.complete), 'practice'));
+  const rows = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse);
+  buildPracticeAssets(publishedQuestions(rows).sort(byPracticeOrder), path.join(PATHS.bankDir, 'practice'));
+}
+
+export function byPracticeOrder(a, b) {
+  return a.group_name.localeCompare(b.group_name) || (a.ordinal ?? 0) - (b.ordinal ?? 0) || a.id.localeCompare(b.id);
 }

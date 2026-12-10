@@ -168,7 +168,8 @@
     return P||{};}
   function mergeSub(a,b){if(!a)return b;if(!b)return a;return Object.keys(a.ans||{}).length>=Object.keys(b.ans||{}).length?a:b;}
   function ansFor(state,q){
-    var rec=(state.ans||{})[q.id];
+    var answers=state.ans||{};
+    var rec=answers[q.id]||q.oldIds.map(function(id){return answers[id];}).find(Boolean);
     return rec&&rec.revision===q.revision&&Number.isInteger(rec.choice)&&rec.choice>=0&&rec.choice<q.optionCount?rec.choice:undefined;
   }
   async function loadBank(){
@@ -183,7 +184,7 @@
     index.subjects.forEach(function(subject){
       meta[subject.id]=subject.name;
       by[subject.id]=subject.index.map(function([id,revision,answer,optionCount]){
-        return {id,revision,answer,optionCount,oldIds:oldIds[id]||[],duplicateOf:(index.duplicates||{})[id]};
+        return {id,revision,answer,optionCount,oldIds:oldIds[id]||[]};
       });
     });
     return {by:by,meta:meta};
@@ -215,23 +216,7 @@
     var rows=[],solved=0,right=0,minutes=0,touched=0,bankTotal=0;
     order.forEach(function(id){
       var st=(stats.subj&&stats.subj[id])||{ans:{},time:0};
-      (function(){
-        var remap={};
-        Object.entries(index.aliases||{}).forEach(function(p){remap[p[0]]=p[1];});
-        if(st.ans&&typeof st.ans==='object'){
-          var na={};
-          Object.entries(st.ans).forEach(function(kv){na[remap[kv[0]]||kv[0]]=kv[1];});
-          st.ans=na;
-        }
-        if(Array.isArray(st.flags))st.flags=st.flags.map(function(f){return remap[f]||f;});
-        if(typeof st.curId==='string')st.curId=remap[st.curId]||st.curId;
-      })();
-      var flags=new Set(st.flags||[]);
-      var qs=(bank.by[id]||[]).filter(function(q){
-        return !q.duplicateOf||[q.id,...q.oldIds].some(function(id){
-          return id===st.curId||flags.has(id)||Object.hasOwn(st.ans||{},id);
-        });
-      });
+      var qs=bank.by[id]||[];
       var bankN=qs.length, name=bank.meta[id]||id; bankTotal+=bankN;
       var gr=gradeV2(st,qs); var done=gr.g+gr.r;
       if(done>0)touched++; solved+=done; right+=gr.g; minutes+=gr.time;

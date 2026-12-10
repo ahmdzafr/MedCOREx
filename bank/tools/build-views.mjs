@@ -3,12 +3,12 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import { buildPracticeAssets } from './build-practice-assets.mjs';
+import { buildPracticeAssets, byPracticeOrder, publishedQuestions } from './build-practice-assets.mjs';
 import { PATHS, LIVE_FIVE, filled } from './lib.mjs';
 
 const records = fs.readFileSync(PATHS.canonical, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 
-const byGroup = (a, b) => a.group_name.localeCompare(b.group_name) || (a.ordinal ?? 0) - (b.ordinal ?? 0) || a.id.localeCompare(b.id);
+const byGroup = byPracticeOrder;
 const signatureOf = (r) => {
   const layers = { concept: r.concept, discriminator: r.discriminator, trap: r.trap, rule: r.rule, others: r.others };
   const missing = LIVE_FIVE.filter((k) => !filled(layers[k]));
@@ -36,7 +36,7 @@ for (const [sig, recs] of [...queues.entries()].sort(([a], [b]) => a.localeCompa
 complete.sort(byGroup);
 fs.writeFileSync(PATHS.complete, complete.map((r) => JSON.stringify(r)).join('\n') + '\n');
 
-buildPracticeAssets(complete, path.join(path.dirname(PATHS.complete), 'practice'));
+buildPracticeAssets(publishedQuestions(records).sort(byGroup), path.join(PATHS.bankDir, 'practice'));
 
 // ---- manifest ----
 const shasum = crypto.createHash('sha256').update(fs.readFileSync(PATHS.source)).digest('hex');
