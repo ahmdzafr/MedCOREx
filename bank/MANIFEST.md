@@ -4,7 +4,7 @@
 - Source sha256: `b3f5650230a417f797065285139e72e7…` (source baseline with current question IDs)
 - Completeness standard: live-render five — concept, discriminator, trap, rule, others (hook is bonus content, not counted)
 - Status: **complete 5940** · partial 650 · bare 575
-- concept_echo (concept === answer text): **649** of 7165 — authored-concept rule applies to all future fills
+- concept_echo (concept === answer text): **634** of 7165 — authored-concept rule applies to all future fills
 - Records with a discriminator: **5940 of 7165** (live-bank import map covers 2787 unique stems)
 
 Regenerate: `node bank/tools/build-views.mjs && node bank/tools/verify.mjs all`
