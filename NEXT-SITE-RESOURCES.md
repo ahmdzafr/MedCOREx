@@ -12,7 +12,8 @@ This repo is the local working copy for the current MedCoreX site and its substa
 | MCQ solver / practice app | `resources/medcore-question-bank/` | Question rendering, instant grading, five-layer explanations, filtering, search, timer, flags, and review. |
 | Quiz builder | `resources/medcore-question-bank/` | Integrated into the same app; builds randomized filtered quizzes and resumes saved quiz sessions. |
 | Stats and account sync | `stats/`, `medcore-sync.js`, `functions/` | Progress views, browser/account synchronization, authentication, and related APIs. |
-| Other mock apps | `resources/grand-mock-five-layer-breakdowns/`, `resources/medcore-fresh-mock-bank/`, `resources/medcore-prediction-exam/` | Separate practice and mock-exam experiences that may also be candidates for the next site. |
+| Other mock apps | `resources/medcore-question-bank/`, `resources/medcore-fresh-mock-bank/` | Separate practice and mock-exam experiences that may also be candidates for the next site. |
+| Shared Labs panel | `resources/shared-labs/` | One reference-range panel (data + UI) mounted by each MCQ solver's practice toolbar. |
 | Resource catalog | `assets/catalog.js` and `resources/` | Existing resource metadata and the wider study library. |
 
 ## How the current solver gets its questions

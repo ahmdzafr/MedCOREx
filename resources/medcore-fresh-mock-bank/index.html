@@ -8,8 +8,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>25 MCQs Quiz</title>
 <meta name="description" content="Twenty-five single-best-answer fresh mock sets with instant right or wrong and the full seven-layer breakdown.">
-<link rel="stylesheet" href="/assets/studyverse.css?v=lightweight">
-<link rel="stylesheet" href="/resources/medcore-question-bank/style.css?v=compact-practice">
+<link rel="stylesheet" href="/assets/studyverse.css?v=dots-compact">
+<link rel="stylesheet" href="/resources/medcore-question-bank/style.css?v=compact-dots">
+<link rel="stylesheet" href="/resources/shared-labs/labs.css?v=labs-3">
 <script src="/assets/studyverse.js"></script>
 </head>
 <body class="site-frame">
@@ -71,7 +72,7 @@
   <!-- ============ PRACTICE ============ -->
   <section id="practice" hidden>
     <div class="ptop">
-      <div class="ptitle"><a class="back" href="#/" aria-label="Back to subjects">‹</a><div><p class="crumbline"><a href="#/">25 MCQs Quiz</a><span class="sep">→</span></p><h2 id="pName">Subject</h2></div></div>
+      <div class="ptitle"><a class="back" href="#/" aria-label="Back to subjects">‹</a><div><p class="crumbline"><a href="#/">25 MCQs Quiz</a></p><h2 id="pName">Subject</h2></div></div>
     </div>
 
     <div class="card toolbar">
@@ -79,12 +80,14 @@
         <input class="field" id="qsearch" type="search" placeholder="Search this subject…" aria-label="Search questions in this subject">
         <span class="shint" id="searchCount" hidden></span>
       </div>
-      <span class="sep"></span>
-      <div class="timer"><span id="clock">00:00:00</span><button class="icon-btn" id="clockBtn" aria-label="Start timer"><svg viewBox="0 0 24 24" width="14" height="14" fill="#000" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
-      <span class="sep"></span>
-      <div class="score" aria-live="polite"><b class="g" id="scOk">✓ 0</b><b class="r" id="scBad">✗ 0</b></div>
-     
-      
+      <div class="timer" id="timer" role="group" aria-label="Practice timer">
+        <span class="tm-cap" aria-hidden="true">Timer</span>
+        <span class="tm-face" id="clock">00:00:00</span>
+        <button class="icon-btn tm-btn" id="clockBtn" type="button" aria-label="Start timer"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button class="icon-btn tm-btn" id="clockReset" type="button" aria-label="Reset timer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4.5V10h5.5"/></svg></button>
+        <button class="icon-btn tm-btn" id="clockSnd" type="button" aria-label="Mute timer sound" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      </div>
+
     </div>
 
     <!-- practice view -->
@@ -171,8 +174,11 @@
   </div>
 </dialog>
 
+<script src="/resources/shared-labs/labs-data.js?v=labs-2"></script>
+<script src="/resources/shared-labs/labs.js?v=labs-3"></script>
+<script src="/resources/shared-ui/sfx.js?v=sfx-2"></script>
 <script src="/resources/medcore-fresh-mock-bank/data.js"></script>
-<script src="/resources/medcore-fresh-mock-bank/app.js?v=direct-answer"></script>
+<script src="/resources/medcore-fresh-mock-bank/app.js?v=timer-sfx"></script>
 <script src="/medcore-sync.js?v=lightweight" defer></script>
 <script src="/auth-nav.js?v=lightweight" defer></script>
 </body>

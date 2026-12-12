@@ -297,6 +297,9 @@ function boot(){
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="blobs" aria-hidden="true"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>');
   }
+  if(!document.querySelector('.dotfield')){
+    document.body.insertAdjacentHTML('afterbegin','<div class="dotfield" aria-hidden="true"></div>');
+  }
   if(!document.getElementById('toast')){
     document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');
   }

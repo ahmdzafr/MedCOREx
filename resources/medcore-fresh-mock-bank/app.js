@@ -100,6 +100,7 @@ function submitAnswer(j){
   st.ans[i]=j;
 
   const ok=j===q.answer;
+  if(window.SFX)ok?SFX.good():SFX.bad();
   if(ok){streak++;if(streak>P.best)P.best=streak;const el=$(`#qcard [data-a="${j}"]`);if(el){const b=el.getBoundingClientRect();SV.burst(b.left+40,b.top+b.height/2)}if(streak%5===0)SV.toast(`${streak} in a row`)}
   else streak=0;
   if(!clock&&!P.noAuto)startClock();
@@ -153,7 +154,7 @@ function jumpTo(i){
   $('#qcard').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 }
 $('#reviewList').addEventListener('click',e=>{const c=e.target.closest('[data-q]');if(c)jumpTo(+c.dataset.q)});
-function renderScore(){const t=tally(S,st);$('#scOk').textContent='✓ '+t.g;$('#scBad').textContent='✗ '+t.r;}
+function renderScore(){const ok=$('#scOk'),bad=$('#scBad');if(!ok||!bad)return;const t=tally(S,st);ok.textContent='✓ '+t.g;bad.textContent='✗ '+t.r;}
 
 /* ---------- search: in-subject stem + options ---------- */
 const qsearch=$('#qsearch'),searchCount=$('#searchCount');
@@ -199,10 +200,23 @@ $$('[data-open-keys]').forEach(b=>b.onclick=()=>$('#keysDlg').showModal());
 /* ---------- timer ---------- */
 let clock=null;
 const fmt=s=>[s/3600,s%3600/60,s%60].map(v=>String(Math.floor(v)).padStart(2,'0')).join(':');
-function drawClock(){$('#clock').textContent=fmt(st?st.time:0);$('#clockBtn').innerHTML=clock?'<svg viewBox="0 0 24 24" width="14" height="14" fill="#000" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>':'<svg viewBox="0 0 24 24" width="14" height="14" fill="#000" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';$('#clockBtn').setAttribute('aria-label',clock?'Pause timer':'Start timer')}
-function startClock(){if(clock||!st)return;clock=setInterval(()=>{if(document.hidden)return;st.time++;if(st.time%10===0)save();drawClock()},1000);drawClock()}
+const ICON_PLAY='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>';
+const ICON_SND_ON='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+const ICON_SND_OFF='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg>';
+function drawClock(){
+  const face=$('#clock'),btn=$('#clockBtn'),wrap=$('#timer');
+  if(face)face.textContent=fmt(st?st.time:0);
+  if(btn){btn.innerHTML=clock?ICON_PAUSE:ICON_PLAY;btn.setAttribute('aria-label',clock?'Pause timer':'Start timer');btn.setAttribute('aria-pressed',String(!!clock))}
+  if(wrap)wrap.classList.toggle('on',!!clock);
+}
+function drawSnd(){const b=$('#clockSnd');if(!b)return;const m=!!(window.SFX&&SFX.muted);b.innerHTML=m?ICON_SND_OFF:ICON_SND_ON;b.setAttribute('aria-pressed',String(m));b.setAttribute('aria-label',m?'Unmute timer sound':'Mute timer sound')}
+function startClock(){if(clock||!st)return;clock=setInterval(()=>{if(document.hidden)return;st.time++;if(st.time%10===0)save();if(st.time%300===0&&window.SFX)SFX.tick();drawClock()},1000);drawClock()}
 function stopClock(){clearInterval(clock);clock=null;save();if(st)drawClock()}
-$('#clockBtn').onclick=()=>{if(clock){stopClock();P.noAuto=true;save()}else{P.noAuto=false;startClock()}};
+$('#clockBtn').onclick=()=>{if(clock){stopClock();P.noAuto=true;save();if(window.SFX)SFX.pause()}else{P.noAuto=false;startClock();if(window.SFX)SFX.play()}};
+if($('#clockReset'))$('#clockReset').onclick=()=>{if(!st)return;const was=!!clock;stopClock();st.time=0;save();drawClock();if(window.SFX)SFX.reset();if(was&&!P.noAuto)startClock();if(window.SV&&SV.toast)SV.toast('Timer reset')};
+if($('#clockSnd'))$('#clockSnd').onclick=()=>{if(window.SFX)SFX.toggle();drawSnd()};
+drawSnd();
 
 /* ---------- restart ---------- */
 let armed=0;

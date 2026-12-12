@@ -1,0 +1,136 @@
+/* ============================================================
+   MedCoreX · shared Labs panel
+   One component, mounted by every MCQ solver. Theme comes from
+   the host page (kit tokens only — no hex, no fixed hues), so the
+   panel matches whichever accent the solver is wearing.
+   Load after the page's own stylesheet.
+   ============================================================ */
+
+/* ---------- trigger in the practice toolbar ----------
+   The button itself is the kit's own .btn.sm — no bespoke skin.
+   Only the glyph and the shortcut chip are sized here. */
+.labs-trigger svg{width:15px;height:15px;flex:0 0 auto}
+.labs-trigger kbd{
+  font-family:var(--font-mono);font-size:.62rem;font-weight:700;line-height:1;
+  border:1.5px solid currentColor;border-radius:4px;padding:.18em .32em;opacity:.6;
+}
+
+/* ---------- floating trigger (pages with no practice toolbar) ---------- */
+.labs-fab{position:fixed;right:18px;bottom:18px;z-index:60}
+.labs-fab svg{width:16px;height:16px}
+
+/* ---------- the dialog ---------- */
+#labsDlg{width:min(940px,calc(100vw - 24px));margin:auto}
+#labsDlg[open]{display:flex;flex-direction:column;max-height:min(88vh,880px);overflow:hidden}
+
+.labs-wrap{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;padding:16px 22px 0}
+.labs-tools{flex:0 0 auto;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.labs-tools .labs-find{
+  display:flex;align-items:center;gap:8px;flex:1 1 240px;min-width:0;
+  border:var(--bw) solid var(--ink);border-radius:var(--pill);
+  background:var(--surface);padding:.55em 1em;
+}
+.labs-tools .labs-find:focus-within{box-shadow:4px 4px 0 var(--c1)}
+.labs-tools .labs-find svg{width:15px;height:15px;flex:0 0 auto;opacity:.55}
+.labs-tools .labs-find input{
+  flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;
+  font:inherit;font-size:.92rem;color:inherit;
+}
+
+.labs-seg{
+  display:inline-flex;border:var(--bw) solid var(--ink);border-radius:999px;
+  overflow:hidden;background:var(--surface);
+}
+.labs-seg button{
+  cursor:pointer;border:0;background:transparent;font:inherit;
+  font-family:var(--font-mono);font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;padding:.6em .85em;color:inherit;
+  transition:background .2s ease;
+}
+.labs-seg button + button{border-left:2px solid var(--ink)}
+.labs-seg button[aria-pressed=true]{background:var(--c2);color:var(--on-accent,var(--ink))}
+
+/* ---------- layout: categories rail + list ---------- */
+.labs-main{flex:1 1 auto;min-height:0;overflow:auto;padding-bottom:18px;display:grid;grid-template-columns:206px minmax(0,1fr);gap:16px;align-items:start}
+.labs-cats{display:grid;gap:5px;position:sticky;top:0;align-self:start;z-index:2;background:var(--surface);padding:2px 0}
+.labs-cats button{
+  display:flex;align-items:center;gap:9px;text-align:left;cursor:pointer;
+  border:2px solid transparent;border-radius:calc(var(--radius) * .55);
+  background:transparent;font:inherit;font-size:.86rem;font-weight:700;
+  padding:8px 10px;color:inherit;transition:background .15s ease,border-color .15s ease;
+}
+.labs-cats button:hover{background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
+.labs-cats button[aria-current=true]{
+  border-color:var(--ink);background:var(--surface);box-shadow:3px 3px 0 var(--ink);
+}
+.labs-cats i{
+  width:9px;height:9px;border-radius:50%;flex:0 0 auto;
+  border:1.5px solid var(--ink);
+}
+
+/* ---------- test rows ---------- */
+.labs-list{display:grid;gap:7px;min-width:0}
+.labs-group-h{
+  font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--muted);margin:4px 0 -1px;
+}
+.labs-row{
+  border:2px solid var(--line);border-radius:calc(var(--radius) * .6);
+  background:var(--surface);overflow:hidden;
+}
+.labs-row[open]{border-color:var(--ink)}
+.labs-row > summary{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;
+  cursor:pointer;list-style:none;padding:9px 12px;
+}
+.labs-row > summary::-webkit-details-marker{display:none}
+.labs-row > summary:focus-visible{outline:3px solid var(--c1);outline-offset:-3px}
+.labs-t{min-width:0}
+.labs-t b{display:block;font-size:.9rem;font-weight:800;line-height:1.25}
+.labs-t small{display:block;font-size:.74rem;color:var(--muted);font-weight:600}
+.labs-v{text-align:right;white-space:nowrap}
+.labs-v b{display:block;font-family:var(--font-mono);font-size:.84rem;font-weight:700;line-height:1.3}
+.labs-v small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
+
+.labs-detail{
+  border-top:2px solid var(--line);padding:11px 12px 13px;
+  display:grid;gap:9px;font-size:.85rem;
+  background:color-mix(in srgb,var(--ink) 3%,var(--surface));
+}
+.labs-detail p{margin:0;line-height:1.45}
+.labs-detail .k{
+  font-family:var(--font-mono);font-size:.64rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;
+}
+.labs-detail .lo .k{color:var(--c3)}
+.labs-detail .hi .k{color:var(--bad)}
+.labs-bands{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.labs-bands li{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:baseline;
+  font-size:.82rem;
+}
+.labs-bands .cut{font-family:var(--font-mono);font-weight:700;white-space:nowrap}
+.labs-bands .ok{color:var(--ok)}
+.labs-bands .warn{color:color-mix(in srgb,var(--c4) 70%,var(--ink))}
+.labs-bands .bad{color:var(--bad)}
+.labs-crit{
+  font-size:.78rem;font-weight:700;border:1.5px solid var(--bad);border-radius:6px;
+  padding:4px 8px;color:var(--bad);justify-self:start;
+}
+.labs-empty{padding:26px 8px;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+.labs-foot{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+
+/* ---------- small screens ---------- */
+@media (max-width:720px){
+  .labs-wrap{padding:13px 14px 0}
+  .labs-main{grid-template-columns:minmax(0,1fr);gap:10px}
+  .labs-cats{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+  .labs-cats::-webkit-scrollbar{display:none}
+  .labs-cats button{white-space:nowrap;border-color:var(--line);padding:6px 11px;font-size:.8rem}
+  .labs-cats button[aria-current=true]{box-shadow:2px 2px 0 var(--ink)}
+  .labs-trigger kbd{display:none}
+}
+
+@media print{
+  .labs-trigger,.labs-fab,#labsDlg{display:none!important}
+}
