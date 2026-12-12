@@ -30,7 +30,6 @@ PAGES = [
     "resources/standalone-htmls-dec-2025-recalled-key.html",
     "resources/standalone-htmls-forge-master.html",
     "resources/standalone-htmls-june-2025-answer-key.html",
-    "resources/standalone-htmls-magic-table-medical-licensing.html",
     "resources/standalone-htmls-may-2026-mcq-breakdown.html",
     # Camp B pages transformed to shell:
     "resources/medcore-cheat-card.html",

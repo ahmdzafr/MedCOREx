@@ -213,7 +213,7 @@ function fillChips(){
   });
 }
 /* Library hover menu in the nav — the shelves, one hover away (catbar's job, moved to the kit) */
-const SHELVES=[['Forge Cards','core-books'],['Mocks & Drills','mocks-drills'],['Past Papers','past-papers-answer-keys'],['Magic Tables','frameworks-interactive'],['MedCORE Systems','medcore-systems']];
+const SHELVES=[['Forge Cards','core-books'],['Mocks & Drills','mocks-drills'],['Past Papers','past-papers-answer-keys'],['MedCORE Systems','medcore-systems']];
 function buildNavMenu(){
   const a=document.querySelector('.links a[href="/library"]');
   if(!a||a.parentNode.classList.contains('navdrop'))return;
