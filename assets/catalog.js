@@ -5,8 +5,8 @@
    Load in <head> right after /assets/studyverse.js.
    t = title · d = description · c = category · f = file · k = size (KB, never shown)
    ============================================================ */
-const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","Magic Tables","MedCORE Systems"]
-const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','Magic Tables':'var(--c3)','MedCORE Systems':'var(--c2)'}
+const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","MedCORE Systems"]
+const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
 {t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"standalone-htmls-forge-master.html",k:1181.4},
@@ -17,7 +17,6 @@ const Items=[
 {t:"December 2025",d:"200 MCQs, key + explanations",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-answer-key.html",k:153.5},
 {t:"Dec 2025 Recalled",d:"187 MCQs, original recall set",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-recalled-key.html",k:87.8},
 {t:"May 2026",d:"Full paper · 200 MCQs · explained",c:"Past Papers & Answer Keys",f:"standalone-htmls-may-2026-mcq-breakdown.html",k:207.9},
-{t:"Case Ladder",d:"Interactive clinical case practice",c:"Magic Tables",f:"standalone-htmls-case-ladder-interactive.html",k:119.1},
 {t:"Cardiology",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-cardiology-cardiology-medcore.html",k:408.9},
 {t:"Neurology",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-neurology-neurology-medcore.html",k:725.5},
 {t:"Respiratory",d:"Complete system book",c:"MedCORE Systems",f:"medcore-systems-respiratory-respiratory-medcore.html",k:710.1},
