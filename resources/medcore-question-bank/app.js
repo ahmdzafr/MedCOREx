@@ -234,7 +234,11 @@ function breakdown(q){
   const available=LAYERS.filter(([k])=>k==='others'?Object.keys(Ly.others||{}).length:Ly[k]?.trim());
   if(!available.length)return '<p class="bd">No explanation is available for this question yet.</p>';
   return `<div class="bd">${available.map(([k,label])=>{n++;
-    const body=k==='others'?`<ul>${Object.entries(Ly.others).map(([l,t])=>`<li><b>${esc(l)}</b><span>${esc(t)}</span></li>`).join('')}</ul>`:`<p>${esc(Ly[k])}</p>`;
+    const body=k==='others'?`<ul>${Object.entries(Ly.others).map(([letter,text])=>{
+      const explanation=String(text).replace(/^\s*([A-Z])\s*(?::\s*|\.\s+)/i,(prefix,label)=>
+        label.toUpperCase()===letter.toUpperCase()?'':prefix);
+      return `<li><b>${esc(letter)}</b><span>${esc(explanation)}</span></li>`;
+    }).join('')}</ul>`:`<p>${esc(Ly[k])}</p>`;
     return `<div class="layer${k==='others'?' wide':''}" style="--accent:var(--c${(n-1)%4+1});--i:${n}"><h4><span>${n}</span>${label}</h4>${body}</div>`}).join('')}</div>`;
 }
 
