@@ -40,18 +40,18 @@
 .blobs{display:none!important}
 
 /* ═══ toolbar (below the kit nav; case-ladder pattern) ═══ */
-.tool{position:sticky;top:var(--nav-h);z-index:40;margin-left:calc(var(--sb-w) + 16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:margin .25s var(--ease),background .8s,top .2s}
-body.nav-off .tool{top:0;margin-left:0}
-body.forge-nav-hidden .tool{margin-left:0}
+.tool{position:sticky;top:var(--nav-h);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:background .8s,top .2s}
+body.nav-off .tool{top:0}
 .tool .wrap{display:flex;align-items:center;gap:8px;padding:9px 16px;flex-wrap:wrap}
 .tool .wrap button,.tool .wrap a{min-height:36px}
 .tool .grow{flex:1}
 .tool .tool-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44ch}
 
-/* ═══ deck region ═══ */
-.forge-main{margin-left:calc(var(--sb-w) + 16px);padding:26px 24px 100px;font-size:.95rem;transition:margin .25s var(--ease)}
-body.nav-off .forge-main{margin-left:0}
-body.forge-nav-hidden .forge-main{margin-left:0}
+/* ═══ layout + deck region ═══ */
+.forge-layout{display:grid;grid-template-columns:var(--sb-w) 1fr;gap:24px;align-items:start;padding:24px 24px 60px;max-width:1440px;margin:0 auto;width:100%}
+body.forge-nav-hidden .forge-layout{grid-template-columns:1fr}
+body.forge-nav-hidden .forge-nav{display:none}
+.forge-main{min-width:0;padding:0;font-size:.95rem}
 
 /* ═══ card sheet ═══ */
 .forge-main .card{padding:0;width:210mm;max-width:100%;margin:0 auto 30px;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);position:relative;overflow:visible;display:flex;flex-direction:column;animation:cardEnter .4s var(--ease) both;break-inside:avoid}
@@ -146,11 +146,10 @@ td strong,td b{color:var(--ink);font-weight:800}
 .forge-brand{position:absolute;bottom:3mm;right:12mm;font-family:var(--font-mono);font-size:5.5pt;font-weight:700;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;transition:color .2s}
 .card:hover .forge-brand{color:var(--ink-2)}
 
-/* ═══ sidebar index (floating scrollable card) ═══ */
-.forge-nav{position:fixed;left:16px;top:calc(var(--nav-h) + 16px);bottom:auto;max-height:calc(100vh - var(--nav-h) - 32px);width:var(--sb-w);z-index:41;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s var(--ease),top .2s,max-height .2s}
-body.nav-off .forge-nav{top:16px;max-height:calc(100vh - 32px)}
-body.forge-nav-hidden .forge-nav{transform:translateX(calc(-100% - 24px))}
-.forge-nav-head{padding:14px 14px 12px;border-bottom:2px solid var(--hair)}
+/* ═══ sidebar index (sticky card inside .forge-layout) ═══ */
+.forge-nav{position:sticky;top:calc(var(--nav-h) + 64px);max-height:calc(100vh - var(--nav-h) - 80px);width:100%;z-index:20;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transition:top .2s,max-height .2s}
+body.nav-off .forge-nav{top:64px;max-height:calc(100vh - 80px)}
+.forge-nav-head{flex:none;padding:14px 14px 12px;border-bottom:2px solid var(--hair)}
 .forge-nav-title{font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:8px}
 .forge-nav-count{margin-left:auto;color:var(--on-accent);background:var(--c2);border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
 .forge-search{width:100%;margin-top:10px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);padding:.6em 1.1em;font-family:var(--font-body);font-size:.85rem;outline:none;transition:box-shadow .2s}
@@ -161,7 +160,7 @@ body.forge-nav-hidden .forge-nav{transform:translateX(calc(-100% - 24px))}
 .forge-nav-actions button:hover{background:var(--c2);color:var(--on-accent);transform:translateY(-2px) rotate(-2deg)}
 .forge-nav-actions button:active{transform:translate(2px,2px)}
 .forge-nav-status{margin-top:8px;font-family:var(--font-mono);font-size:.62rem;color:var(--faint);letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.forge-nav-list{flex:1;overflow-y:auto;padding:8px 0 24px;overscroll-behavior:contain}
+.forge-nav-list{flex:1;min-height:0;overflow-y:auto;padding:8px 0 24px;overscroll-behavior:contain}
 .forge-nav-list::-webkit-scrollbar{width:8px}
 .forge-nav-list::-webkit-scrollbar-thumb{background:var(--hair);border-radius:999px}
 .forge-nav-group{padding:14px 14px 6px;font-family:var(--font-mono);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--c4)}
@@ -204,17 +203,13 @@ footer.foot{background:var(--bg);position:relative;z-index:42}
 
 :focus-visible{outline:3px solid var(--c4);outline-offset:2px}
 
-/* ═══ phones ≤900px: drawer becomes an overlay ═══ */
+/* ═══ phones ≤900px: stack sidebar above cards ═══ */
 @media screen and (max-width:900px){
   :root{--nav-h:65px}
-  .tool,footer.foot{margin-left:0}
+  .tool{margin-left:0}
   .tool .wrap{padding:8px 12px;gap:6px}
-  .forge-main{margin-left:0;padding:18px 14px 90px}
-  body.forge-reading .forge-main{margin-left:0}
-  .forge-nav{transform:translateX(-104%);width:min(300px,86vw);z-index:60;box-shadow:var(--shadow-hover)}
-  .drawer-scrim{z-index:55}
-  body.nav-open .forge-nav{transform:none}
-  body.forge-nav-hidden .forge-nav{transform:translateX(-104%)}
+  .forge-layout{grid-template-columns:1fr;gap:16px;padding:14px 14px 60px}
+  .forge-nav{position:static;max-height:50vh}
   .tool .tool-status{max-width:100%;font-size:.62rem}
   .kbd-hint{display:none}
 }
@@ -299,6 +294,7 @@ footer.foot{background:var(--bg);position:relative;z-index:42}
   </div>
 </div>
 
+<div class="forge-layout">
 <aside class="forge-nav" id="forgeNav" aria-label="Forge card index">
   <div class="forge-nav-head">
     <div class="forge-nav-title">Forge Card Index <span class="forge-nav-count" id="forgeCount">100</span></div>
@@ -22858,6 +22854,7 @@ footer.foot{background:var(--bg);position:relative;z-index:42}
 
 
 </main>
+</div>
 
 <footer class="foot"><div class="wrap foot-in">
   <div>
