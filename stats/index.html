@@ -65,33 +65,51 @@
 .prose-card .lede{color:var(--ink);font-size:1.1rem}
 @media (max-width:900px){.facts3{grid-template-columns:1fr}}
 /* ── stats page ── */
-.statshead{width:min(1080px,100%);margin:34px auto 0}
-.statshead h1{font-size:clamp(2.2rem,6vw,3.6rem);text-shadow:var(--title-shadow);margin:10px 0}
-.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
-.statgrid .card{padding:18px}
-.statgrid .num{font-family:var(--font-display);font-weight:var(--dw);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1}
-.statgrid .lbl{font-weight:700;font-size:.88rem;margin-top:6px}
-.statgrid .sub{font-size:.75rem;font-weight:700;opacity:.7;margin-top:3px}
-.statsrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:26px}
-.statscol{display:grid;gap:20px}
-.subjrow{display:grid;gap:7px;padding:13px 0;border-bottom:1px solid var(--line)}
-.subjrow:last-child{border-bottom:0}
-.subjrow .r1{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.95rem;align-items:baseline}
-.subjrow .min{font-size:.78rem;color:var(--muted);white-space:nowrap}
-.subjrow .r2{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;font-weight:700;color:var(--muted)}
-.readiness{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.rbig{font-family:var(--font-display);font-weight:var(--dw);font-size:clamp(2.6rem,5vw,3.6rem);line-height:1}
-.rband{font-weight:800;font-size:1.05rem}
-.rnote{font-size:.88rem;color:var(--muted);margin-top:6px;max-width:34ch}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chipx{border:2px solid var(--ink);border-radius:999px;background:var(--bg);padding:.45em 1em;font-weight:700;font-size:.85rem}
+main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);padding-block:clamp(14px,2.4vh,30px)}
+.statshead{width:min(1080px,100%);margin:0 auto}
+.statshead h1{font-size:clamp(2rem,5vh,3.4rem);text-shadow:var(--title-shadow);margin:4px 0 0;line-height:1}
+.statshead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
+.statshead-meta .lede{margin:0;max-width:60ch}
+.statgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:min(1080px,100%);margin:0 auto}
+.statgrid .card{padding:clamp(10px,1.6vh,16px) 16px}
+.statgrid .num{font-family:var(--font-display);font-weight:var(--dw);font-size:clamp(1.5rem,4vh,2.25rem);line-height:1}
+.statgrid .lbl{font-weight:700;font-size:.85rem;margin-top:5px}
+.statgrid .sub{font-size:.74rem;font-weight:700;opacity:.7;margin-top:2px}
+.statsrow{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;width:min(1080px,100%);margin:0 auto}
+.statscol{display:grid;gap:12px}
+.statscol .card{padding:14px 16px}
+#subjList{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 24px}
+.subjrow{display:grid;gap:6px;padding:0;border-bottom:0}
+.subjrow .r1{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem;align-items:baseline}
+.subjrow .min{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.subjrow .r2{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.readiness{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rbig{font-family:var(--font-display);font-weight:var(--dw);font-size:clamp(2.2rem,4.5vh,3.2rem);line-height:1}
+.rband{font-weight:800;font-size:1rem}
+.rnote{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:34ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipx{border:2px solid var(--ink);border-radius:999px;background:var(--bg);padding:.38em .9em;font-weight:700;font-size:.82rem}
+.empty-state{display:grid;justify-items:start;gap:8px;padding:14px 16px;border:1.5px dashed color-mix(in srgb,currentColor 25%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c1,#6b5bd6) 5%,transparent);width:100%}
+.empty-state p{margin:0;font-size:.88rem;opacity:.78}
+.empty-icon{font-size:1.1rem;opacity:.6;line-height:1}
+.empty-actions{display:flex;flex-wrap:wrap;gap:8px}
+.empty-actions a{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid currentColor;text-decoration:none}
+.empty-actions a:hover{background:var(--ink);color:var(--surface)}
 .acctcard .btn{margin-top:8px}
-.focusli{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.92rem;padding:8px 0;border-bottom:1px dashed var(--line)}
+.focusli{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.9rem;padding:7px 0;border-bottom:1px dashed var(--line)}
 .focusli:last-child{border-bottom:0}
 .focusli .acc{font-weight:800}
 .focusli .acc.bad{color:var(--bad)}
 .focusli .acc.good{color:var(--ok)}
-@media (max-width:900px){.statsrow{grid-template-columns:minmax(0,1fr)}}
+@media (max-height:820px){
+  .statshead-meta .lede{display:none}
+  .statgrid .sub{display:none}
+}
+@media (max-width:900px){
+  .statgrid{grid-template-columns:repeat(3,1fr)}
+  .statsrow{grid-template-columns:minmax(0,1fr)}
+  #subjList{grid-template-columns:1fr}
+}
 </style>
 <script src="/assets/studyverse.js"></script>
 </head>
@@ -121,13 +139,15 @@
   <div class="statshead">
     <p class="eyebrow">◆ MedCoreX · Analytics</p>
     <h1>Your numbers.</h1>
-    <p class="lede">Every answer, streak and minute you have left on this library — graded against the bank itself, local first and your account when you are signed in.</p>
-    <div class="row" id="acctRow"></div>
+    <div class="statshead-meta">
+      <p class="lede">Every answer, streak and minute you have left on this library — graded against the bank itself, local first and your account when you are signed in.</p>
+      <div class="row" id="acctRow"></div>
+    </div>
   </div>
 
-  <div class="statgrid" id="cards" style="width:min(1080px,100%);margin:24px auto"></div>
+  <div class="statgrid" id="cards"></div>
 
-  <div class="statsrow" style="width:min(1080px,100%);margin:24px auto 0">
+  <div class="statsrow">
     <div class="statscol">
       <div class="card"><h3>By subject</h3><div id="subjList"></div></div>
     </div>
@@ -233,7 +253,13 @@
     var focus=rows.filter(function(r){return r.done>=5;}).sort(function(a,b){return (a.g/a.done)-(b.g/b.done);}).slice(0,3);
     if(!focus.length)focus=rows.slice().sort(function(a,b){return a.done-b.done;}).slice(0,3);
     document.getElementById('focusBox').innerHTML=focus.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0,cls=r.done?(pct<60?'bad':'good'):'';return '<div class="focusli"><span>'+esc(r.name)+'</span><span class="acc '+cls+'">'+(r.done?pct+'% right · '+r.r+' to redo':'not started')+'</span></div>';}).join('');
-    document.getElementById('hubBox').innerHTML=hubChips().map(function(c){return '<span class="chipx">'+esc(c)+'</span>';}).join('');
+    var hubs=hubChips();
+    var hubEl=document.getElementById('hubBox');
+    if(hubs.length===1&&hubs[0].indexOf('Nothing else on this browser yet')===0){
+      hubEl.innerHTML='<div class="empty-state"><span class="empty-icon" aria-hidden="true">☆</span><p>Nothing else on this browser yet.</p><div class="empty-actions"><a href="/library">Star a file</a><a href="/resources/case-ladder-interactive">Run the case ladder</a></div></div>';
+    }else{
+      hubEl.innerHTML=hubs.map(function(c){return '<span class="chipx">'+esc(c)+'</span>';}).join('');
+    }
     var box=document.getElementById('acctBox'),row=document.getElementById('acctRow');
     if(acct&&acct.email){box.innerHTML='<p style="font-weight:700">Signed in as <b>'+esc(acct.email)+'</b>.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Progress syncs to your account across devices.</p><a class="btn alt sm" href="/account">Your account</a>'; row.innerHTML='<span class="chipx">● Signed in · progress syncs to your account</span>';}
     else{box.innerHTML='<p style="font-weight:700">Local to this browser.</p><p class="muted" style="font-size:.9rem;margin-top:6px">Sign in and your numbers follow you across devices.</p><a class="btn sm" href="/login?next=/stats">Sign in</a>'; row.innerHTML='<span class="chipx">○ Not signed in · showing this browser only</span>';}
