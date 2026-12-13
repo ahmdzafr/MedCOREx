@@ -13,6 +13,7 @@ const Items=[
 {t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"Mocks & Drills",f:"medcore-question-bank.html",k:5301.1},
 {t:"Custom Quiz Builder",d:"Filter by subject, discipline, or system and build a randomized set",c:"Mocks & Drills",f:"custom-quiz-builder.html",href:"/resources/medcore-question-bank?view=build"},
 {t:"Fresh Mock Bank",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Mocks & Drills",f:"medcore-fresh-mock-bank.html",k:531.2},
+{t:"Case Ladder",d:"Interactive clinical case practice",c:"Mocks & Drills",f:"standalone-htmls-case-ladder-interactive.html",k:119.1},
 {t:"June 2025",d:"140 MCQs, verified key + distractor analysis",c:"Past Papers & Answer Keys",f:"standalone-htmls-june-2025-answer-key.html",k:111.4},
 {t:"December 2025",d:"200 MCQs, key + explanations",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-answer-key.html",k:153.5},
 {t:"Dec 2025 Recalled",d:"187 MCQs, original recall set",c:"Past Papers & Answer Keys",f:"standalone-htmls-dec-2025-recalled-key.html",k:87.8},
