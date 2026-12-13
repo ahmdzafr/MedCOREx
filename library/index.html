@@ -105,11 +105,14 @@ main.wrap{flex:1}
 const ico=p=>'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const EMOJI={
   'Forge Cards':ico('<path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14"/>'),
-  'Mocks & Drills':ico('<circle cx="12" cy="14" r="7"/><path d="M12 14v-3.5M9.5 2.5h5M12 2.5V7"/>'),
+  'MedCORE Question Bank':ico('<circle cx="12" cy="14" r="7"/><path d="M12 14v-3.5M9.5 2.5h5M12 2.5V7"/>'),
+  'Custom Quiz Builder':ico('<path d="M12 3v18M3 12h18"/>'),
+  'Fresh Mock Bank':ico('<circle cx="12" cy="14" r="7"/><path d="M12 14v-3.5M9.5 2.5h5M12 2.5V7"/>'),
+  'Case Ladder':ico('<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>'),
   'Past Papers & Answer Keys':ico('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
   'MedCORE Systems':ico('<path d="M3 12h4l2-5 4 10 2-5h6"/>')
 };
-const BLURB={'Forge Cards':'The heavy volumes — systems, architecture, memory.','Mocks & Drills':'Timed practice the way the real sitting feels.','Past Papers & Answer Keys':'Recalled sessions with their verified keys.','MedCORE Systems':'Ten complete system books, cover to cover.'};
+const BLURB={'Forge Cards':'The heavy volumes — systems, architecture, memory.','MedCORE Question Bank':'Six subject groups · merged test series and main question bank.','Custom Quiz Builder':'Filter by subject, discipline, or system and build a randomized set.','Fresh Mock Bank':'Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown.','Case Ladder':'Interactive clinical case practice.','Past Papers & Answer Keys':'Recalled sessions with their verified keys.','MedCORE Systems':'Ten complete system books, cover to cover.'};
 function slug(c){return c.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')}
 function href(it){return it.href || '/resources/'+encodeURIComponent(it.f.replace(/\.html$/i,''))}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];})}

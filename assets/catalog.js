@@ -5,15 +5,15 @@
    Load in <head> right after /assets/studyverse.js.
    t = title · d = description · c = category · f = file · k = size (KB, never shown)
    ============================================================ */
-const CATS=["Forge Cards","Mocks & Drills","Past Papers & Answer Keys","MedCORE Systems"]
-const HUES={'Forge Cards':'var(--c1)','Mocks & Drills':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','MedCORE Systems':'var(--c2)'}
+const CATS=["Forge Cards","MedCORE Question Bank","Custom Quiz Builder","Fresh Mock Bank","Case Ladder","Past Papers & Answer Keys","MedCORE Systems"]
+const HUES={'Forge Cards':'var(--c1)','MedCORE Question Bank':'var(--c3)','Custom Quiz Builder':'var(--c3)','Fresh Mock Bank':'var(--c3)','Case Ladder':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
 {t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"forge-master.html",k:1181.4},
-{t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"Mocks & Drills",f:"medcore-question-bank.html",k:5301.1},
-{t:"Custom Quiz Builder",d:"Filter by subject, discipline, or system and build a randomized set",c:"Mocks & Drills",f:"custom-quiz-builder.html",href:"/resources/medcore-question-bank?view=build"},
-{t:"Fresh Mock Bank",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Mocks & Drills",f:"medcore-fresh-mock-bank.html",k:531.2},
-{t:"Case Ladder",d:"Interactive clinical case practice",c:"Mocks & Drills",f:"case-ladder-interactive.html",k:119.1},
+{t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"MedCORE Question Bank",f:"medcore-question-bank.html",k:5301.1},
+{t:"Custom Quiz Builder",d:"Filter by subject, discipline, or system and build a randomized set",c:"Custom Quiz Builder",f:"custom-quiz-builder.html",href:"/resources/medcore-question-bank?view=build"},
+{t:"Fresh Mock Bank",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Fresh Mock Bank",f:"medcore-fresh-mock-bank.html",k:531.2},
+{t:"Case Ladder",d:"Interactive clinical case practice",c:"Case Ladder",f:"case-ladder-interactive.html",k:119.1},
 {t:"June 2025",d:"140 MCQs, verified key + distractor analysis",c:"Past Papers & Answer Keys",f:"june-2025-answer-key.html",k:111.4},
 {t:"December 2025",d:"200 MCQs, key + explanations",c:"Past Papers & Answer Keys",f:"dec-2025-answer-key.html",k:153.5},
 {t:"Dec 2025 Recalled",d:"187 MCQs, original recall set",c:"Past Papers & Answer Keys",f:"dec-2025-recalled-key.html",k:87.8},
