@@ -19,9 +19,6 @@ const IC={
  lock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.4"/><path d="M7.6 10.5V7a4.4 4.4 0 0 1 8.8 0v3.5"/></svg>',
  unlock:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2.4"/><path d="M7.6 10.5V7a4.4 4.4 0 0 1 8.6-1.4"/></svg>',
  dice:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.8"/><circle cx="8.5" cy="8.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.35" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.35" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.35" fill="currentColor" stroke="none"/></svg>',
- up:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>',
- down:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 10 6 6 6-6"/></svg>',
-  burger:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
 };
 
 /* ── engine (verbatim from index.html) ── */
@@ -97,17 +94,48 @@ function makeTheme(){
 }
 let current;
 function hue(v){const m=String(v).match(/hsl\(\s*([\d.]+)/);return m?+m[1]:0}
+/* every key the engine ever writes inline, so unlocking can remove exactly
+   what we added and nothing a page or look.js put there. */
+const THEME_KEYS=['--bg','--surface','--ink','--c1','--c2','--c3','--c4','--muted','--line',
+  '--on-accent','--focus','--ok','--bad','--shadow','--shadow-hover','--title-shadow'];
+let appliedKeys=new Set();
+function setVars(obj){
+  const r=document.documentElement;
+  Object.entries(obj||{}).forEach(([k,v])=>{
+    if(v==null||v==='')return;
+    r.style.setProperty(k,v); appliedKeys.add(k);
+  });
+}
 function paint(){
   if(!current) return;
   const r=document.documentElement;
-  if(r.dataset.theme!=='dark') DARK_PALETTE_KEYS.forEach(k=>r.style.removeProperty(k));
-  Object.entries(current.vars).forEach(([k,v])=>r.style.setProperty(k,v));
+  if(r.dataset.theme!=='dark'){
+    DARK_PALETTE_KEYS.forEach(k=>{r.style.removeProperty(k);appliedKeys.delete(k)});
+  }
+  setVars(current.vars);
   if(r.dataset.theme==='dark'){
     current.darkVars ||= makeDarkPalette();
-    Object.entries(current.darkVars).forEach(([k,v])=>r.style.setProperty(k,v));
+    setVars(current.darkVars);
   }
   const tn=document.getElementById('themeName'); if(tn) tn.textContent=current.name;
   try{document.dispatchEvent(new CustomEvent('sv:theme',{detail:{theme:current,mode:r.dataset.theme}}))}catch(e){}
+}
+/* unbind a locked theme: strip our inline vars, fall back to the house palette */
+function clearTheme(){
+  const r=document.documentElement;
+  appliedKeys.forEach(k=>r.style.removeProperty(k));
+  DARK_PALETTE_KEYS.forEach(k=>r.style.removeProperty(k));
+  appliedKeys=new Set(); current=null;
+  const tn=document.getElementById('themeName'); if(tn) tn.textContent='';
+}
+/* snapshot whatever palette is on screen right now (a remixed one, or the
+   house default) so the lock has something real to pin. */
+function captureCurrent(){
+  if(current) return JSON.parse(JSON.stringify(current));
+  const r=document.documentElement, dark=r.dataset.theme==='dark';
+  const cs=getComputedStyle(r), vars={};
+  THEME_KEYS.forEach(k=>{const v=cs.getPropertyValue(k).trim(); if(v) vars[k]=v;});
+  return {name:'Your theme', vars:dark?{}:vars, darkVars:dark?vars:makeDarkPalette()};
 }
 function applyTheme(t){ current=t; if(t) paint(); }
 const MKEY='mx-mode';
@@ -119,31 +147,55 @@ function initMode(){
 function syncMode(){
   const b=document.getElementById('modeBtn'); if(!b) return;
   const d=document.documentElement.dataset.theme==='dark';
-  b.setAttribute('aria-pressed',d); b.innerHTML=b.closest('.appearance')?'Dark mode':d?IC.sun:IC.moon;
+  b.setAttribute('aria-pressed',String(d));
+  b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');
+  b.setAttribute('title',d?'Light mode':'Dark mode');
+  b.innerHTML=d?IC.sun:IC.moon;
 }
+let LOCK=null; try{LOCK=JSON.parse(localStorage.getItem('mx-lock')||'null')}catch(e){}
+function saveLock(){try{localStorage.setItem('mx-lock',JSON.stringify(LOCK))}catch(e){}}
+if(LOCK&&!LOCK.darkVars){LOCK.darkVars=makeDarkPalette();saveLock()}
+function syncLock(){
+  const b=document.getElementById('lockBtn'); if(!b) return;
+  b.setAttribute('aria-pressed',String(!!LOCK));
+  b.setAttribute('aria-label',LOCK?'Unlock theme':'Lock theme');
+  b.setAttribute('title',LOCK?'Theme locked — click to unlock':'Lock this theme');
+  b.innerHTML=LOCK?IC.lock:IC.unlock;
+}
+function toggleLock(){
+  if(LOCK){
+    LOCK=null; saveLock();
+    clearTheme();
+    try{window.dispatchEvent(new CustomEvent('mcx:mode',{detail:document.documentElement.dataset.mode||'light'}))}catch(e){}
+    toast('Theme unlocked — the house palette is back.');
+  }else{
+    LOCK=captureCurrent(); saveLock();
+    applyTheme(LOCK);
+    toast('Theme locked — it follows you to every page.');
+  }
+  syncLock();
+  try{window.dispatchEvent(new CustomEvent('mcx:lock',{detail:!!LOCK}))}catch(e){}
+}
+function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burst(innerWidth-60,40)}
 document.addEventListener('click',e=>{
-  const target=e.target instanceof Element?e.target.closest('button'):null;
-  if(target?.id==='modeBtn'){
+  const t=e.target instanceof Element?e.target.closest('button'):null;
+  if(!t) return;
+  if(t.id==='modeBtn'){
     const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=n;
     document.documentElement.dataset.mode=n;
     try{localStorage.setItem(MKEY,n);localStorage.setItem('medcorex.mode',n);}catch(err){}
     window.dispatchEvent(new CustomEvent('mcx:mode',{detail:n}));
     syncMode(); paint();
+  }else if(t.id==='lockBtn'){
+    toggleLock();
+  }else if(t.id==='remixBtn'){
+    remix();
   }
-});
-let LOCK=null; try{LOCK=JSON.parse(localStorage.getItem('mx-lock')||'null')}catch(e){}
-function saveLock(){try{localStorage.setItem('mx-lock',JSON.stringify(LOCK))}catch(e){}}
-if(LOCK&&!LOCK.darkVars){LOCK.darkVars=makeDarkPalette();saveLock()}
-const syncLock=()=>{const b=document.getElementById('lockBtn');if(!b)return;b.setAttribute('aria-pressed',!!LOCK);b.innerHTML=b.closest('.appearance')?'Lock theme':LOCK?IC.lock:IC.unlock};
-syncLock();
-function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burst(innerWidth-60,40)}
-document.addEventListener('click',e=>{
-  const target=e.target instanceof Element?e.target.closest('button'):null;
-  if(target?.id==='remixBtn') remix();
 });
 applyTheme(LOCK||null);
 initMode();
+syncLock();
 
 let tt;
 function toast(msg){const t=document.getElementById('toast');if(!t)return;t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
@@ -187,67 +239,15 @@ window.SV={
 
 /* ── auto-inject: blobs, toast, engine chips (DOMContentLoaded only) ── */
 const CHIP_HTML=
-  '<button class="icon-btn" id="modeBtn" aria-label="Toggle dark mode">'+IC.moon+'</button>'+
-  '<button class="icon-btn" id="lockBtn" aria-pressed="false" aria-label="Lock this theme">'+IC.unlock+'</button>'+
-  '<button class="icon-btn" id="remixBtn" aria-label="Remix theme">'+IC.dice+'</button>';
+  '<button class="icon-btn" id="modeBtn" type="button" aria-label="Toggle dark mode" title="Dark mode">'+IC.moon+'</button>'+
+  '<button class="icon-btn" id="lockBtn" type="button" aria-pressed="false" aria-label="Lock theme" title="Lock this theme">'+IC.unlock+'</button>'+
+  '<button class="icon-btn" id="remixBtn" type="button" aria-label="Remix theme" title="Remix theme">'+IC.dice+'</button>';
 function fillChips(){
   document.querySelectorAll('[data-sv-engine]').forEach(el=>{
     if(el.dataset.svDone)return;
-    if(el.contains(document.getElementById('themeName'))) {el.dataset.svDone='1';return;}
-    if(document.getElementById('themeName')&&!el.contains(document.getElementById('themeName')))return;
-    el.innerHTML=el.closest('.appearance')
-      ? '<button type="button" id="modeBtn">Dark mode</button>'+
-        '<button type="button" id="lockBtn" aria-pressed="false">Lock theme</button>'+
-        '<button type="button" id="remixBtn">Remix theme</button>'
-      : CHIP_HTML;
+    el.innerHTML=CHIP_HTML;
     el.dataset.svDone='1';
   });
-}
-/* Topbar hide/show — one chevron in the engine cluster, a restore pill when hidden.
-   Preference is remembered across pages (medcore.nav). */
-function applyNav(on){
-  document.body.classList.toggle('nav-off',!on);
-  const t=document.querySelector('.nav-tog');
-  if(t)t.setAttribute('aria-expanded',String(on));
-}
-function buildNavToggle(){
-  if(!document.querySelector('.nav'))return;
-  const eng=document.querySelector('.nav .engine');
-  if(eng&&!eng.querySelector('.nav-tog')){
-    eng.insertAdjacentHTML('beforeend','<button class="nav-tog" type="button" aria-label="Hide topbar" aria-expanded="true" title="Hide topbar">'+IC.up+'</button>');
-    const appearance=eng.closest('.appearance');
-    const toggle=eng.querySelector('.nav-tog');
-    if(appearance){
-      toggle.textContent='Hide topbar';
-      document.addEventListener('click',e=>{
-        if(!appearance.contains(e.target))appearance.open=false;
-      });
-      document.addEventListener('keydown',e=>{
-        if(e.key==='Escape'&&appearance.open){
-          const hadFocus=appearance.contains(document.activeElement);
-          appearance.open=false;
-          if(hadFocus)appearance.querySelector('summary').focus();
-        }
-      });
-    }
-    toggle.onclick=function(){
-      if(appearance)appearance.open=false;
-      applyNav(false);
-      document.getElementById('navShow')?.focus();
-      try{localStorage.setItem('medcore.nav','off');}catch(e){}
-    };
-  }
-  if(!document.getElementById('navShow')){
-    document.body.insertAdjacentHTML('beforeend','<button class="nav-show" id="navShow" type="button" aria-label="Show topbar">'+IC.burger+'</button>');
-    document.getElementById('navShow').onclick=function(){
-      applyNav(true);
-      document.querySelector('.nav .logo')?.focus();
-      try{localStorage.setItem('medcore.nav','on');}catch(e){}
-    };
-  }
-  let on=true;
-  try{ on=localStorage.getItem('medcore.nav')!=='off'; }catch(e){}
-  applyNav(on);
 }
 /* Wire existing .burger and tap-to-open .navdrop menus */
 function wireNavInteractions(){
@@ -300,7 +300,6 @@ function boot(){
     document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');
   }
   fillChips();
-  buildNavToggle();
   wireNavInteractions();
   paint(); syncLock(); syncMode();   /* name/lock/mode state onto the freshly filled chip */
 }

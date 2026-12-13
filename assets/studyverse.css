@@ -101,24 +101,17 @@ h3{font-size:1.25rem}
 .navmenu a:hover{background:var(--c2);color:var(--on-accent);border-color:var(--ink);transform:none}
 .navmenu a.all{background:var(--ink);color:var(--bg)}
 .navmenu a.all:hover{background:var(--c3);color:var(--on-accent)}
-.engine{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:4px;background:var(--surface)}
-.icon-btn{position:relative;width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:var(--c2);cursor:pointer;display:grid;place-items:center;font-size:1rem;transition:transform .4s var(--ease),background .25s}
+.engine{display:flex;align-items:center;gap:6px;border:var(--bw) solid var(--ink);border-radius:var(--pill);padding:4px;background:var(--surface)}
+.icon-btn{position:relative;width:36px;height:36px;padding:0;border-radius:50%;border:2px solid transparent;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:transform .18s var(--ease),background .2s,color .2s,border-color .2s}
+.icon-btn svg{display:block;width:18px;height:18px}
 /* the ENTIRE button responds: a transparent layer squares off the rounded corners,
-   so every pixel of the 34px footprint is a live hit target (border-radius clips pointer events) */
-.icon-btn::after,.nav-tog::after{content:"";position:absolute;inset:-4px;border-radius:11px}
-.icon-btn:hover{transform:translateY(-2px)}
-.icon-btn:active{transform:scale(.86)}
-.icon-btn:focus-visible,.nav-tog:focus-visible{outline:2px solid var(--focus,var(--c4));outline-offset:2px}
-.icon-btn[aria-pressed=true]{background:var(--c4)}
-/* topbar hide/show — chevron lives in the engine cluster, restore pill appears when hidden */
-.nav-tog{position:relative;width:30px;height:30px;padding:0;border-radius:50%;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .25s var(--ease)}
-.nav-tog:hover{background:var(--c4);transform:translateY(-2px)}
-.nav-tog:active{transform:scale(.86)}
-.nav-tog[aria-expanded=false]{background:var(--c4)}
-.nav-show{position:fixed;right:16px;top:16px;z-index:60;display:none;align-items:center;gap:0;padding:.45em .55em;border:2px solid var(--ink);border-radius:var(--pill);background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font-family:var(--font-display);font-weight:var(--dw);font-size:.8rem;letter-spacing:.03em;text-transform:var(--case);cursor:pointer;transition:background .2s,transform .25s var(--ease)}
-.nav-show:hover{background:var(--c2);transform:translateY(-2px)}
-body.nav-off .nav{display:none}
-body.nav-off .nav-show{display:inline-flex}
+   so every pixel of the 36px footprint is a live hit target (border-radius clips pointer events) */
+.icon-btn::after{content:"";position:absolute;inset:-3px;border-radius:50%}
+.icon-btn:hover{background:color-mix(in srgb,var(--c1) 34%,var(--surface));border-color:var(--ink);transform:translateY(-1px)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn:focus-visible{outline:2px solid var(--focus,var(--c4));outline-offset:2px}
+#modeBtn[aria-pressed=true]{background:var(--c4);border-color:var(--ink);color:var(--on-accent)}
+#lockBtn[aria-pressed=true]{background:var(--c3);border-color:var(--ink);color:var(--on-accent)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;padding:46px 0 26px}
 .mega{font-size:clamp(2.6rem,7.5vw,6rem);line-height:.94;margin:14px 0 20px}
@@ -237,7 +230,7 @@ footer.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px
    Light mode: no visible change. Dark mode: no more white-on-pastel.
    Page CSS rule: any background:var(--c1..c4 | --accent | --ok | --bad)
    that has no color of its own must add color:var(--on-accent). */
-.btn,.tag,.chip[aria-pressed=true],.icon-btn,.logo-mark,.sticker,
+.btn,.tag,.chip[aria-pressed=true],.logo-mark,.sticker,
 .opt .let,.opt.sel,.navmenu a:hover{color:var(--on-accent)}
 .btn.ghost,.tag[style*="--accent:var(--surface)"]{color:var(--ink)}
 ::selection{color:var(--on-accent)}
@@ -258,11 +251,10 @@ footer.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:4px
   .nav .logo-mark{width:32px;height:32px;font-size:.8rem}
   .engine{gap:5px;padding:3px}
   .icon-btn{width:30px;height:30px}
-  .nav-tog{width:28px;height:28px}
   .nav .links a{padding:7px 9px;font-size:.85rem;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media print{.nav,.foot,.blobs,.toast,.btn,.icon-btn,.nav-show,.nav-tog,.marquee,.hero-art{display:none!important}.card{box-shadow:none;break-inside:avoid}.rv{animation:none!important}}
+@media print{.nav,.foot,.blobs,.toast,.btn,.icon-btn,.marquee,.hero-art{display:none!important}.card{box-shadow:none;break-inside:avoid}.rv{animation:none!important}}
 
 /* ═══ Burger panel (phones ≤900px; the kit injects the button) ═══
    LAST in the sheet: panel rules win over the ≤480 nav tightening ═══ */
@@ -306,34 +298,21 @@ body.site-frame{
     display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)
   }
 }
-.nav-study .nav-actions{display:flex;justify-self:end;align-items:center;gap:12px}
+.nav-study .nav-actions{display:flex;justify-self:end;align-items:center;gap:10px}
 .nav-study .nav-account{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
-.nav-study #navAuth,.nav-study .appearance summary{
+.nav-study #navAuth{
   display:flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:0 14px;border:2px solid var(--ink);
   border-radius:var(--pill);font-weight:700;text-decoration:none;white-space:nowrap
 }
 .nav-study #navAuth{background:var(--ink);color:var(--bg);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
 .nav-study #navAuth:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.nav-study .appearance{position:relative}
-.nav-study .appearance summary{width:44px;padding:0;cursor:pointer;list-style:none;border:var(--bw) solid var(--ink);background:var(--surface);transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .2s}
-.nav-study .appearance summary:hover{transform:translateY(-2px);background:var(--c2)}
-.nav-study .appearance summary::-webkit-details-marker{display:none}
-.nav-study .appearance summary:hover,.nav-study .appearance[open] summary{box-shadow:var(--shadow)}
-.nav-study .appearance .engine{
-  position:absolute;right:0;top:calc(100% + 8px);z-index:70;min-width:190px;
-  display:grid;gap:3px;padding:6px;border-radius:var(--radius);box-shadow:var(--shadow)
+/* the appearance toolbar: three live buttons, always visible in the bar */
+.nav-study .engine{
+  gap:3px;padding:4px;min-height:44px;
+  box-shadow:0 6px 16px -14px color-mix(in srgb,var(--ink) 90%,transparent)
 }
-.nav-study .appearance button{
-  width:100%;min-height:40px;height:auto;padding:8px 10px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border:0;border-radius:var(--pill);background:transparent;color:var(--ink);
-  font:inherit;text-align:left;cursor:pointer
-}
-.nav-study .appearance button:hover{background:color-mix(in srgb,var(--c1) 25%,var(--surface));transform:none}
-.nav-study .appearance button[aria-pressed=true]::after{content:"✓"}
-.nav-study .appearance .nav-tog{border-top:1px solid var(--line)}
-.nav-study .appearance .nav-tog::after{content:none}
+.nav-study .engine .icon-btn{width:34px;height:34px}
 
 /* Unified header icon sizing - all header nav icons share one look at all screen sizes */
 .site-frame > header.nav-study .nav-icon{
@@ -353,32 +332,43 @@ body.site-frame{
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* Appearance palette icon matches other header icons */
-.site-frame > header.nav-study .appearance summary svg{
-  width: 22px;
-  height: 22px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  color: var(--ink);
-}
-.site-frame > header.nav-study .appearance summary svg *{
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+/* the three toolbar icons match the other header icons */
+.site-frame > header.nav-study .engine .icon-btn svg{
+  width: 19px;
+  height: 19px;
+  color: currentColor;
 }
 
 @media (max-width:900px){
   .nav-study .nav-actions{margin-left:auto}
 }
-@media (max-width:560px){
-  .nav-study .nav-actions{gap:4px}
-  .nav-study #navAuth{padding:0 8px;font-size:.82rem}
+@media (max-width:640px){
+  .nav-study .nav-actions{gap:6px}
+  .nav-study .engine{gap:1px;padding:3px;min-height:40px}
+  .nav-study .engine .icon-btn{width:30px;height:30px}
+  .site-frame > header.nav-study .engine .icon-btn svg{width:17px;height:17px}
+  .nav-study #navAuth{min-height:40px;padding:0 10px;font-size:.84rem}
+}
+/* phones: the toolbar goes flat so the bar still holds logo + sign-in + menu */
+@media (max-width:480px){
+  .nav-study .engine{
+    border:0;background:transparent;padding:0;gap:2px;min-height:auto;box-shadow:none
+  }
+  .nav-study .engine .icon-btn{
+    width:30px;height:30px;border:2px solid color-mix(in srgb,var(--ink) 20%,transparent)
+  }
+  .nav-study #navAuth{min-height:32px;padding:0 10px;font-size:.78rem;border-width:2px}
+}
+@media (max-width:420px){
+  .nav-study .engine .icon-btn{width:28px;height:28px}
+  .nav-study #navAuth{padding:0 8px;font-size:.74rem}
   .nav-study .wrap:has(> .burger){gap:6px}
+}
+/* 320–380px: everything shrinks one more notch so the bar never overflows */
+@media (max-width:380px){
+  .site-frame > header.nav-study .engine .icon-btn svg{width:15px;height:15px}
+  .nav-study .engine .icon-btn{width:26px;height:26px}
+  .nav-study #navAuth{padding:0 6px;font-size:.7rem;letter-spacing:-.01em}
 }
 @media (max-width:370px){
   .nav-study .logo{gap:0;font-size:.92rem}
@@ -540,4 +530,15 @@ body.site-frame{
   .site-frame .picker .card{padding:12px 13px}
   .site-frame .picker .card p{font-size:.86rem}
   .site-frame .hero{padding:18px 0 12px}
+}
+
+/* ═══ Compact header on phones ═══
+   Last in the sheet on purpose: the ≤700 block sets a 44px menu button,
+   so these overrides have to come after it to win. */
+@media (max-width:480px){
+  .site-frame > header.nav-study .burger{width:40px;height:40px;min-width:40px;min-height:40px}
+}
+@media (max-width:380px){
+  .site-frame > header.nav-study .burger{width:36px;height:36px;min-width:36px;min-height:36px}
+  .site-frame > header.nav-study .nav-actions{gap:3px}
 }
