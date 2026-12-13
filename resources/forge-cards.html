@@ -40,7 +40,7 @@
 .blobs{display:none!important}
 
 /* ═══ toolbar (below the kit nav; case-ladder pattern) ═══ */
-.tool{position:sticky;top:var(--nav-h);z-index:40;margin-left:var(--sb-w);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:margin .25s var(--ease),background .8s,top .2s}
+.tool{position:sticky;top:var(--nav-h);z-index:40;margin-left:calc(var(--sb-w) + 16px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:margin .25s var(--ease),background .8s,top .2s}
 body.nav-off .tool{top:0;margin-left:0}
 body.forge-nav-hidden .tool{margin-left:0}
 .tool .wrap{display:flex;align-items:center;gap:8px;padding:9px 16px;flex-wrap:wrap}
@@ -49,7 +49,7 @@ body.forge-nav-hidden .tool{margin-left:0}
 .tool .tool-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44ch}
 
 /* ═══ deck region ═══ */
-.forge-main{margin-left:var(--sb-w);padding:26px 24px 100px;font-size:.95rem;transition:margin .25s var(--ease)}
+.forge-main{margin-left:calc(var(--sb-w) + 16px);padding:26px 24px 100px;font-size:.95rem;transition:margin .25s var(--ease)}
 body.nav-off .forge-main{margin-left:0}
 body.forge-nav-hidden .forge-main{margin-left:0}
 
@@ -146,10 +146,10 @@ td strong,td b{color:var(--ink);font-weight:800}
 .forge-brand{position:absolute;bottom:3mm;right:12mm;font-family:var(--font-mono);font-size:5.5pt;font-weight:700;letter-spacing:.2em;color:var(--faint);text-transform:uppercase;transition:color .2s}
 .card:hover .forge-brand{color:var(--ink-2)}
 
-/* ═══ sidebar index ═══ */
-.forge-nav{position:fixed;left:0;top:0;bottom:0;width:var(--sb-w);z-index:41;background:var(--surface);border-right:var(--bw) solid var(--ink);display:flex;flex-direction:column;padding-top:var(--nav-h);transition:transform .25s var(--ease),padding-top .2s}
-body.nav-off .forge-nav{padding-top:0;box-shadow:var(--shadow)}
-body.forge-nav-hidden .forge-nav{transform:translateX(-102%)}
+/* ═══ sidebar index (floating scrollable card) ═══ */
+.forge-nav{position:fixed;left:16px;top:calc(var(--nav-h) + 16px);bottom:auto;max-height:calc(100vh - var(--nav-h) - 32px);width:var(--sb-w);z-index:41;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s var(--ease),top .2s,max-height .2s}
+body.nav-off .forge-nav{top:16px;max-height:calc(100vh - 32px)}
+body.forge-nav-hidden .forge-nav{transform:translateX(calc(-100% - 24px))}
 .forge-nav-head{padding:14px 14px 12px;border-bottom:2px solid var(--hair)}
 .forge-nav-title{font-family:var(--font-mono);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;align-items:center;gap:8px}
 .forge-nav-count{margin-left:auto;color:var(--on-accent);background:var(--c2);border:2px solid var(--ink);border-radius:999px;padding:0 8px;font-variant-numeric:tabular-nums}
@@ -200,8 +200,7 @@ body.forge-reading .reading-exit{display:inline-flex}
 body.forge-reading .kbd-hint{display:none}
 
 /* footer tracks the page canvas in both modes (dark band never reads as paper-white) */
-footer.foot{background:var(--bg);margin-left:var(--sb-w);transition:margin .25s var(--ease)}
-body.nav-off footer.foot,body.forge-nav-hidden footer.foot,body.forge-reading footer.foot{margin-left:0}
+footer.foot{background:var(--bg);position:relative;z-index:42}
 
 :focus-visible{outline:3px solid var(--c4);outline-offset:2px}
 
