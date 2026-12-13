@@ -23,8 +23,8 @@
 .faqitem summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 18px}
 .faqitem summary::-webkit-details-marker{display:none}
 .faqitem .rt{flex:1;min-width:0}
-.faqitem .t{font-family:var(--font-display);font-weight:var(--dw);text-transform:var(--case);font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.faqitem .d{color:var(--muted);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.faqitem .t{font-family:var(--font-display);font-weight:var(--dw);text-transform:var(--case);font-size:1.05rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.faqitem .d{color:var(--muted);font-size:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .faqitem .chev{width:26px;height:26px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;background:var(--c3);transition:transform .25s var(--ease)}
 .faqitem[open] .chev{transform:rotate(90deg)}
 .faqitem .body{display:flex;gap:12px;align-items:center;padding:0 18px 16px;flex-wrap:wrap}
@@ -56,16 +56,18 @@
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
     <nav class="links" aria-label="Main">
-      <a href="/library">Library</a>
+      <span class="navdrop navdrop-practice"><a href="/resources/medcore-question-bank">Practice</a><div class="navmenu"><a href="/resources/medcore-question-bank">Question Bank</a><a href="/resources/medcore-question-bank?view=build">Quiz Builder</a><a href="/resources/mock-sets">Mock Sets</a><a href="/library#past-papers-answer-keys">Past Papers</a></div></span>
+      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a><a href="/library#medcore-systems">MedCORE Systems</a></div></span>
       <a data-auth-only hidden href="/stats">Stats</a>
       <a href="/about">About</a>
     </nav>
     <div class="nav-actions">
+      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
       <details class="appearance">
         <summary aria-label="Appearance" title="Appearance"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/palette.svg#palette"/></svg></summary>
         <div class="engine" data-sv-engine></div>
       </details>
-      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -74,7 +76,7 @@
 <main class="wrap">
   <section class="hero">
     <div class="rv">
-      <p class="eyebrow">Private study library · six categories</p>
+      <p class="eyebrow">Private study library · <span id="catCount">7</span> categories</p>
       <h1 class="mega">Everything<br>the <span class="w2">exam</span> asks.<br>Nothing it <span class="w4">doesn't.</span></h1>
       <p class="lede">Books, drills and recalled papers — <span class="hl">cut to exactly what the exam demands</span>, kept current, kept exact. Nothing decorative. Pick a category, open a file, and get to work.</p>
       <div class="row"><a class="btn" href="/library">Open the library →</a><a class="btn alt" href="#standard">The standard</a></div>
@@ -91,13 +93,13 @@
             <span class="mcq-card-system">MED · RESP</span>
           </div>
           <p class="mcq-card-stem">A 60-year-old man with a 30 pack-year smoking history presents with progressive dyspnoea. His DLCO is significantly reduced. What pattern of COPD does this most likely represent?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q1 options">
+          <div class="mcq-card-opts" aria-label="Q1 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>Chronic bronchitis predominant</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Emphysema predominant</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>Asthma–COPD overlap</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Bronchiectasis</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
         <article class="mcq-card" data-index="1">
           <div class="mcq-card-head">
@@ -105,13 +107,13 @@
             <span class="mcq-card-system">SURG · GEN</span>
           </div>
           <p class="mcq-card-stem">A 34-year-old man has 12 hours of migratory right iliac fossa pain, anorexia and low-grade fever. Examination shows rebound tenderness at McBurney's point. What is the most likely diagnosis?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q2 options">
+          <div class="mcq-card-opts" aria-label="Q2 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>Acute appendicitis</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Diverticulitis</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>Crohn disease</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Mesenteric adenitis</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
         <article class="mcq-card" data-index="2">
           <div class="mcq-card-head">
@@ -119,13 +121,13 @@
             <span class="mcq-card-system">MED · CVS</span>
           </div>
           <p class="mcq-card-stem">A 58-year-old man has crushing central chest pain for 90 minutes with ST elevation in leads II, III and aVF. The nearest PCI centre is 3 hours away. What is the best first step?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q3 options">
+          <div class="mcq-card-opts" aria-label="Q3 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>Wait for troponin result</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Give morphine and observe</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>Administer fibrinolysis now</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Arrange outpatient angiogram</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
         <article class="mcq-card" data-index="3">
           <div class="mcq-card-head">
@@ -133,13 +135,13 @@
             <span class="mcq-card-system">MED · END</span>
           </div>
           <p class="mcq-card-stem">A 45-year-old woman has polyuria, polydipsia and 8 kg weight loss over 3 months. Random glucose is 19.4 mmol/L with urinary ketones. What is the most likely diagnosis?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q4 options">
+          <div class="mcq-card-opts" aria-label="Q4 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>Type 2 diabetes mellitus</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Type 1 diabetes mellitus</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>LADA</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Steroid-induced diabetes</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
         <article class="mcq-card" data-index="4">
           <div class="mcq-card-head">
@@ -147,13 +149,13 @@
             <span class="mcq-card-system">MED · RSP</span>
           </div>
           <p class="mcq-card-stem">A 22-year-old woman with asthma presents after 3 hours of worsening breathlessness despite repeated salbutamol. She speaks in short sentences, uses accessory muscles, RR 28/min, SpO₂ 91% on air. Which finding changes management?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q5 options">
+          <div class="mcq-card-opts" aria-label="Q5 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>PEF 80% predicted</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Ability to speak in full sentences</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>PEF below 50% predicted</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Heart rate 100/min</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
         <article class="mcq-card" data-index="5">
           <div class="mcq-card-head">
@@ -161,13 +163,13 @@
             <span class="mcq-card-system">MED · CNS</span>
           </div>
           <p class="mcq-card-stem">A 68-year-old man has sudden left-sided weakness and slurred speech that resolved completely after 25 minutes. Blood pressure is 176/104 mmHg. What is the most appropriate next step?</p>
-          <div class="mcq-card-opts" role="radiogroup" aria-label="Q6 options">
+          <div class="mcq-card-opts" aria-label="Q6 options">
             <button class="mcq-card-opt" data-a="0"><span class="let">A</span><span>Aspirin 300 mg now</span></button>
             <button class="mcq-card-opt" data-a="1"><span class="let">B</span><span>Start a statin only</span></button>
             <button class="mcq-card-opt" data-a="2"><span class="let">C</span><span>Admit for same-day specialist assessment</span></button>
             <button class="mcq-card-opt" data-a="3"><span class="let">D</span><span>Arrange MRI next week</span></button>
           </div>
-          <button class="mcq-card-cta" onclick="location.href='/library'">Open the question bank <span class="mcq-stack-arrow">→</span></button>
+          <a class="mcq-card-cta" href="/resources/medcore-question-bank" style="text-decoration:none">Open the question bank <span class="mcq-stack-arrow">→</span></a>
         </article>
       </div>
       <div class="mcq-stack-nav">
@@ -281,7 +283,6 @@
   </nav>
   <div class="foot-legal">
     <span>© 2026 MedCoreX. All rights reserved. · Developed by AHMDZAFR</span>
-    <span>·</span>
     <span>read · learn · repeat</span>
   </div>
 </div></footer>

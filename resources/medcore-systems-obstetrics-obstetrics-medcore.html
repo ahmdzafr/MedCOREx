@@ -446,16 +446,18 @@
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
     <nav class="links" aria-label="Main">
-      <a href="/library">Library</a>
+      <span class="navdrop navdrop-practice"><a href="/resources/medcore-question-bank">Practice</a><div class="navmenu"><a href="/resources/medcore-question-bank">Question Bank</a><a href="/resources/medcore-question-bank?view=build">Quiz Builder</a><a href="/resources/mock-sets">Mock Sets</a><a href="/library#past-papers-answer-keys">Past Papers</a></div></span>
+      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a><a href="/library#medcore-systems">MedCORE Systems</a></div></span>
       <a data-auth-only hidden href="/stats">Stats</a>
       <a href="/about">About</a>
     </nav>
     <div class="nav-actions">
+      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
       <details class="appearance">
         <summary aria-label="Appearance" title="Appearance"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/palette.svg#palette"/></svg></summary>
         <div class="engine" data-sv-engine></div>
       </details>
-      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -4892,7 +4894,6 @@
   </nav>
   <div class="foot-legal">
     <span>© 2026 MedCoreX. All rights reserved. · Developed by AHMDZAFR</span>
-    <span>·</span>
     <span>read · learn · repeat</span>
   </div>
 </div></footer>

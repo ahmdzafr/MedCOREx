@@ -65,12 +65,12 @@
 .prose-card .lede{color:var(--ink);font-size:1.1rem}
 @media (max-width:900px){.facts3{grid-template-columns:1fr}}
 /* ── stats page ── */
-main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);padding-block:clamp(14px,2.4vh,30px)}
+main.wrap,.site-frame > main.wrap{min-height:calc(100dvh - var(--header-h, 66px));display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);padding-block:clamp(14px,2.4vh,30px)}
 .statshead{width:min(1080px,100%);margin:0 auto}
 .statshead h1{font-size:clamp(2rem,5vh,3.4rem);text-shadow:var(--title-shadow);margin:4px 0 0;line-height:1}
 .statshead-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:6px}
 .statshead-meta .lede{margin:0;max-width:60ch}
-.statgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;width:min(1080px,100%);margin:0 auto}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;width:min(1080px,100%);margin:0 auto}
 .statgrid .card{padding:clamp(10px,1.6vh,16px) 16px}
 .statgrid .num{font-family:var(--font-display);font-weight:var(--dw);font-size:clamp(1.5rem,4vh,2.25rem);line-height:1}
 .statgrid .lbl{font-weight:700;font-size:.85rem;margin-top:5px}
@@ -78,7 +78,7 @@ main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:
 .statsrow{flex:1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;width:min(1080px,100%);margin:0 auto}
 .statscol{display:grid;gap:12px}
 .statscol .card{padding:14px 16px}
-#subjList{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 24px}
+#subjList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
 .subjrow{display:grid;gap:6px;padding:0;border-bottom:0}
 .subjrow .r1{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:.92rem;align-items:baseline}
 .subjrow .min{font-size:.76rem;color:var(--muted);white-space:nowrap}
@@ -89,7 +89,7 @@ main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:
 .rnote{font-size:.84rem;color:var(--muted);margin-top:4px;max-width:34ch}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chipx{border:2px solid var(--ink);border-radius:999px;background:var(--bg);padding:.38em .9em;font-weight:700;font-size:.82rem}
-.empty-state{display:grid;justify-items:start;gap:8px;padding:14px 16px;border:1.5px dashed color-mix(in srgb,currentColor 25%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c1,#6b5bd6) 5%,transparent);width:100%}
+.empty-state{display:grid;justify-items:start;gap:8px;padding:14px 16px;border:1.5px dashed color-mix(in srgb,currentColor 25%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c4) 5%,transparent);width:100%}
 .empty-state p{margin:0;font-size:.88rem;opacity:.78}
 .empty-icon{font-size:1.1rem;opacity:.6;line-height:1}
 .empty-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -120,16 +120,18 @@ main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:
   <div class="wrap">
     <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
     <nav class="links" aria-label="Main">
-      <a href="/library">Library</a>
+      <span class="navdrop navdrop-practice"><a href="/resources/medcore-question-bank">Practice</a><div class="navmenu"><a href="/resources/medcore-question-bank">Question Bank</a><a href="/resources/medcore-question-bank?view=build">Quiz Builder</a><a href="/resources/mock-sets">Mock Sets</a><a href="/library#past-papers-answer-keys">Past Papers</a></div></span>
+      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a><a href="/library#medcore-systems">MedCORE Systems</a></div></span>
       <a data-auth-only hidden href="/stats" aria-current="page">Stats</a>
       <a href="/about">About</a>
     </nav>
     <div class="nav-actions">
+      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
       <details class="appearance">
         <summary aria-label="Appearance" title="Appearance"><svg width="22" height="22" aria-hidden="true" focusable="false"><use href="/assets/icons/palette.svg#palette"/></svg></summary>
         <div class="engine" data-sv-engine></div>
       </details>
-      <span class="nav-account"><a href="/login" id="navAuth">Sign in</a></span>
+      <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -171,7 +173,6 @@ main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:
   </nav>
   <div class="foot-legal">
     <span>© 2026 MedCoreX. All rights reserved. · Developed by AHMDZAFR</span>
-    <span>·</span>
     <span>read · learn · repeat</span>
   </div>
 </div></footer>
@@ -246,10 +247,10 @@ main.wrap{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;gap:
     var coverage=bankTotal?solved/bankTotal:0; var best=stats.best||0;
     var cards=[[solved,'MCQs solved',solved+' of '+bankTotal],[acc+'%','Accuracy',right+' correct of '+solved],[best,'Best streak','in a row'],[minutes,'Minutes practised','timer on this browser'],[touched+'/6','Topics studied','subjects started']];
     document.getElementById('cards').innerHTML=cards.map(function(c,i){return '<div class="card" style="--accent:var(--c'+(i%4+1)+')"><div class="num">'+c[0]+'</div><div class="lbl">'+c[1]+'</div><div class="sub">'+esc(c[2])+'</div></div>';}).join('');
-    document.getElementById('subjList').innerHTML=rows.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0;return '<div class="subjrow"><div class="r1"><span>'+esc(r.name)+'</span><span class="min">'+r.min+' min</span></div><div class="prog" aria-label="'+r.done+' of '+r.bank+'"><i class="g" style="width:'+Math.min(100,r.bank?r.done/r.bank*100:0)+'%"></i></div><div class="r2"><span>'+r.done+' / '+r.bank+' solved</span><span>'+(r.done?pct+'% right':'not started')+'</span></div></div>';}).join('');
+    document.getElementById('subjList').innerHTML=rows.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0,w=r.bank?Math.min(100,r.done/r.bank*100):0;return '<div class="subjrow"><div class="r1"><span>'+esc(r.name)+'</span><span class="min">'+r.min+' min</span></div><div class="prog" aria-label="'+r.done+' of '+r.bank+'"><i class="g" style="width:'+w+'%;'+(r.done?'min-width:4px':'')+'"></i></div><div class="r2"><span>'+r.done+' / '+r.bank+' solved</span><span>'+(r.done?pct+'% right':'not started')+'</span></div></div>';}).join('');
     var score=Math.round(100*(0.5*acc/100+0.5*Math.min(1,coverage*5)));
     var band=score<40?'Warm-up zone':score<60?'Building':score<75?'Sharp':score<88?'Exam-ready':'Dangerous';
-    document.getElementById('rScore').textContent=score; document.getElementById('rBand').textContent=band; document.getElementById('rNote').textContent='Blend of accuracy ('+acc+'%) and coverage ('+Math.round(coverage*100)+'% of the bank).';
+    document.getElementById('rScore').textContent=score; document.getElementById('rBand').textContent=band; document.getElementById('rNote').textContent='Blend of accuracy ('+acc+'%) and coverage ('+(coverage*100).toFixed(1)+'% of the bank).';
     var focus=rows.filter(function(r){return r.done>=5;}).sort(function(a,b){return (a.g/a.done)-(b.g/b.done);}).slice(0,3);
     if(!focus.length)focus=rows.slice().sort(function(a,b){return a.done-b.done;}).slice(0,3);
     document.getElementById('focusBox').innerHTML=focus.map(function(r){var pct=r.done?Math.round(r.g/r.done*100):0,cls=r.done?(pct<60?'bad':'good'):'';return '<div class="focusli"><span>'+esc(r.name)+'</span><span class="acc '+cls+'">'+(r.done?pct+'% right · '+r.r+' to redo':'not started')+'</span></div>';}).join('');

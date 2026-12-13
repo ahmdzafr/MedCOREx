@@ -10,7 +10,6 @@
 /* One font request for the whole site: the mono label voice of
    House Rules 1.1 (Geist Mono). Display/body stay system faces —
    the engine owns those and remixes them per theme. */
-@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&display=swap');
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -93,7 +92,7 @@ h3{font-size:1.25rem}
 .links a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .navdrop{position:relative;display:inline-block;padding-bottom:4px;margin-bottom:-4px}
 .navmenu{position:absolute;top:100%;left:0;min-width:245px;background:var(--surface);border:var(--bw) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px;display:none;flex-direction:column;gap:2px;z-index:70}
-.navdrop:hover .navmenu,.navdrop:focus-within .navmenu{display:flex}
+.navdrop:hover .navmenu,.navdrop:focus-within .navmenu,.navdrop.open .navmenu{display:flex}
 .navmenu a{text-decoration:none;font-weight:700;padding:.55em .8em;border-radius:var(--pill);border:2px solid transparent;white-space:nowrap;font-size:.88rem;transition:background .15s}
 .navmenu a:hover{background:var(--c2);border-color:var(--ink);transform:none}
 .navmenu a.all{background:var(--ink);color:var(--bg)}
@@ -102,7 +101,7 @@ h3{font-size:1.25rem}
 /* the ENTIRE button responds: a transparent layer squares off the rounded corners,
    so every pixel of the 34px footprint is a live hit target (border-radius clips pointer events) */
 .icon-btn::after,.nav-tog::after{content:"";position:absolute;inset:-4px;border-radius:11px}
-.icon-btn:hover{transform:rotate(180deg) scale(1.1)}
+.icon-btn:hover{transform:translateY(-2px)}
 .icon-btn:active{transform:scale(.86)}
 .icon-btn:focus-visible,.nav-tog:focus-visible{outline:2px solid var(--focus,var(--c4));outline-offset:2px}
 .icon-btn[aria-pressed=true]{background:var(--c4)}
@@ -157,8 +156,8 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
 .mcq-stack-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .mcq-stack-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:var(--bw) solid var(--line);border-radius:var(--pill);background:var(--surface);color:var(--muted);font:700 11px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
 .mcq-stack-title{font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,1.4rem);font-weight:var(--dw);text-transform:var(--case);letter-spacing:var(--track);margin:0;color:var(--ink)}
-.mcq-deck{position:relative;min-height:420px}
-.mcq-card{position:absolute;inset:0;width:100%;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;opacity:0;transform:translateY(16px) scale(0.97);z-index:1;pointer-events:none;transition:transform .5s var(--ease),opacity .5s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),z-index 0s}
+.mcq-deck{display:grid;position:relative;min-height:420px}
+.mcq-card{position:relative;inset:auto;grid-area:1/1;width:100%;background:var(--surface);border:var(--bw) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;opacity:0;transform:translateY(16px) scale(0.97);z-index:1;pointer-events:none;transition:transform .5s var(--ease),opacity .5s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),z-index 0s}
 .mcq-card.active{z-index:10;opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 .mcq-card.stack-under{z-index:9;transform:translateY(14px) scale(0.985);opacity:0.82;pointer-events:none}
 .mcq-card:hover{transform:translate(-2px,-2px) scale(1);box-shadow:var(--shadow-hover);border-color:var(--ink)}
@@ -243,7 +242,7 @@ footer.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);tran
 @media (max-width:480px){
   .nav .wrap{padding:0 12px}
   .nav .logo{font-size:1.05rem}
-  .nav .mark{width:32px;height:32px;font-size:.8rem}
+  .nav .logo-mark{width:32px;height:32px;font-size:.8rem}
   .engine{gap:5px;padding:3px}
   .icon-btn{width:30px;height:30px}
   .nav-tog{width:28px;height:28px}
@@ -292,7 +291,7 @@ body.site-frame{
   }
 }
 .nav-study .nav-actions{display:flex;justify-self:end;align-items:center;gap:12px}
-.nav-study .nav-account{display:flex;align-items:center}
+.nav-study .nav-account{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
 .nav-study #navAuth,.nav-study .appearance summary{
   display:flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:0 14px;border:2px solid var(--ink);
@@ -379,7 +378,6 @@ body.site-frame{
   .site-frame > header.nav-study .logo{min-width:0;font-size:1.05rem}
   .site-frame > header.nav-study .logo-mark{width:30px;height:30px;flex:none}
   .site-frame > header.nav-study .nav-actions{gap:4px;min-width:0}
-  .site-frame > header.nav-study .burger{min-height:44px}
   .site-frame > header.nav-study .burger{min-height:44px}
   .site-frame > header.nav-study .burger{min-width:44px;flex:none}
 
@@ -475,7 +473,7 @@ body.site-frame{
   .site-frame .quote{margin-top:32px;padding:26px 18px}
   .site-frame .card{padding:18px}
   .site-frame .faqitem summary{padding:13px 15px}
-  .site-frame .foot{margin-top:38px}
+  .site-frame > footer.foot{margin-top:38px}
 }
 
 @media (max-width:700px){
@@ -488,7 +486,7 @@ body.site-frame{
   .site-frame .lede{margin-bottom:12px}
   .site-frame .section-head h2{font-size:clamp(1.5rem,6vw,2.1rem)}
   .site-frame .quote p{font-size:clamp(1.05rem,4.4vw,1.5rem)}
-  .site-frame .foot{margin-top:30px}
+  .site-frame > footer.foot{margin-top:30px}
   .site-frame .foot-in{padding:14px 0 18px}
 }
 

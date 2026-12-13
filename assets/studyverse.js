@@ -91,18 +91,14 @@ function makeTheme(){
     '--bg':hsl(h+offs[1]*.25,rand(70,95),rand(93,96)),
     '--surface':hsl(h,100,rand(98.5,99.5)),
     '--ink':hsl(h+200,rand(35,60),rand(9,15)),
-    '--font-display':d.f,'--dw':d.w,'--case':d.c,'--track':d.t,
-    '--font-body':pick(BODY),
-    '--radius':pick(['0px','6px','10px','16px','22px']),
-    '--bw':pick(['1px','2px','3px']),
     '--shadow':sh[0],'--shadow-hover':sh[1],
-    '--title-shadow':pick(['2px 2px 0 var(--c2)','3px 3px 0 var(--c3)','none','-2px 2px 0 var(--c1)']),
-    '--tilt':pick(['0deg','-1deg','1.2deg','-2deg'])},
+    '--title-shadow':pick(['2px 2px 0 var(--c2)','3px 3px 0 var(--c3)','none','-2px 2px 0 var(--c1)'])},
     darkVars:makeDarkPalette()};
 }
 let current;
 function hue(v){const m=String(v).match(/hsl\(\s*([\d.]+)/);return m?+m[1]:0}
 function paint(){
+  if(!current) return;
   const r=document.documentElement;
   if(r.dataset.theme!=='dark') DARK_PALETTE_KEYS.forEach(k=>r.style.removeProperty(k));
   Object.entries(current.vars).forEach(([k,v])=>r.style.setProperty(k,v));
@@ -113,7 +109,7 @@ function paint(){
   const tn=document.getElementById('themeName'); if(tn) tn.textContent=current.name;
   try{document.dispatchEvent(new CustomEvent('sv:theme',{detail:{theme:current,mode:r.dataset.theme}}))}catch(e){}
 }
-function applyTheme(t){ current=t; paint(); }
+function applyTheme(t){ current=t; if(t) paint(); }
 const MKEY='mx-mode';
 function initMode(){
   let m=null; try{m=localStorage.getItem(MKEY)}catch(e){}
@@ -143,15 +139,7 @@ function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burs
 document.addEventListener('click',e=>{
   const target=e.target instanceof Element?e.target.closest('button'):null;
   if(target?.id==='remixBtn') remix();
-  if(target?.id==='lockBtn'){ LOCK=LOCK?null:current; saveLock(); syncLock(); }
-});
-addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
-  if(document.querySelector('dialog[open]'))return;
-  if(e.key==='t'||e.key==='T') remix();
-});
-applyTheme(LOCK||makeTheme());
+applyTheme(LOCK||null);
 initMode();
 
 let tt;
@@ -212,21 +200,6 @@ function fillChips(){
     el.dataset.svDone='1';
   });
 }
-/* Library hover menu in the nav — the shelves, one hover away (catbar's job, moved to the kit) */
-const PRACTICE_LINKS=[['Question Bank','/resources/medcore-question-bank'],['Quiz Builder','/resources/medcore-question-bank?view=build'],['Mock Sets','/resources/mock-sets'],['Past Papers','/library#past-papers-answer-keys']];
-const SHELVES=[['Forge Cards','forge-cards'],['Case Ladder','case-ladder'],['MedCORE Systems','medcore-systems']];
-function buildNavMenu(){
-  const a=document.querySelector('.links a[href="/library"]');
-  if(!a||a.parentNode.classList.contains('navdrop'))return;
-  if(!document.querySelector('.links .navdrop-practice')){
-    const pw=document.createElement('span');pw.className='navdrop navdrop-practice';
-    pw.innerHTML='<a href="/resources/medcore-question-bank">Practice</a><div class="navmenu">'+PRACTICE_LINKS.map(function(p){return '<a href="'+p[1]+'">'+p[0]+'</a>'}).join('')+'</div>';
-    a.parentNode.insertBefore(pw,a);
-  }
-  const w=document.createElement('span');w.className='navdrop';
-  a.parentNode.insertBefore(w,a);w.appendChild(a);
-  w.insertAdjacentHTML('beforeend','<div class="navmenu"><a class="all" href="/library">All Resources</a>'+SHELVES.map(function(s){return '<a href="/library#'+s[1]+'">'+s[0]+'</a>'}).join('')+'</div>');
-}
 /* Topbar hide/show — one chevron in the engine cluster, a restore pill when hidden.
    Preference is remembered across pages (medcore.nav). */
 function applyNav(on){
@@ -273,32 +246,46 @@ function buildNavToggle(){
   try{ on=localStorage.getItem('medcore.nav')!=='off'; }catch(e){}
   applyNav(on);
 }
-/* Burger — phones only (≤900px CSS hides it). The kit injects the button into
-   every topbar; desktop keeps the symmetric thirds grid untouched. */
-function buildBurger(){
-  const wrap=document.querySelector('.nav .wrap');
-  if(!wrap||wrap.querySelector('.burger'))return;
-  wrap.insertAdjacentHTML('beforeend','<button class="burger" type="button" aria-label="Menu" aria-expanded="false">'+
-    '<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 18h16"/></svg></button>');
-  const nav=wrap.closest('.nav'), btn=wrap.querySelector('.burger'), links=wrap.querySelector('.links');
-  if(links){
+/* Wire existing .burger and tap-to-open .navdrop menus */
+function wireNavInteractions(){
+  const nav=document.querySelector('.nav');
+  if(!nav)return;
+  const btn=nav.querySelector('.burger'), links=nav.querySelector('.links');
+  if(btn&&links){
     if(!links.id)links.id='siteNavLinks';
     btn.setAttribute('aria-controls',links.id);
+    function set(open){
+      nav.classList.toggle('burger-open',open);
+      btn.setAttribute('aria-expanded',String(open));
+    }
+    btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('burger-open'));});
+    links.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
   }
-  function set(open){
-    nav.classList.toggle('burger-open',open);
-    btn.setAttribute('aria-expanded',String(open));
-  }
-  btn.addEventListener('click',function(e){e.stopPropagation();set(!nav.classList.contains('burger-open'));});
-  /* any link click closes — matters for QB hash routing where no navigation fires */
-  if(links)links.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
-  document.addEventListener('click',function(e){if(!nav.contains(e.target))set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+  nav.querySelectorAll('.navdrop').forEach(function(drop){
+    const trigger=drop.querySelector(':scope > a');
+    if(!trigger)return;
+    trigger.addEventListener('click',function(e){
+      if(window.matchMedia('(hover: none)').matches||!drop.classList.contains('open')){
+        if(window.matchMedia('(hover: none)').matches){
+          e.preventDefault();
+          e.stopPropagation();
+          const wasOpen=drop.classList.contains('open');
+          nav.querySelectorAll('.navdrop.open').forEach(function(d){d.classList.remove('open');});
+          if(!wasOpen)drop.classList.add('open');
+        }
+      }
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(!e.target.closest('.navdrop'))nav.querySelectorAll('.navdrop.open').forEach(function(d){d.classList.remove('open');});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape')nav.querySelectorAll('.navdrop.open').forEach(function(d){d.classList.remove('open');});
+  });
 }
 function boot(){
-  const account=document.querySelector('.nav-actions > .nav-account');
-  const appearance=account?.parentElement.querySelector(':scope > .appearance');
-  if(appearance)appearance.before(account);
   if(!document.querySelector('.blobs')){
     document.body.insertAdjacentHTML('afterbegin',
       '<div class="blobs" aria-hidden="true"><div class="blob"></div><div class="blob"></div><div class="blob"></div></div>');
@@ -310,9 +297,8 @@ function boot(){
     document.body.insertAdjacentHTML('beforeend','<div class="toast" id="toast" role="status"></div>');
   }
   fillChips();
-  buildNavMenu();
   buildNavToggle();
-  buildBurger();
+  wireNavInteractions();
   paint(); syncLock(); syncMode();   /* name/lock/mode state onto the freshly filled chip */
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);
