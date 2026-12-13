@@ -1,0 +1,15 @@
+/* MedCoreX · InkCandy token bridge for legacy Studyverse pages */
+:root{
+  --bg:var(--paper,#FAF8F5);
+  --surface:var(--card,#FFFFFF);
+  --well:var(--paper-2,#F3EFE8);
+  --muted:var(--ink-2,#4A4658);
+  --faint:var(--ink-3,#7A758A);
+  --hair:var(--line-soft,rgba(20,18,26,.12));
+  --c1:var(--violet,#6B5BD6);
+  --c2:var(--mint,#1EA87A);
+  --c3:var(--sun,#E6A817);
+  --c4:var(--coral,#E2554B);
+  --ok:var(--mint,#1EA87A);
+  --bad:var(--coral,#E2554B);
+}
