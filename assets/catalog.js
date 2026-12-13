@@ -9,7 +9,7 @@ const CATS=["Forge Cards","MedCORE Question Bank","Quiz Builder","Mock Sets","Ca
 const HUES={'Forge Cards':'var(--c1)','MedCORE Question Bank':'var(--c3)','Quiz Builder':'var(--c3)','Mock Sets':'var(--c3)','Case Ladder':'var(--c3)','Past Papers & Answer Keys':'var(--c2)','MedCORE Systems':'var(--c2)'}
 const Items=[
 
-{t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"forge-master.html",k:1181.4},
+{t:"Forge Cards",d:"100 high-yield cards",c:"Forge Cards",f:"forge-cards.html",k:1181.4},
 {t:"MedCORE Question Bank",d:"Six subject groups · merged test series and main question bank",c:"MedCORE Question Bank",f:"medcore-question-bank.html",k:5301.1},
 {t:"Quiz Builder",d:"Filter by subject, discipline, or system and build a randomized set",c:"Quiz Builder",f:"custom-quiz-builder.html",href:"/resources/medcore-question-bank?view=build"},
 {t:"Mock Sets",d:"Fresh mock sets · 25 single-best-answer questions per set · five-layer breakdown",c:"Mock Sets",f:"mock-sets.html",k:531.2},

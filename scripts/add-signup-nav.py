@@ -28,7 +28,7 @@ PAGES = [
     "resources/case-ladder-interactive.html",
     "resources/dec-2025-answer-key.html",
     "resources/dec-2025-recalled-key.html",
-    "resources/forge-master.html",
+    "resources/forge-cards.html",
     "resources/june-2025-answer-key.html",
     "resources/may-2026-mcq-breakdown.html",
     # Camp B pages transformed to shell:

@@ -40,9 +40,11 @@
 .blobs{display:none!important}
 
 /* ═══ toolbar (below the kit nav; case-ladder pattern) ═══ */
-.tool{position:sticky;top:var(--nav-h);z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:background .8s,top .2s}
-body.nav-off .tool{top:0}
-.tool .wrap{display:flex;align-items:center;gap:9px;padding:9px 0;flex-wrap:wrap}
+.tool{position:sticky;top:var(--nav-h);z-index:40;margin-left:var(--sb-w);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:var(--bw) solid var(--ink);transition:margin .25s var(--ease),background .8s,top .2s}
+body.nav-off .tool{top:0;margin-left:0}
+body.forge-nav-hidden .tool{margin-left:0}
+.tool .wrap{display:flex;align-items:center;gap:8px;padding:9px 16px;flex-wrap:wrap}
+.tool .wrap button,.tool .wrap a{min-height:36px}
 .tool .grow{flex:1}
 .tool .tool-status{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44ch}
 
@@ -205,12 +207,16 @@ footer.foot{background:var(--bg)}
 /* ═══ phones ≤900px: drawer becomes an overlay ═══ */
 @media screen and (max-width:900px){
   :root{--nav-h:65px}
+  .tool{margin-left:0}
+  .tool .wrap{padding:8px 12px;gap:6px}
   .forge-main{margin-left:0;padding:18px 14px 90px}
   body.forge-reading .forge-main{margin-left:0}
-  .forge-nav{transform:translateX(-104%);width:min(300px,86vw);box-shadow:var(--shadow-hover)}
+  .forge-nav{transform:translateX(-104%);width:min(300px,86vw);z-index:60;box-shadow:var(--shadow-hover)}
+  .drawer-scrim{z-index:55}
   body.nav-open .forge-nav{transform:none}
   body.forge-nav-hidden .forge-nav{transform:translateX(-104%)}
-  .tool .tool-status{max-width:26ch}
+  .tool .tool-status{max-width:100%;font-size:.62rem}
+  .kbd-hint{display:none}
 }
 /* ═══ phones ≤640px: single-column zones / 16px reading text ═══ */
 @media screen and (max-width:640px){
