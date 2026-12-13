@@ -22,7 +22,7 @@ PAGES = [
     "404.html",
     "resources/index.html",
     "resources/grand-mock-five-layer-breakdowns/index.html",
-    "resources/medcore-fresh-mock-bank/index.html",
+    "resources/mock-sets/index.html",
     "resources/medcore-prediction-exam/index.html",
     "resources/medcore-question-bank/index.html",
     "resources/case-ladder-interactive.html",

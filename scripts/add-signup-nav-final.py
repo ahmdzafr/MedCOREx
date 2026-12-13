@@ -7,7 +7,7 @@ ROOT = Path("/Users/ahmdzafr/Documents/MedCoreX")
 
 PAGES = {
     "resources/grand-mock-five-layer-breakdowns/index.html": '''      <a href="/library#mocks-drills">Mocks & Drills</a>''',
-    "resources/medcore-fresh-mock-bank/index.html": '''      <a href="/library#mocks-drills">Mocks & Drills</a>''',
+    "resources/mock-sets/index.html": '''      <a href="/library#mocks-drills">Mocks & Drills</a>''',
     "resources/medcore-prediction-exam/index.html": '''      <a href="#/" id="navExam" aria-current="page">Prediction Exam</a>''',
     "resources/medcore-question-bank/index.html": '''      <a href="/library#mocks-drills">Mocks & Drills</a>''',
 }
