@@ -35,3 +35,21 @@ html[data-theme=dark]{--on-accent:#0d0d0d}
   --pill:min(var(--radius),999px);
   --ok:#328b83; --bad:#f2385a;
 }
+
+/* ═══ Dark mode — one complete palette, same token names ═══
+   The engine can remix accents on top; until it does, these keep
+   the kit readable in dark. Scoped to both switches so look.js
+   (data-mode) and the Studyverse engine (data-theme) agree. */
+html[data-theme="dark"],html[data-mode="dark"]{
+  --bg:#0e1023; --surface:#1a1d3d;
+  --ink:#f4f2ff;
+  --c1:#ff6ea9; --c2:#ffc53d; --c3:#5cc8ff; --c4:#8b7cff;
+  --muted:color-mix(in srgb,var(--ink) 68%,var(--bg));
+  --line:color-mix(in srgb,var(--ink) 20%,transparent);
+  --shadow:4px 4px 0 rgba(4,4,12,.7);
+  --shadow-hover:7px 7px 0 rgba(4,4,12,.8);
+  --title-shadow:2px 2px 0 rgba(4,4,12,.7);
+  --ok:#34d399; --bad:#ff6ea9;
+  --on-accent:#0d0d0d;
+  color-scheme:dark;
+}

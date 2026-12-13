@@ -6,7 +6,7 @@ Live site: https://medcorex.pages.dev
 
 ## Features
 
-- 19 study resources across five categories: Forge Cards, Mocks & Drills, Past Papers & Answer Keys, Magic Tables, and MedCORE Systems.
+- 9 study resources across six categories: Forge Cards, the Question Bank, the Quiz Builder, Mock Sets, Case Ladder, and Past Papers & Answer Keys.
 - Custom quizzes filtered by subject group, discipline, and system, with a live unique-question count.
 - Subject-based question practice with explanations, flags, timers, and statistics.
 - Five explanation layers: concept, discriminator, examiner trap, rule, and incorrect-option analysis. Hooks are optional bonus content.

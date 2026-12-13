@@ -126,7 +126,9 @@ document.addEventListener('click',e=>{
   if(target?.id==='modeBtn'){
     const n=document.documentElement.dataset.theme==='dark'?'light':'dark';
     document.documentElement.dataset.theme=n;
-    try{localStorage.setItem(MKEY,n)}catch(err){}
+    document.documentElement.dataset.mode=n;
+    try{localStorage.setItem(MKEY,n);localStorage.setItem('medcorex.mode',n);}catch(err){}
+    window.dispatchEvent(new CustomEvent('mcx:mode',{detail:n}));
     syncMode(); paint();
   }
 });
@@ -139,6 +141,7 @@ function remix(){applyTheme(makeTheme()); if(LOCK){LOCK=current;saveLock()} burs
 document.addEventListener('click',e=>{
   const target=e.target instanceof Element?e.target.closest('button'):null;
   if(target?.id==='remixBtn') remix();
+});
 applyTheme(LOCK||null);
 initMode();
 

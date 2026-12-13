@@ -21,8 +21,6 @@
 .portal{display:none;padding-bottom:80px}
 .portal.active{display:block}
 .portal.active .rv{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
-/* nav */
-.nav{position:sticky;top:0;z-index:50;padding:12px 0;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
 /* category bar — the portal menu */
 .catbar{position:sticky;top:64px;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
 .catbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
@@ -52,8 +50,6 @@
 .empty{grid-column:1/-1;text-align:center;padding:50px}
 /* toast + confetti */
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,calc(100% + 90px));background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:transform .5s var(--ease);box-shadow:4px 4px 0 var(--c1)}
-/* footer */
-.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);transition:background .8s}
 @media (max-width:900px){.links{order:3;width:100%}.catbar{top:110px}}
 @media print{.nav,.catbar,.blobs,.toast,.btn,.icon-btn{display:none!important}.portal{display:block!important;break-after:page}.card{box-shadow:none;break-inside:avoid}.portal .rv{animation:none!important}}
 .facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -75,7 +71,7 @@
     <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
     <nav class="links" aria-label="Main">
       <span class="navdrop navdrop-practice"><a href="/resources/medcore-question-bank">Practice</a><div class="navmenu"><a href="/resources/medcore-question-bank">Question Bank</a><a href="/resources/medcore-question-bank?view=build">Quiz Builder</a><a href="/resources/mock-sets">Mock Sets</a><a href="/library#past-papers-answer-keys">Past Papers</a></div></span>
-      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a><a href="/library#medcore-systems">MedCORE Systems</a></div></span>
+      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a></div></span>
       <a data-auth-only hidden href="/stats">Stats</a>
       <a href="/about">About</a>
     </nav>
@@ -94,19 +90,19 @@
 <main class="wrap">
   <div class="section-head rv">
     <div><p class="eyebrow">The house</p><h2>About</h2></div>
-    <p class="muted">What this place is, why it's locked, and how it treats the person who signs in.</p>
+    <p class="muted">A private library, one exam, and a rule that survives every revision.</p>
   </div>
   <div class="facts3">
-    <div class="card hov stat rv" style="--i:0"><div class="num">7</div><div class="lbl">categories · one sign-in opens all</div></div>
-    <div class="card hov stat rv" style="--i:1"><div class="num">1</div><div class="lbl">standard · held without exception</div></div>
-    <div class="card hov stat rv" style="--i:2"><div class="num">0</div><div class="lbl">ads · nothing tracks you here</div></div>
+    <div class="card hov stat rv" style="--i:0"><div class="num">6</div><div class="lbl">categories · one sign-in opens all</div></div>
+    <div class="card hov stat rv" style="--i:1"><div class="num">9</div><div class="lbl">files · every one earned its place</div></div>
+    <div class="card hov stat rv" style="--i:2"><div class="num">0</div><div class="lbl">trackers · nothing follows you out</div></div>
   </div>
-  <div class="card rv prose-card" style="margin-top:22px"><p class="lede" style="margin:0">MedCoreX is a private study library: one person's preparation, organised with intent and opened to a small set of readers. Every file here was built the same way — backward from the exam itself, forward into books, drills and papers.</p></div>
-  <div class="card hov prose-card rv" style="--i:1;margin-top:18px"><h3>The door</h3><p>The catalogue is open to anyone who looks — walk in and browse everything. Opening a file takes one free account: it takes a minute, it costs nothing, and it keeps your progress with you. The door stands open; the books wait behind a name.</p></div>
-  <div class="card hov prose-card rv" style="--i:2;margin-top:18px"><h3>The standard</h3><p><b>The syllabus is the spine.</b> Scope comes from the official syllabus — never from memory, never from whichever textbook happened to be open. If it isn't on the syllabus, it doesn't earn screen time, however interesting it is.</p> <p><b>MCQs are the bloodstream.</b> The exam is a hundred multiple-choice questions, so practice runs through everything here. Exposure is measured in questions attempted, not pages read.</p> <p><b>The error log is sacred.</b> Every wrong answer earns a written record: the date, the source, your answer, the correct one, and the discriminator you missed. Reading explanations is not the work. Naming why you missed it is.</p></div>
-  <div class="card hov prose-card rv" style="--i:3;margin-top:18px"><h3>What's in it</h3><p>Seven groups carrying the full collection: complete system books from cardiology to ophthalmology, a merged question bank across six subject groups, every recalled past-paper session with its verified key, the intelligence layer that says what the next paper will test, and quick-reference sheets built for the last night before.</p></div>
-  <div class="card hov prose-card rv" style="--i:4;margin-top:18px"><h3>Your data</h3><p>Your account holds your email, your username and your progress — nothing more. No profiles built from your reading, no analytics, no third-party scripts, no advertising of any kind. You sign in, you study, you leave — the house keeps your numbers and nothing else.</p></div>
-  <div class="card hov prose-card rv" style="--i:5;margin-top:18px"><h3>Copyright</h3><p>Everything under this roof — the files, the layout, the house standard itself — is © 2026 MedCoreX. All rights reserved. If you'd like to share the library, share the link, not the books.</p></div>
+  <div class="card rv prose-card" style="margin-top:22px"><p class="lede" style="margin:0">MedCoreX is a private study library: one physician's preparation, organised with intent and opened to a small set of readers. Every file here began as a real exam question — then became a drill, a paper, or a note that stopped the same mistake happening twice. Nothing was added to fill a shelf.</p></div>
+  <div class="card hov prose-card rv" style="--i:1;margin-top:18px"><h3>How it works</h3><p><b>The syllabus sets the scope.</b> Every study block maps to an official syllabus line. If a line doesn't exist, the topic doesn't get screen time, however interesting it is.</p> <p><b>Questions do the work.</b> The exam is multiple-choice, so practice is multiple-choice. Progress is counted in questions answered, not pages turned.</p> <p><b>The error log closes the loop.</b> Every miss earns a written record: the date, the source, the answer you gave, the answer that was right, and the discriminator between them. Reading an explanation is not the work. Naming the gap is.</p></div>
+  <div class="card hov prose-card rv" style="--i:2;margin-top:18px"><h3>What's inside</h3><p>Six groups, nine files: a merged question bank with its builder and fresh mock sets, every recalled past-paper session with a verified key, Forge Cards for the facts that refuse to stick, and Case Ladder for practice that behaves like a clinic. Small on purpose — nothing stays unless it earns its place.</p></div>
+  <div class="card hov prose-card rv" style="--i:3;margin-top:18px"><h3>The door</h3><p>The catalogue is open to anyone who looks. Opening a file takes one free account: a minute, no cost, and your progress stays with you wherever you sign in. The door stands open; the books wait behind a name.</p></div>
+  <div class="card hov prose-card rv" style="--i:4;margin-top:18px"><h3>Your data</h3><p>Your account holds an email, a username and your progress. That is the whole list. No reading profiles, no analytics, no third-party scripts, no advertising of any kind. You sign in, you study, you leave.</p></div>
+  <div class="card hov prose-card rv" style="--i:5;margin-top:18px"><h3>Copyright</h3><p>Everything under this roof — the files, the layout, the standard itself — is © 2026 MedCoreX. All rights reserved. To share the library, share the link, not the books.</p></div>
 
 </main>
 

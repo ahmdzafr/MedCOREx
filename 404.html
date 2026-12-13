@@ -21,8 +21,6 @@
 .portal{display:none;padding-bottom:80px}
 .portal.active{display:block}
 .portal.active .rv{animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
-/* nav */
-.nav{position:sticky;top:0;z-index:50;padding:12px 0;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
 /* category bar — the portal menu */
 .catbar{position:sticky;top:64px;z-index:40;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);border-bottom:var(--bw) solid var(--ink);transition:background .8s}
 .catbar .wrap{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
@@ -52,8 +50,6 @@
 .empty{grid-column:1/-1;text-align:center;padding:50px}
 /* toast + confetti */
 .toast{position:fixed;left:50%;bottom:70px;transform:translate(-50%,calc(100% + 90px));background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:999px;font-weight:800;z-index:99;transition:transform .5s var(--ease);box-shadow:4px 4px 0 var(--c1)}
-/* footer */
-.foot{border-top:var(--bw) solid var(--ink);background:var(--surface);transition:background .8s}
 @media (max-width:900px){.links{order:3;width:100%}.catbar{top:110px}}
 @media print{.nav,.catbar,.blobs,.toast,.btn,.icon-btn{display:none!important}.portal{display:block!important;break-after:page}.card{box-shadow:none;break-inside:avoid}.portal .rv{animation:none!important}}
 #e404{max-width:680px;margin:70px auto;text-align:center}
@@ -72,7 +68,7 @@
     <a class="logo" href="/"><span class="logo-mark"><svg viewBox="0 0 24 24" style="width:1.15em;height:1.15em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4.2v16.3"/><path d="M12 5.6c-3 0-3 2.3 0 2.3s3 2.3 0 2.3-3 2.3 0 2.3 3 2.3 0 2.3"/><circle cx="12" cy="3.3" r="1.35" fill="currentColor" stroke="none"/></svg></span>MedCoreX</a>
     <nav class="links" aria-label="Main">
       <span class="navdrop navdrop-practice"><a href="/resources/medcore-question-bank">Practice</a><div class="navmenu"><a href="/resources/medcore-question-bank">Question Bank</a><a href="/resources/medcore-question-bank?view=build">Quiz Builder</a><a href="/resources/mock-sets">Mock Sets</a><a href="/library#past-papers-answer-keys">Past Papers</a></div></span>
-      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a><a href="/library#medcore-systems">MedCORE Systems</a></div></span>
+      <span class="navdrop"><a href="/library">Library</a><div class="navmenu"><a class="all" href="/library">All Resources</a><a href="/library#forge-cards">Forge Cards</a><a href="/library#case-ladder">Case Ladder</a></div></span>
       <a data-auth-only hidden href="/stats">Stats</a>
       <a href="/about">About</a>
     </nav>
