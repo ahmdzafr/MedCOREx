@@ -194,20 +194,21 @@ body.forge-reading .card{display:flex!important;width:100%;max-width:860px}
 body.forge-reading .reading-exit{display:inline-flex}
 
 /* kbd hint chip */
-.kbd-hint{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);padding:7px 14px;font-family:var(--font-mono);font-size:.62rem;color:var(--faint);letter-spacing:.03em;white-space:nowrap;opacity:.75;transition:opacity .4s}
+.kbd-hint{position:static;margin:24px auto 0;width:fit-content;display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:999px;background:var(--surface);box-shadow:3px 3px 0 var(--ink);padding:7px 14px;font-family:var(--font-mono);font-size:.62rem;color:var(--faint);letter-spacing:.03em;white-space:nowrap;opacity:.85;transition:opacity .4s}
 .kbd-hint:hover{opacity:1}
 .kbd-hint.kbd-hidden{opacity:0;pointer-events:none}
 body.forge-reading .kbd-hint{display:none}
 
 /* footer tracks the page canvas in both modes (dark band never reads as paper-white) */
-footer.foot{background:var(--bg)}
+footer.foot{background:var(--bg);margin-left:var(--sb-w);transition:margin .25s var(--ease)}
+body.nav-off footer.foot,body.forge-nav-hidden footer.foot,body.forge-reading footer.foot{margin-left:0}
 
 :focus-visible{outline:3px solid var(--c4);outline-offset:2px}
 
 /* ═══ phones ≤900px: drawer becomes an overlay ═══ */
 @media screen and (max-width:900px){
   :root{--nav-h:65px}
-  .tool{margin-left:0}
+  .tool,footer.foot{margin-left:0}
   .tool .wrap{padding:8px 12px;gap:6px}
   .forge-main{margin-left:0;padding:18px 14px 90px}
   body.forge-reading .forge-main{margin-left:0}
