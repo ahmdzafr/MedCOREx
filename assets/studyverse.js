@@ -213,8 +213,8 @@ function fillChips(){
   });
 }
 /* Library hover menu in the nav — the shelves, one hover away (catbar's job, moved to the kit) */
-const PRACTICE_LINKS=[['Question Bank','/resources/medcore-question-bank'],['Quiz Builder','/resources/medcore-question-bank?view=build'],['Fresh Mock Bank','/resources/medcore-fresh-mock-bank'],['Case Ladder','/resources/case-ladder-interactive']];
-const SHELVES=[['Forge Cards','forge-cards'],['Past Papers','past-papers-answer-keys'],['MedCORE Systems','medcore-systems']];
+const PRACTICE_LINKS=[['Question Bank','/resources/medcore-question-bank'],['Quiz Builder','/resources/medcore-question-bank?view=build'],['Mock Sets','/resources/medcore-fresh-mock-bank'],['Past Papers','/library#past-papers-answer-keys']];
+const SHELVES=[['Forge Cards','forge-cards'],['Case Ladder','case-ladder'],['MedCORE Systems','medcore-systems']];
 function buildNavMenu(){
   const a=document.querySelector('.links a[href="/library"]');
   if(!a||a.parentNode.classList.contains('navdrop'))return;
