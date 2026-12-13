@@ -213,13 +213,19 @@ function fillChips(){
   });
 }
 /* Library hover menu in the nav — the shelves, one hover away (catbar's job, moved to the kit) */
-const SHELVES=[['Forge Cards','core-books'],['Mocks & Drills','mocks-drills'],['Past Papers','past-papers-answer-keys'],['MedCORE Systems','medcore-systems']];
+const PRACTICE_LINKS=[['Question Bank','/resources/medcore-question-bank'],['Quiz Builder','/resources/medcore-question-bank?view=build'],['Fresh Mock Bank','/resources/medcore-fresh-mock-bank'],['Case Ladder','/resources/case-ladder-interactive']];
+const SHELVES=[['Forge Cards','forge-cards'],['Past Papers','past-papers-answer-keys'],['MedCORE Systems','medcore-systems']];
 function buildNavMenu(){
   const a=document.querySelector('.links a[href="/library"]');
   if(!a||a.parentNode.classList.contains('navdrop'))return;
+  if(!document.querySelector('.links .navdrop-practice')){
+    const pw=document.createElement('span');pw.className='navdrop navdrop-practice';
+    pw.innerHTML='<a href="/resources/medcore-question-bank">Practice</a><div class="navmenu">'+PRACTICE_LINKS.map(function(p){return '<a href="'+p[1]+'">'+p[0]+'</a>'}).join('')+'</div>';
+    a.parentNode.insertBefore(pw,a);
+  }
   const w=document.createElement('span');w.className='navdrop';
   a.parentNode.insertBefore(w,a);w.appendChild(a);
-  w.insertAdjacentHTML('beforeend','<div class="navmenu"><a class="all" href="/library">All shelves</a>'+SHELVES.map(function(s){return '<a href="/library#'+s[1]+'">'+s[0]+'</a>'}).join('')+'</div>');
+  w.insertAdjacentHTML('beforeend','<div class="navmenu"><a class="all" href="/library">All Resources</a>'+SHELVES.map(function(s){return '<a href="/library#'+s[1]+'">'+s[0]+'</a>'}).join('')+'</div>');
 }
 /* Topbar hide/show — one chevron in the engine cluster, a restore pill when hidden.
    Preference is remembered across pages (medcore.nav). */
