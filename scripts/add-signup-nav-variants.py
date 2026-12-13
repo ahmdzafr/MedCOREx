@@ -11,7 +11,7 @@ PAGES = [
     "resources/medcore-fresh-mock-bank/index.html",
     "resources/medcore-prediction-exam/index.html",
     "resources/medcore-question-bank/index.html",
-    "resources/standalone-htmls-forge-master.html",
+    "resources/forge-master.html",
 ]
 
 OLD = '''    <nav class="links" aria-label="Main">

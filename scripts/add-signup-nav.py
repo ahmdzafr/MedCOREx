@@ -25,12 +25,12 @@ PAGES = [
     "resources/medcore-fresh-mock-bank/index.html",
     "resources/medcore-prediction-exam/index.html",
     "resources/medcore-question-bank/index.html",
-    "resources/standalone-htmls-case-ladder-interactive.html",
-    "resources/standalone-htmls-dec-2025-answer-key.html",
-    "resources/standalone-htmls-dec-2025-recalled-key.html",
-    "resources/standalone-htmls-forge-master.html",
-    "resources/standalone-htmls-june-2025-answer-key.html",
-    "resources/standalone-htmls-may-2026-mcq-breakdown.html",
+    "resources/case-ladder-interactive.html",
+    "resources/dec-2025-answer-key.html",
+    "resources/dec-2025-recalled-key.html",
+    "resources/forge-master.html",
+    "resources/june-2025-answer-key.html",
+    "resources/may-2026-mcq-breakdown.html",
     # Camp B pages transformed to shell:
     "resources/medcore-cheat-card.html",
     "resources/medcore-memory-master-core.html",
@@ -46,8 +46,8 @@ PAGES = [
     "resources/medcore-systems-urology-urology-medcore.html",
     "resources/nre-recall-sheets-repeat-offenders.html",
     "resources/qbank-logic-first-high-yield-logic-first-high-yield-bank.html",
-    "resources/standalone-htmls-800-plus-mcq-architecture.html",
-    "resources/standalone-htmls-disease-symptom-clusters.html",
+    "resources/800-plus-mcq-architecture.html",
+    "resources/disease-symptom-clusters.html",
 ]
 
 OLD = '''    <nav class="links" aria-label="Main">

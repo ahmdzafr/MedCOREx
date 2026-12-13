@@ -32,8 +32,8 @@ TARGETS = [
     "medcore-systems-urology-urology-medcore.html",
     "nre-recall-sheets-repeat-offenders.html",
     "qbank-logic-first-high-yield-logic-first-high-yield-bank.html",
-    "standalone-htmls-800-plus-mcq-architecture.html",
-    "standalone-htmls-disease-symptom-clusters.html",
+    "800-plus-mcq-architecture.html",
+    "disease-symptom-clusters.html",
 ]
 
 # Shared header (matches camp A pattern exactly) with .appearance theme toggle

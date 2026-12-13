@@ -14,11 +14,11 @@ REMOVALS = {
   </div>
 </footer>''',
     "qbank-logic-first-high-yield-logic-first-high-yield-bank.html": '''  <footer>Bank the easy points first — the hard questions shouldn't have to carry the paper.</footer>''',
-    "standalone-htmls-800-plus-mcq-architecture.html": (
+    "800-plus-mcq-architecture.html": (
         '''</main><footer><div class="fin ui"><span>MCQ Architecture</span><span>Full reference bank</span></div></footer>''',
         '''</main>''',
     ),
-    "standalone-htmls-disease-symptom-clusters.html": '''<footer class="site"><div class="foot-inner">
+    "disease-symptom-clusters.html": '''<footer class="site"><div class="foot-inner">
 <span>Sep 22, 2026 &middot; 12 organ systems / 203 diseases &middot; classics only &middot; vignette-stem clusters</span>
 <span>Prepared for Ahmad</span>
 </div></footer>''',
